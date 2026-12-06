@@ -1,70 +1,34 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Leonida Garage" />
   <title>Leonida Garage — GTA 6 Car Tracker</title>
-
-  <!-- PWA & Mobile Meta Tags -->
-  <meta name="theme-color" content="#0d0718">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Leonida Garage">
-  <meta name="description" content="Offline GTA 6 vehicle collection manager with photo compression, garage capacity counter, and instant status tracking.">
-
-  <!-- Dynamic PWA App Icon (Inline SVG Data URI) -->
-  <link id="app-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff2a85'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%230d0718'/%3E%3Cpath d='M96 310l36-96c10-26 34-44 62-44h124c28 0 52 18 62 44l36 96v74c0 14-12 26-26 26h-24c-14 0-26-12-26-26v-18H172v18c0 14-12 26-26 26h-24c-14 0-26-12-26-26v-74zm58-24h204l-22-58c-4-11-15-18-27-18H203c-12 0-23 7-27 18l-22 58zm16 56a20 20 0 1 0 0-40 20 20 0 0 0 0 40zm172 0a20 20 0 1 0 0-40 20 20 0 0 0 0 40z' fill='url(%23g)'/%3E%3C/svg%3E">
-  <link id="apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230d0718'/%3E%3Ccircle cx='256' cy='256' r='160' fill='%23ff2a85' opacity='0.25'/%3E%3Ctext x='256' y='290' font-family='sans-serif' font-weight='900' font-size='160' fill='%2300f0ff' text-anchor='middle'%3EVI%3C/text%3E%3C/svg%3E">
-
-  <!-- Google Fonts: Inter & Outfit -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS -->
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+  <link id="favicon" rel="icon" type="image/png" href="" />
+  <link id="manifest-link" rel="manifest" href="" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Outfit', 'sans-serif'],
-          },
-          colors: {
-            leonida: {
-              bg: '#0b0614',
-              surface: '#150d24',
-              card: '#1b112e',
-              border: '#2d1d4a',
-              pink: '#ff2a85',
-              cyan: '#00f0ff',
-              amber: '#ffb800',
-              emerald: '#00e676',
-              purple: '#9d4edd',
-            }
-          },
-          boxShadow: {
-            'neon-pink': '0 0 20px rgba(255, 42, 133, 0.35)',
-            'neon-cyan': '0 0 20px rgba(0, 240, 255, 0.3)',
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
-    /* Native-feel mobile optimizations */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     body {
-      background-color: #0b0614;
-      color: #f3e8ff;
+      font-family: 'Inter', sans-serif;
+      background-color: #09090f;
+      color: #f4f4f6;
       -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: contain;
+      overscroll-behavior-y: none;
     }
-
-    /* Hide scrollbar on horizontal filter pills */
+    .neon-gradient {
+      background: linear-gradient(135deg, #ff2a85 0%, #8a2be2 50%, #00d2ff 100%);
+    }
+    .neon-text {
+      background: linear-gradient(90deg, #ff4da6, #00e5ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -72,898 +36,769 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    /* Vice City / Leonida sunset ambient glow */
-    .leonida-glow {
-      background:
-        radial-gradient(circle at 10% 0%, rgba(255, 42, 133, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 90% 5%, rgba(0, 240, 255, 0.12) 0%, transparent 45%),
-        #0b0614;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    /* Smooth bottom-sheet animation */
-    @keyframes slideUp {
-      from { transform: translateY(100%); opacity: 0.5; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .animate-slide-up {
-      animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .animate-fade {
+      animation: fadeIn 0.2s ease-out forwards;
     }
   </style>
 </head>
-<body class="leonida-glow min-h-screen flex flex-col font-sans antialiased selection:bg-leonida-pink selection:text-white pb-24">
+<body class="min-h-screen pb-24 select-none">
 
-  <!-- ==================== STICKY HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-[#0b0614]/90 backdrop-blur-md border-b border-leonida-border/80 px-4 pt-3 pb-3">
-    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
-      <!-- Brand / Title -->
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-leonida-pink to-leonida-cyan p-[2px] shadow-neon-pink shrink-0">
-          <div class="w-full h-full bg-leonida-bg rounded-[10px] flex items-center justify-center">
-            <svg class="w-6 h-6 text-leonida-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
-              <circle cx="7" cy="17" r="2"/>
-              <path d="M9 17h6"/>
-              <circle cx="17" cy="17" r="2"/>
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-[#09090f]/95 backdrop-blur-md border-b border-white/10 px-3.5 pt-3 pb-2.5">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Custom SVG Logo Icon -->
+          <div class="w-9 h-9 rounded-xl overflow-hidden shadow-lg shadow-pink-500/20 shrink-0 border border-white/15">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <defs>
+                <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#180828"/>
+                  <stop offset="100%" stop-color="#071926"/>
+                </linearGradient>
+                <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff2a85"/>
+                  <stop offset="55%" stop-color="#ff8c00"/>
+                  <stop offset="100%" stop-color="#ffd700"/>
+                </linearGradient>
+                <linearGradient id="carGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#00f0ff"/>
+                  <stop offset="100%" stop-color="#ff2a85"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" fill="url(#bgGrad)"/>
+              <circle cx="50" cy="46" r="26" fill="url(#sunGrad)"/>
+              <rect x="20" y="48" width="60" height="2.5" fill="#180828"/>
+              <rect x="20" y="54" width="60" height="3" fill="#180828"/>
+              <rect x="20" y="61" width="60" height="4" fill="#180828"/>
+              <!-- Palm Trees -->
+              <path d="M18 72 Q21 52 16 36" stroke="#09090f" stroke-width="3" fill="none"/>
+              <path d="M16 36 Q8 32 4 38 M16 36 Q10 26 20 24 M16 36 Q24 28 28 36" stroke="#09090f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M82 72 Q79 52 84 36" stroke="#09090f" stroke-width="3" fill="none"/>
+              <path d="M84 36 Q92 32 96 38 M84 36 Q90 26 80 24 M84 36 Q76 28 72 36" stroke="#09090f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Supercar Silhouette -->
+              <path d="M14 70 L20 61 L35 52 L63 52 L77 60 L86 64 L85 72 L14 72 Z" fill="#0b0c14" stroke="url(#carGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M37 54 L61 54 L70 60 L30 60 Z" fill="#1b263b"/>
+              <circle cx="29" cy="72" r="7" fill="#09090f" stroke="#00f0ff" stroke-width="2.5"/>
+              <circle cx="71" cy="72" r="7" fill="#09090f" stroke="#ff2a85" stroke-width="2.5"/>
             </svg>
           </div>
-        </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <h1 class="font-display font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-pink-200 to-cyan-200 bg-clip-text text-transparent leading-none">
-              LEONIDA GARAGE
-            </h1>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-leonida-pink/20 text-leonida-pink border border-leonida-pink/40">
-              VI
-            </span>
+          <div class="truncate">
+            <h1 class="text-base font-extrabold tracking-tight leading-tight neon-text truncate">LEONIDA GARAGE</h1>
+            <p class="text-[11px] text-zinc-400">GTA 6 Vehicle Collection</p>
           </div>
-          <p class="text-[11px] text-purple-300/70 mt-0.5" id="header-subtitle">Loading collection...</p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Toggle Garage Bar Visibility Button -->
+          <button onclick="toggleGarageBar()" id="toggle-garage-btn" title="Show/Hide Garage Counter" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 transition flex items-center gap-1 text-xs">
+            <svg id="garage-eye-icon" class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            <span id="compact-slot-badge" class="font-bold text-[11px] text-zinc-200">2/4</span>
+          </button>
+
+          <!-- Settings / Backup / About Button -->
+          <button onclick="openSettingsModal()" title="Settings & About" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
         </div>
       </div>
 
-      <!-- Quick Actions: Install PWA + Settings/About -->
-      <div class="flex items-center gap-1.5">
-        <button id="btn-install-pwa" onclick="triggerInstallPWA()" class="hidden items-center gap-1 px-2.5 py-2 rounded-xl bg-leonida-cyan/15 hover:bg-leonida-cyan/25 text-leonida-cyan border border-leonida-cyan/40 text-xs font-semibold transition active:scale-95" title="Install App on Android">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span class="hidden sm:inline">Install</span>
-        </button>
-
-        <button onclick="openSettingsModal()" class="p-2.5 rounded-xl bg-leonida-surface hover:bg-leonida-card border border-leonida-border text-purple-200 transition active:scale-95" aria-label="Settings and About" title="Settings, Backup & About">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- ==================== COMPACT GARAGE & SLOT COUNTER WIDGET ==================== -->
-    <div class="max-w-2xl mx-auto mt-2.5">
-      <div id="capacity-card" class="bg-leonida-surface/90 border border-leonida-border rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition-colors">
-        <!-- Left: Garage Stepper -->
+      <!-- Collapsible Owned Garages & Capacity Widget -->
+      <div id="garage-bar-container" class="bg-white/[0.04] border border-white/10 rounded-xl px-3 py-2 mb-2.5 flex items-center justify-between gap-2 transition-all">
         <div class="flex items-center gap-2">
-          <div class="flex items-center gap-1 bg-leonida-bg border border-leonida-border rounded-lg p-0.5">
-            <button
-              type="button"
-              onclick="changeGarageCount(-1)"
-              aria-label="Decrease garages"
-              class="w-7 h-7 rounded-md bg-leonida-card hover:bg-leonida-border text-purple-200 font-bold text-sm flex items-center justify-center active:scale-90 transition"
-            >−</button>
-            <span id="garage-count-display" class="w-6 text-center font-display font-bold text-sm text-white">1</span>
-            <button
-              type="button"
-              onclick="changeGarageCount(1)"
-              aria-label="Increase garages"
-              class="w-7 h-7 rounded-md bg-leonida-card hover:bg-leonida-border text-leonida-cyan font-bold text-sm flex items-center justify-center active:scale-90 transition"
-            >+</button>
+          <span class="text-xs text-zinc-400 font-medium">Garages:</span>
+          <div class="flex items-center bg-[#09090f] border border-white/10 rounded-lg overflow-hidden">
+            <button onclick="changeGarages(-1)" class="px-2.5 py-1 text-zinc-300 hover:bg-white/10 active:bg-white/20 font-bold text-sm transition">-</button>
+            <span id="garage-count" class="px-2.5 py-1 text-xs font-bold text-white min-w-[26px] text-center">2</span>
+            <button onclick="changeGarages(1)" class="px-2.5 py-1 text-zinc-300 hover:bg-white/10 active:bg-white/20 font-bold text-sm transition">+</button>
           </div>
-          <div class="leading-tight">
-            <span class="text-xs font-semibold text-white block">Owned Garages</span>
-            <span class="text-[10px] text-purple-300/65 block">+2 street spots included</span>
-          </div>
+          <span class="text-[10px] text-zinc-500 hidden sm:inline">(+2 street slots)</span>
         </div>
 
-        <!-- Right: Used vs Max Capacity Pill -->
-        <div id="slots-badge" class="px-2.5 py-1.5 rounded-lg bg-leonida-bg border border-leonida-cyan/40 text-right shrink-0 transition-colors">
-          <span class="text-[10px] uppercase tracking-wider text-purple-300/70 block leading-none">Capacity</span>
-          <span id="slots-text" class="font-display font-extrabold text-sm text-leonida-cyan leading-tight">2 / 3 slots</span>
+        <div class="flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] text-zinc-400 uppercase tracking-wider leading-none">Capacity</div>
+            <div id="capacity-display" class="text-xs font-bold text-cyan-400 mt-0.5">2 / 4 slots</div>
+          </div>
+          <button onclick="toggleGarageBar()" title="Hide garage bar" class="p-1 text-zinc-500 hover:text-zinc-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+            </svg>
+          </button>
         </div>
       </div>
-    </div>
 
-    <!-- ==================== SEARCH & STATUS FILTERS ==================== -->
-    <div class="max-w-2xl mx-auto mt-2.5 space-y-2.5">
-      <!-- Search Bar -->
-      <div class="relative">
-        <svg class="w-4 h-4 text-purple-300/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input
-          type="text"
-          id="search-input"
-          placeholder="Search car model, paint, tuning..."
-          class="w-full bg-leonida-surface/90 border border-leonida-border focus:border-leonida-cyan focus:ring-1 focus:ring-leonida-cyan/40 rounded-xl pl-10 pr-9 py-2 text-sm text-white placeholder-purple-300/40 outline-none transition"
-        >
-        <button id="btn-clear-search" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-purple-300/60 hover:text-white" aria-label="Clear search">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      <!-- Search + Grid View Switcher (1 / 2 / 4 cols) -->
+      <div class="flex items-center gap-2 mb-2.5">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
           </svg>
-        </button>
+          <input id="search-input" type="text" placeholder="Search model or notes..." oninput="renderCars()"
+            class="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-500/60 transition" />
+        </div>
+
+        <!-- View Mode Toggle: 1 Col | 2 Cols (4 on screen) | 4 Cols -->
+        <div class="flex items-center bg-white/5 border border-white/10 rounded-xl p-0.5 shrink-0" title="Grid Layout">
+          <button onclick="setGridCols(1)" id="grid-btn-1" class="px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1" title="1 Column (Detailed)">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="5" rx="1"/><rect x="2" y="9" width="12" height="5" rx="1"/></svg>
+          </button>
+          <button onclick="setGridCols(2)" id="grid-btn-2" class="px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1" title="2 Columns (4 cars on screen)">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+          </button>
+          <button onclick="setGridCols(4)" id="grid-btn-4" class="px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1" title="4 Columns (Compact Grid)">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 16 16">
+              <rect x="1" y="2" width="2.7" height="5" rx="0.6"/><rect x="4.7" y="2" width="2.7" height="5" rx="0.6"/><rect x="8.4" y="2" width="2.7" height="5" rx="0.6"/><rect x="12.1" y="2" width="2.7" height="5" rx="0.6"/>
+              <rect x="1" y="9" width="2.7" height="5" rx="0.6"/><rect x="4.7" y="9" width="2.7" height="5" rx="0.6"/><rect x="8.4" y="9" width="2.7" height="5" rx="0.6"/><rect x="12.1" y="9" width="2.7" height="5" rx="0.6"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <!-- Filter Pills with Live Counters -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="filter-tabs">
-        <button data-filter="ALL" onclick="setFilter('ALL')" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5">
-          <span>All</span>
-          <span class="count-badge px-1.5 py-0.2 rounded-full text-[11px] bg-white/10">0</span>
+      <!-- Filter Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button onclick="setFilter('all')" id="tab-all" class="filter-tab px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-black">
+          All (<span id="count-all">0</span>)
         </button>
-        <button data-filter="Registered" onclick="setFilter('Registered')" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-          <span>Registered</span>
-          <span class="count-badge px-1.5 py-0.2 rounded-full text-[11px] bg-white/10">0</span>
+        <button onclick="setFilter('registered')" id="tab-registered" class="filter-tab px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white/5 text-zinc-300 border border-white/10">
+          Registered (<span id="count-registered">0</span>)
         </button>
-        <button data-filter="Insured" onclick="setFilter('Insured')" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>Insured</span>
-          <span class="count-badge px-1.5 py-0.2 rounded-full text-[11px] bg-white/10">0</span>
+        <button onclick="setFilter('insured')" id="tab-insured" class="filter-tab px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white/5 text-zinc-300 border border-white/10">
+          Insured (<span id="count-insured">0</span>)
         </button>
-        <button data-filter="Can Sell" onclick="setFilter('Can Sell')" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>Can Sell</span>
-          <span class="count-badge px-1.5 py-0.2 rounded-full text-[11px] bg-white/10">0</span>
+        <button onclick="setFilter('sell')" id="tab-sell" class="filter-tab px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white/5 text-zinc-300 border border-white/10">
+          Can Sell (<span id="count-sell">0</span>)
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN VEHICLE GRID ==================== -->
-  <main class="flex-1 w-full max-w-2xl mx-auto px-4 pt-4">
-    <div id="cars-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <!-- Cards rendered dynamically via JS -->
+  <!-- Main Vehicle Grid -->
+  <main class="max-w-3xl mx-auto px-3 pt-3">
+    <div id="cars-grid" class="grid grid-cols-2 gap-2.5">
+      <!-- Dynamic Cards -->
     </div>
 
     <!-- Empty State -->
-    <div id="empty-state" class="hidden flex-col items-center justify-center text-center py-16 px-4">
-      <div class="w-20 h-20 rounded-2xl bg-leonida-surface border border-leonida-border flex items-center justify-center mb-4 shadow-neon-pink">
-        <svg class="w-10 h-10 text-leonida-pink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
-          <circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>
+    <div id="empty-state" class="hidden text-center py-14 px-4">
+      <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-3 text-zinc-500">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13M4 13h16v4a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H7v1a1 1 0 01-1 1H5a1 1 0 01-1-1v-4z"/>
         </svg>
       </div>
-      <h2 class="font-display font-bold text-lg text-white">No vehicles found</h2>
-      <p class="text-sm text-purple-300/70 max-w-xs mt-1" id="empty-state-msg">
-        Tap the "+" button below to snap or upload your first Leonida ride.
-      </p>
-      <button onclick="openCarModal()" class="mt-5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-leonida-pink to-purple-600 text-white font-semibold text-sm shadow-neon-pink active:scale-95 transition">
-        + Add Vehicle
-      </button>
+      <h3 class="text-sm font-bold text-zinc-200 mb-1">No vehicles found</h3>
+      <p class="text-xs text-zinc-400 max-w-xs mx-auto">Tap the <span class="text-pink-400 font-semibold">+</span> button below to add your first GTA 6 vehicle.</p>
     </div>
   </main>
 
-  <!-- ==================== SUBTLE FOOTER CREDIT ==================== -->
-  <footer class="max-w-2xl mx-auto w-full px-4 pt-8 pb-4 text-center">
-    <p class="text-[11px] text-purple-300/40 font-medium tracking-wide">
-      Leonida Garage • Developed by <span class="text-leonida-cyan/80 font-semibold">roots'</span>
-    </p>
-  </footer>
-
-  <!-- ==================== FLOATING ACTION BUTTON (FAB "+") ==================== -->
-  <button
-    onclick="openCarModal()"
-    aria-label="Add new vehicle"
-    class="fixed bottom-6 right-5 z-30 w-14 h-14 rounded-2xl bg-gradient-to-tr from-leonida-pink via-pink-500 to-leonida-cyan text-white shadow-neon-pink flex items-center justify-center transition-transform active:scale-90 hover:scale-105 focus:outline-none"
-  >
-    <svg class="w-7 h-7 stroke-[2.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  <!-- Floating Add Button -->
+  <button onclick="openModal()" aria-label="Add Vehicle"
+    class="fixed bottom-5 right-5 z-30 neon-gradient text-white w-14 h-14 rounded-2xl shadow-xl shadow-pink-600/30 flex items-center justify-center active:scale-95 transition transform">
+    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
     </svg>
   </button>
 
-  <!-- ==================== MODAL: ADD / EDIT VEHICLE ==================== -->
-  <div id="car-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
-    <div class="bg-leonida-surface border-t sm:border border-leonida-border w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl animate-slide-up overflow-hidden">
-      <!-- Modal Top -->
-      <div class="flex items-center justify-between px-5 py-4 border-b border-leonida-border shrink-0">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-leonida-pink shadow-neon-pink"></span>
-          <h2 id="modal-title" class="font-display font-bold text-lg text-white">New Vehicle</h2>
-        </div>
-        <button onclick="closeCarModal()" class="p-2 rounded-xl bg-leonida-card text-purple-300 hover:text-white transition" aria-label="Close modal">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  <!-- Add / Edit Vehicle Modal -->
+  <div id="car-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#12121a] border border-white/15 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto animate-fade">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="modal-title" class="text-base font-extrabold text-white">Add Vehicle</h2>
+        <button onclick="closeModal()" class="p-1.5 rounded-lg bg-white/5 text-zinc-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
           </svg>
         </button>
       </div>
 
-      <!-- Scrollable Form -->
-      <form id="car-form" onsubmit="handleSaveCar(event)" class="p-5 overflow-y-auto space-y-5">
-        <input type="hidden" id="car-id">
+      <form id="car-form" onsubmit="saveCar(event)" class="space-y-4">
+        <input type="hidden" id="car-id" />
 
-        <!-- 1. Main Photo with Canvas Compression -->
+        <!-- Photo Picker -->
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-purple-300/80 mb-2">
-            Vehicle Photo (Camera or Gallery)
-          </label>
-
-          <div class="relative rounded-2xl overflow-hidden border-2 border-dashed border-leonida-border bg-leonida-bg aspect-video flex flex-col items-center justify-center group">
-            <img id="photo-preview" src="" alt="Vehicle preview" class="hidden w-full h-full object-cover">
-
-            <div id="photo-placeholder" class="flex flex-col items-center justify-center text-center p-4">
-              <div class="w-12 h-12 rounded-2xl bg-leonida-card border border-leonida-border flex items-center justify-center text-leonida-cyan mb-2">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
-                </svg>
-              </div>
-              <p class="text-xs font-medium text-purple-200">Tap to snap your TV screen or pick a photo</p>
-              <p class="text-[11px] text-purple-300/50 mt-0.5">Auto-compressed (max 800px JPEG)</p>
-            </div>
-
-            <div id="photo-loading" class="hidden absolute inset-0 bg-leonida-bg/90 flex flex-col items-center justify-center">
-              <div class="w-8 h-8 border-2 border-leonida-cyan border-t-transparent rounded-full animate-spin mb-2"></div>
-              <span class="text-xs font-medium text-leonida-cyan">Optimizing image...</span>
-            </div>
-
-            <input
-              type="file"
-              id="photo-input"
-              accept="image/*"
-              capture="environment"
-              onchange="handlePhotoSelect(event)"
-              class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            >
-          </div>
-
-          <div class="flex items-center justify-between gap-2 mt-2">
-            <label class="flex-1 py-2 px-3 rounded-xl bg-leonida-card hover:bg-leonida-border/60 border border-leonida-border text-xs font-medium text-cyan-300 flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-98">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+          <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Vehicle Photo</label>
+          <div onclick="document.getElementById('photo-input').click()"
+            class="relative aspect-video w-full rounded-2xl bg-[#09090f] border-2 border-dashed border-white/15 hover:border-pink-500/60 overflow-hidden flex flex-col items-center justify-center cursor-pointer transition group">
+            <img id="photo-preview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+            <div id="photo-placeholder" class="text-center p-4">
+              <svg class="w-8 h-8 text-zinc-500 group-hover:text-pink-400 mx-auto mb-1.5 transition" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
-              <span>Choose from Gallery</span>
-              <input type="file" accept="image/*" onchange="handlePhotoSelect(event)" class="hidden">
+              <span class="text-xs font-medium text-zinc-300 block">Tap to pick from gallery or take photo</span>
+              <span class="text-[11px] text-zinc-500">Auto-compressed for fast offline storage</span>
+            </div>
+          </div>
+          <input type="file" id="photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+        </div>
+
+        <!-- Model Name -->
+        <div>
+          <label for="car-name" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Car Name / Model *</label>
+          <input type="text" id="car-name" required placeholder="e.g. Pegassi Torero XO, Bravado Gauntlet..."
+            class="w-full bg-[#09090f] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-pink-500" />
+        </div>
+
+        <!-- Status -->
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Status *</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="car-status" value="registered" class="peer hidden" checked />
+              <div class="text-center py-2.5 px-2 rounded-xl border border-white/10 bg-[#09090f] text-xs font-semibold text-zinc-400 peer-checked:border-cyan-400 peer-checked:bg-cyan-500/15 peer-checked:text-cyan-300 transition">
+                Registered
+              </div>
             </label>
-
-            <button type="button" id="btn-remove-photo" onclick="clearPhoto()" class="hidden py-2 px-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs font-medium text-rose-300 hover:bg-rose-500/25 transition">
-              Remove Photo
-            </button>
+            <label class="cursor-pointer">
+              <input type="radio" name="car-status" value="insured" class="peer hidden" />
+              <div class="text-center py-2.5 px-2 rounded-xl border border-white/10 bg-[#09090f] text-xs font-semibold text-zinc-400 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/15 peer-checked:text-emerald-300 transition">
+                Insured
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="car-status" value="sell" class="peer hidden" />
+              <div class="text-center py-2.5 px-2 rounded-xl border border-white/10 bg-[#09090f] text-xs font-semibold text-zinc-400 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 peer-checked:text-amber-300 transition">
+                Can Sell
+              </div>
+            </label>
           </div>
         </div>
 
-        <!-- 2. Car Name / Model -->
+        <!-- Notes -->
         <div>
-          <label for="car-name" class="block text-xs font-semibold uppercase tracking-wider text-purple-300/80 mb-1.5">
-            Car Name / Model <span class="text-leonida-pink">*</span>
-          </label>
-          <input
-            type="text"
-            id="car-name"
-            required
-            placeholder="e.g., Pfister Comet S2, Pegassi Torero XO..."
-            class="w-full bg-leonida-bg border border-leonida-border focus:border-leonida-pink focus:ring-1 focus:ring-leonida-pink/40 rounded-xl px-4 py-3 text-sm text-white placeholder-purple-300/35 outline-none transition"
-          >
+          <label for="car-notes" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Notes</label>
+          <textarea id="car-notes" rows="2" placeholder="Tuning specs, custom paint, HSW upgrades, resale value..."
+            class="w-full bg-[#09090f] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-pink-500 resize-none"></textarea>
         </div>
 
-        <!-- 3. Status Selector -->
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-purple-300/80 mb-2">
-            Vehicle Status
-          </label>
-          <div class="grid grid-cols-3 gap-2" id="status-selector">
-            <button type="button" data-status="Registered" onclick="selectFormStatus('Registered')" class="status-option py-2.5 px-2 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1 transition active:scale-95">
-              <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
-              <span>Registered</span>
-            </button>
-            <button type="button" data-status="Insured" onclick="selectFormStatus('Insured')" class="status-option py-2.5 px-2 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1 transition active:scale-95">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              <span>Insured</span>
-            </button>
-            <button type="button" data-status="Can Sell" onclick="selectFormStatus('Can Sell')" class="status-option py-2.5 px-2 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1 transition active:scale-95">
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-              <span>Can Sell</span>
-            </button>
-          </div>
-          <input type="hidden" id="car-status" value="Registered">
-        </div>
-
-        <!-- 4. Notes -->
-        <div>
-          <label for="car-notes" class="block text-xs font-semibold uppercase tracking-wider text-purple-300/80 mb-1.5">
-            Notes (Tuning, Paint, Resale Value)
-          </label>
-          <textarea
-            id="car-notes"
-            rows="3"
-            placeholder="e.g., Pearlescent purple, stage 4 engine, chrome rims..."
-            class="w-full bg-leonida-bg border border-leonida-border focus:border-leonida-cyan focus:ring-1 focus:ring-leonida-cyan/40 rounded-xl px-4 py-2.5 text-sm text-white placeholder-purple-300/35 outline-none transition resize-none"
-          ></textarea>
-        </div>
-
-        <!-- Submit Button -->
-        <div class="pt-1">
-          <button
-            type="submit"
-            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-leonida-pink to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-display font-bold text-base tracking-wide shadow-neon-pink transition active:scale-98"
-          >
-            Save to Garage
+        <!-- Form Actions -->
+        <div class="flex items-center gap-2.5 pt-2">
+          <button type="button" id="delete-btn" onclick="deleteCurrentCar()" class="hidden px-4 py-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-bold hover:bg-red-500/25 transition">
+            Delete
+          </button>
+          <button type="submit" class="flex-1 neon-gradient text-white font-bold text-sm py-3 rounded-xl shadow-lg shadow-pink-500/20 active:scale-[0.99] transition">
+            Save Vehicle
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL: SETTINGS, BACKUP & ABOUT ==================== -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
-    <div class="bg-leonida-surface border-t sm:border border-leonida-border w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-slide-up space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-leonida-border pb-3">
-        <h2 class="font-display font-bold text-lg text-white">Settings & About</h2>
-        <button onclick="closeSettingsModal()" class="p-2 rounded-xl bg-leonida-card text-purple-300 hover:text-white" aria-label="Close settings">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  <!-- Settings, Backup & About Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#12121a] border border-white/15 w-full max-w-sm rounded-3xl p-5 animate-fade">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-white">Settings & About</h3>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg bg-white/5 text-zinc-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
           </svg>
         </button>
       </div>
 
-      <!-- About Card with Developer Credit -->
-      <div class="p-3.5 rounded-2xl bg-gradient-to-br from-leonida-card to-leonida-bg border border-leonida-pink/40 space-y-1.5">
-        <div class="flex items-center justify-between">
-          <span class="font-display font-extrabold text-sm text-white tracking-wide">LEONIDA GARAGE — VI</span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-leonida-cyan/15 text-leonida-cyan border border-leonida-cyan/30">PWA v1.2</span>
-        </div>
-        <p class="text-xs text-purple-200/80 leading-relaxed">
-          Offline GTA 6 vehicle tracker with automatic photo compression and slot capacity management.
-        </p>
-        <div class="pt-1.5 border-t border-leonida-border/70 flex items-center justify-between text-xs">
-          <span class="text-purple-300/70">Developer</span>
-          <span class="font-display font-extrabold text-sm bg-gradient-to-r from-leonida-pink to-leonida-cyan bg-clip-text text-transparent">
-            Developed by roots'
-          </span>
-        </div>
-      </div>
+      <p class="text-xs text-zinc-400 mb-3 leading-relaxed">
+        All vehicles and photos are stored locally on your device. Export a backup file anytime to transfer your garage to another phone.
+      </p>
 
-      <!-- Backup Section -->
-      <div class="space-y-2.5">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300/80">Offline Data Backup</h3>
-        <p class="text-xs text-purple-200/75 leading-relaxed">
-          All vehicles, photos, and garage counts are saved <strong>100% locally</strong> on this device. Export a <code class="text-leonida-cyan">.json</code> backup file anytime to keep your collection safe.
-        </p>
-
-        <!-- Export -->
-        <button onclick="exportBackup()" class="w-full py-3 px-4 rounded-xl bg-leonida-card hover:bg-leonida-border/70 border border-leonida-cyan/40 text-cyan-300 font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-98">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      <div class="space-y-2 mb-5">
+        <button onclick="exportBackup()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
-          <span>Export Backup (.json)</span>
+          Export Backup (.JSON)
         </button>
-
-        <!-- Import / Restore -->
-        <label class="w-full py-3 px-4 rounded-xl bg-leonida-card hover:bg-leonida-border/70 border border-leonida-pink/40 text-pink-300 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer transition active:scale-98">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        <button onclick="document.getElementById('import-input').click()" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 text-xs font-bold flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
           </svg>
-          <span>Import Backup (.json)</span>
-          <input type="file" accept=".json,application/json" onchange="importBackup(event)" class="hidden">
-        </label>
-      </div>
-
-      <!-- Android Install Tip -->
-      <div class="p-3 rounded-xl bg-leonida-bg border border-leonida-border text-[11px] text-purple-300/80">
-        <strong class="text-white block mb-0.5">How to install on Android:</strong>
-        Open this GitHub Pages link in <strong>Google Chrome</strong>, tap the <strong>three dots (⋮)</strong> in the top-right corner, and select <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: DELETE CONFIRMATION ==================== -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-leonida-surface border border-leonida-border w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-          </svg>
-        </div>
-        <div>
-          <h3 class="font-display font-bold text-base text-white">Remove Vehicle?</h3>
-          <p id="confirm-car-name" class="text-xs text-purple-300/80 mt-0.5">This action cannot be undone.</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2.5 pt-1">
-        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-leonida-card border border-leonida-border text-xs font-semibold text-purple-200 hover:text-white transition">
-          Cancel
+          Restore Backup (.JSON)
         </button>
-        <button id="btn-confirm-delete" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition">
-          Yes, Delete
-        </button>
+        <input type="file" id="import-input" accept=".json" class="hidden" onchange="importBackup(event)" />
+      </div>
+
+      <!-- Developer Credits -->
+      <div class="pt-3 border-t border-white/10 text-center">
+        <p class="text-[11px] uppercase tracking-widest text-zinc-500 font-semibold">About App</p>
+        <p class="text-xs text-zinc-300 mt-1">Leonida Garage v1.1</p>
+        <p class="text-xs text-zinc-400 mt-0.5">Developed by <span class="font-bold text-pink-400">roots'</span></p>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: FULLSCREEN PHOTO LIGHTBOX ==================== -->
-  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 p-3">
-    <button onclick="closeLightbox()" class="absolute top-4 right-4 p-2.5 rounded-full bg-white/10 text-white" aria-label="Close fullscreen image">
-      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-      </svg>
-    </button>
-    <div onclick="event.stopPropagation()" class="max-w-2xl w-full space-y-2">
-      <img id="lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain rounded-2xl border border-leonida-border">
-      <p id="lightbox-caption" class="text-center font-display font-bold text-white text-base"></p>
-    </div>
-  </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden bg-zinc-900 border border-white/15 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl"></div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
-    <div id="toast-content" class="px-4 py-2.5 rounded-full bg-leonida-card/95 border border-leonida-cyan/50 text-white text-xs font-semibold shadow-neon-cyan whitespace-nowrap">
-      Notification
-    </div>
-  </div>
-
-  <!-- ==================== MAIN SCRIPT (INDEXEDDB + PWA + UI) ==================== -->
   <script>
-    // =========================================================================
-    // 1. DYNAMIC PWA SETUP (MANIFEST + INLINE SERVICE WORKER FOR GITHUB PAGES)
-    // =========================================================================
-    let deferredInstallPrompt = null;
-
-    function initPWA() {
-      try {
-        const iconHref = document.getElementById('app-icon').getAttribute('href');
-        const manifest = {
-          name: 'Leonida Garage — GTA 6 Car Tracker',
-          short_name: 'Leonida Garage',
-          description: 'Offline GTA 6 vehicle collection tracker with photos and garage slot counter.',
-          start_url: location.href,
-          display: 'standalone',
-          background_color: '#0b0614',
-          theme_color: '#0d0718',
-          orientation: 'portrait',
-          icons: [
-            { src: iconHref, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-            { src: iconHref, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-          ]
-        };
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestURL = URL.createObjectURL(manifestBlob);
-        const linkEl = document.createElement('link');
-        linkEl.rel = 'manifest';
-        linkEl.href = manifestURL;
-        document.head.appendChild(linkEl);
-
-        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-          const swCode = `
-            const CACHE_NAME = 'leonida-garage-v1';
-            self.addEventListener('install', (e) => {
-              self.skipWaiting();
-            });
-            self.addEventListener('activate', (e) => {
-              e.waitUntil(clients.claim());
-            });
-            self.addEventListener('fetch', (e) => {
-              e.respondWith(
-                fetch(e.request).catch(() => caches.match(e.request))
-              );
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        }
-      } catch (err) {
-        console.warn('PWA init warning:', err);
-      }
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      const btn = document.getElementById('btn-install-pwa');
-      if (btn) {
-        btn.classList.remove('hidden');
-        btn.classList.add('flex');
-      }
-    });
-
-    async function triggerInstallPWA() {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const { outcome } = await deferredInstallPrompt.userChoice;
-      if (outcome === 'accepted') {
-        showToast('App installed on home screen!');
-      }
-      deferredInstallPrompt = null;
-      document.getElementById('btn-install-pwa').classList.add('hidden');
-    }
-
-    // =========================================================================
-    // 2. GARAGE CAPACITY COUNTER (OWNED GARAGES + 2 STREET SPOTS)
-    // =========================================================================
-    const GARAGE_COUNT_KEY = 'leonida_owned_garages_v1';
-
-    function getOwnedGarages() {
-      const saved = parseInt(localStorage.getItem(GARAGE_COUNT_KEY), 10);
-      return Number.isFinite(saved) && saved >= 0 ? saved : 1;
-    }
-
-    function setOwnedGarages(count) {
-      const clamped = Math.max(0, Math.min(99, count));
-      localStorage.setItem(GARAGE_COUNT_KEY, String(clamped));
-      updateGarageCapacityUI();
-    }
-
-    function changeGarageCount(delta) {
-      const current = getOwnedGarages();
-      const next = Math.max(0, Math.min(99, current + delta));
-      if (next === current) return;
-      setOwnedGarages(next);
-      showToast(`Garages: ${next} (Max ${next + 2} cars)`);
-    }
-
-    function updateGarageCapacityUI() {
-      const garages = getOwnedGarages();
-      const maxSlots = garages + 2; // Rule: Owned Garages + 2 street spots
-      const usedSlots = allCars.length;
-
-      document.getElementById('garage-count-display').textContent = garages;
-
-      const slotsText = document.getElementById('slots-text');
-      const slotsBadge = document.getElementById('slots-badge');
-      const capacityCard = document.getElementById('capacity-card');
-
-      slotsText.textContent = `${usedSlots} / ${maxSlots} slots`;
-
-      if (usedSlots > maxSlots) {
-        // Over capacity warning (red/rose)
-        slotsText.className = 'font-display font-extrabold text-sm text-rose-400 leading-tight';
-        slotsBadge.className = 'px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/50 text-right shrink-0 transition-colors';
-        capacityCard.className = 'bg-leonida-surface/90 border border-rose-500/50 rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition-colors';
-      } else if (usedSlots === maxSlots) {
-        // Full capacity (amber)
-        slotsText.className = 'font-display font-extrabold text-sm text-amber-300 leading-tight';
-        slotsBadge.className = 'px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/50 text-right shrink-0 transition-colors';
-        capacityCard.className = 'bg-leonida-surface/90 border border-amber-400/40 rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition-colors';
-      } else {
-        // Available slots (neon cyan)
-        slotsText.className = 'font-display font-extrabold text-sm text-leonida-cyan leading-tight';
-        slotsBadge.className = 'px-2.5 py-1.5 rounded-lg bg-leonida-bg border border-leonida-cyan/40 text-right shrink-0 transition-colors';
-        capacityCard.className = 'bg-leonida-surface/90 border border-leonida-border rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition-colors';
-      }
-    }
-
-    // =========================================================================
-    // 3. OFFLINE INDEXEDDB STORAGE LAYER (LeonidaGarageDB)
-    // =========================================================================
-    const DB_NAME = 'LeonidaGarageDB';
+    const DB_NAME = 'LeonidaGarageDB_EN';
     const DB_VERSION = 1;
     const STORE_NAME = 'vehicles';
-    const SEED_FLAG_KEY = 'leonida_garage_seeded_en_v1';
 
-    let dbInstance = null;
-
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        if (dbInstance) return resolve(dbInstance);
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-        request.onupgradeneeded = (event) => {
-          const db = event.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            const store = db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-            store.createIndex('status', 'status', { unique: false });
-            store.createIndex('updatedAt', 'updatedAt', { unique: false });
-          }
-        };
-
-        request.onsuccess = (event) => {
-          dbInstance = event.target.result;
-          resolve(dbInstance);
-        };
-
-        request.onerror = (event) => {
-          reject(event.target.error);
-        };
-      });
-    }
-
-    async function getAllCarsFromDB() {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
-        req.onsuccess = () => {
-          const list = req.result || [];
-          list.sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
-          resolve(list);
-        };
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function saveCarToDB(car) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.put(car);
-        req.onsuccess = () => resolve(car);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function deleteCarFromDB(id) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.delete(id);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function clearAndBulkInsertDB(cars) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        store.clear();
-        for (const car of cars) {
-          store.put(car);
-        }
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    // =========================================================================
-    // 4. SAMPLE CARS WITH STYLED SVG PLACEHOLDERS
-    // =========================================================================
-    function createStyledPlaceholderSVG(title, subtitle, accentColor1, accentColor2) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
-          <defs>
-            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#140926"/>
-              <stop offset="50%" stop-color="#1f0e38"/>
-              <stop offset="100%" stop-color="#0b0614"/>
-            </linearGradient>
-            <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="${accentColor1}"/>
-              <stop offset="100%" stop-color="${accentColor2}"/>
-            </linearGradient>
-          </defs>
-          <rect width="800" height="450" fill="url(#bg)"/>
-          <circle cx="400" cy="195" r="95" fill="url(#neon)" opacity="0.22"/>
-          <line x1="0" y1="310" x2="800" y2="310" stroke="${accentColor2}" stroke-width="2" opacity="0.4"/>
-          <line x1="0" y1="345" x2="800" y2="345" stroke="${accentColor1}" stroke-width="1.5" opacity="0.25"/>
-          <line x1="0" y1="385" x2="800" y2="385" stroke="${accentColor1}" stroke-width="1.5" opacity="0.15"/>
-          <path d="M170 285 L230 230 C255 208 295 200 345 200 L465 200 C515 200 555 215 585 240 L635 275 C648 282 652 295 645 305 L160 305 C152 298 158 290 170 285 Z" fill="none" stroke="url(#neon)" stroke-width="5" stroke-linejoin="round"/>
-          <circle cx="255" cy="305" r="34" fill="#0b0614" stroke="${accentColor2}" stroke-width="5"/>
-          <circle cx="255" cy="305" r="14" fill="${accentColor1}"/>
-          <circle cx="545" cy="305" r="34" fill="#0b0614" stroke="${accentColor2}" stroke-width="5"/>
-          <circle cx="545" cy="305" r="14" fill="${accentColor1}"/>
-          <text x="400" y="75" font-family="sans-serif" font-weight="800" font-size="28" fill="#ffffff" text-anchor="middle" letter-spacing="2">${title.toUpperCase()}</text>
-          <text x="400" y="106" font-family="sans-serif" font-weight="600" font-size="15" fill="${accentColor2}" text-anchor="middle" letter-spacing="3">${subtitle.toUpperCase()}</text>
-          <text x="400" y="422" font-family="sans-serif" font-size="13" fill="#a78bfa" opacity="0.75" text-anchor="middle">Sample • Tap Edit to upload your real in-game photo</text>
-        </svg>
-      `.trim();
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-    async function seedInitialDataIfNeeded() {
-      const existing = await getAllCarsFromDB();
-      if (existing.length === 0 && !localStorage.getItem(SEED_FLAG_KEY)) {
-        const now = Date.now();
-        const sampleCars = [
-          {
-            id: 'car_' + (now + 1),
-            name: 'Pegassi Torero XO',
-            status: 'Insured',
-            notes: 'Main hypercar for street races. Metallic purple paint, carbon wing, and max engine tune.',
-            photo: createStyledPlaceholderSVG('Pegassi Torero XO', 'Leonida Hypercar • Insured', '#ff2a85', '#00f0ff'),
-            createdAt: now + 1,
-            updatedAt: now + 1
-          },
-          {
-            id: 'car_' + (now),
-            name: 'Bravado Gauntlet Hellfire',
-            status: 'Registered',
-            notes: 'Found tuned near Vice Beach. Keeping it in the collection for muscle meets.',
-            photo: createStyledPlaceholderSVG('Bravado Gauntlet Hellfire', 'Muscle V8 • Registered', '#00f0ff', '#ff2a85'),
-            createdAt: now,
-            updatedAt: now
-          }
-        ];
-
-        for (const car of sampleCars) {
-          await saveCarToDB(car);
-        }
-        localStorage.setItem(SEED_FLAG_KEY, 'true');
-      }
-    }
-
-    // =========================================================================
-    // 5. APPLICATION STATE & RENDERING
-    // =========================================================================
-    let allCars = [];
-    let currentFilter = 'ALL';
-    let currentSearch = '';
-    let currentPhotoDataUrl = '';
+    let db = null;
+    let carsList = [];
+    let currentFilter = 'all';
+    let currentPhotoData = '';
+    let ownedGarages = parseInt(localStorage.getItem('leonida_garages') || '2', 10);
+    let gridCols = parseInt(localStorage.getItem('leonida_grid_cols') || '2', 10);
+    let garageBarVisible = localStorage.getItem('leonida_garage_bar') !== 'false';
 
     const STATUS_CONFIG = {
-      'Registered': {
-        badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40',
-        dotClass: 'bg-cyan-400',
-        nextStatus: 'Insured'
+      registered: {
+        label: 'Registered',
+        short: 'Reg',
+        badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40',
+        dot: 'bg-cyan-400',
+        next: 'insured'
       },
-      'Insured': {
-        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
-        dotClass: 'bg-emerald-400',
-        nextStatus: 'Can Sell'
+      insured: {
+        label: 'Insured',
+        short: 'Ins',
+        badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+        dot: 'bg-emerald-400',
+        next: 'sell'
       },
-      'Can Sell': {
-        badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/40',
-        dotClass: 'bg-amber-400',
-        nextStatus: 'Registered'
+      sell: {
+        label: 'Can Sell',
+        short: 'Sell',
+        badge: 'bg-amber-500/20 text-amber-300 border-amber-400/40',
+        dot: 'bg-amber-400',
+        next: 'registered'
       }
     };
 
-    async function refreshCars() {
-      allCars = await getAllCarsFromDB();
-      updateCounts();
+    // Generate High-Res Leonida Neon Icon & PWA Manifest
+    function setupPWA() {
+      const svgIcon = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#19072b"/>
+              <stop offset="50%" stop-color="#0d0d18"/>
+              <stop offset="100%" stop-color="#051c2c"/>
+            </linearGradient>
+            <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff2a85"/>
+              <stop offset="50%" stop-color="#ff7b00"/>
+              <stop offset="100%" stop-color="#ffe600"/>
+            </linearGradient>
+            <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="100%" stop-color="#ff2a85"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+          <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="url(#neon)" stroke-width="10" opacity="0.75"/>
+          <!-- Sunset -->
+          <circle cx="256" cy="230" r="135" fill="url(#sun)"/>
+          <rect x="100" y="242" width="312" height="10" fill="#120920"/>
+          <rect x="100" y="268" width="312" height="13" fill="#120920"/>
+          <rect x="100" y="298" width="312" height="16" fill="#120920"/>
+          <!-- Left Palm -->
+          <path d="M88 370 Q105 265 78 180" stroke="#090910" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path d="M78 180 Q35 160 18 190 M78 180 Q45 130 95 120 M78 180 Q120 140 140 180" stroke="#090910" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <!-- Right Palm -->
+          <path d="M424 370 Q407 265 434 180" stroke="#090910" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path d="M434 180 Q477 160 494 190 M434 180 Q467 130 417 120 M434 180 Q392 140 372 180" stroke="#090910" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <!-- Exotic Supercar Silhouette -->
+          <path d="M68 360 L98 312 L176 266 L324 266 L396 306 L444 328 L438 368 L68 368 Z" fill="#090a12" stroke="url(#neon)" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M186 276 L314 276 L360 306 L150 306 Z" fill="#162138"/>
+          <!-- Neon Underglow -->
+          <line x1="115" y1="382" x2="397" y2="382" stroke="#00f0ff" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+          <!-- Wheels -->
+          <circle cx="148" cy="366" r="36" fill="#090910" stroke="#00f0ff" stroke-width="11"/>
+          <circle cx="148" cy="366" r="14" fill="#ff2a85"/>
+          <circle cx="364" cy="366" r="36" fill="#090910" stroke="#ff2a85" stroke-width="11"/>
+          <circle cx="364" cy="366" r="14" fill="#00f0ff"/>
+          <!-- VI Badge -->
+          <text x="256" y="452" font-family="Arial, sans-serif" font-weight="900" font-size="44" fill="#ffffff" text-anchor="middle" letter-spacing="6">GARAGE VI</text>
+        </svg>
+      `;
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 512, 512);
+        const pngDataUrl = canvas.toDataURL('image/png');
+
+        document.getElementById('apple-touch-icon').href = pngDataUrl;
+        document.getElementById('favicon').href = pngDataUrl;
+
+        const manifest = {
+          name: 'Leonida Garage — GTA 6',
+          short_name: 'Leonida Garage',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#09090f',
+          theme_color: '#09090f',
+          icons: [{
+            src: pngDataUrl,
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable'
+          }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        document.getElementById('manifest-link').href = URL.createObjectURL(blob);
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+    }
+
+    // Garage Capacity & Visibility Controls
+    function applyGarageBarState() {
+      const bar = document.getElementById('garage-bar-container');
+      const compactBadge = document.getElementById('compact-slot-badge');
+      if (garageBarVisible) {
+        bar.classList.remove('hidden');
+        compactBadge.classList.add('hidden');
+      } else {
+        bar.classList.add('hidden');
+        compactBadge.classList.remove('hidden');
+      }
+    }
+
+    function toggleGarageBar() {
+      garageBarVisible = !garageBarVisible;
+      localStorage.setItem('leonida_garage_bar', garageBarVisible);
+      applyGarageBarState();
+    }
+
+    function changeGarages(delta) {
+      ownedGarages = Math.max(0, ownedGarages + delta);
+      localStorage.setItem('leonida_garages', ownedGarages);
       updateGarageCapacityUI();
+    }
+
+    function updateGarageCapacityUI() {
+      const maxSlots = ownedGarages + 2;
+      const usedSlots = carsList.length;
+      document.getElementById('garage-count').textContent = ownedGarages;
+
+      const capEl = document.getElementById('capacity-display');
+      const compactEl = document.getElementById('compact-slot-badge');
+      capEl.textContent = `${usedSlots} / ${maxSlots} slots`;
+      compactEl.textContent = `${usedSlots}/${maxSlots}`;
+
+      capEl.classList.remove('text-cyan-400', 'text-amber-400', 'text-red-400');
+      compactEl.classList.remove('text-zinc-200', 'text-amber-400', 'text-red-400');
+
+      if (usedSlots > maxSlots) {
+        capEl.classList.add('text-red-400');
+        compactEl.classList.add('text-red-400');
+      } else if (usedSlots === maxSlots) {
+        capEl.classList.add('text-amber-400');
+        compactEl.classList.add('text-amber-400');
+      } else {
+        capEl.classList.add('text-cyan-400');
+        compactEl.classList.add('text-zinc-200');
+      }
+    }
+
+    // Grid Column Switcher (1, 2, or 4 cols)
+    function setGridCols(cols) {
+      gridCols = cols;
+      localStorage.setItem('leonida_grid_cols', cols);
+      updateGridButtonsUI();
       renderCars();
     }
 
-    function updateCounts() {
-      const counts = {
-        ALL: allCars.length,
-        'Registered': allCars.filter(c => c.status === 'Registered').length,
-        'Insured': allCars.filter(c => c.status === 'Insured').length,
-        'Can Sell': allCars.filter(c => c.status === 'Can Sell').length
-      };
-
-      const subtitleEl = document.getElementById('header-subtitle');
-      subtitleEl.textContent = `${counts.ALL} ${counts.ALL === 1 ? 'vehicle in collection' : 'vehicles in collection'}`;
-
-      document.querySelectorAll('.filter-pill').forEach(btn => {
-        const filterKey = btn.getAttribute('data-filter');
-        const badge = btn.querySelector('.count-badge');
-        if (badge) badge.textContent = counts[filterKey] ?? 0;
-
-        if (filterKey === currentFilter) {
-          btn.className = 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 bg-gradient-to-r from-leonida-pink/30 to-purple-600/30 border-leonida-pink text-white shadow-neon-pink';
+    function updateGridButtonsUI() {
+      [1, 2, 4].forEach(c => {
+        const btn = document.getElementById(`grid-btn-${c}`);
+        if (c === gridCols) {
+          btn.classList.add('bg-white', 'text-black');
+          btn.classList.remove('text-zinc-400', 'hover:text-white');
         } else {
-          btn.className = 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 bg-leonida-surface border-leonida-border text-purple-300/80 hover:text-white';
+          btn.classList.remove('bg-white', 'text-black');
+          btn.classList.add('text-zinc-400', 'hover:text-white');
         }
+      });
+
+      const grid = document.getElementById('cars-grid');
+      grid.className = 'grid ' + (
+        gridCols === 1 ? 'grid-cols-1 gap-3.5' :
+        gridCols === 2 ? 'grid-cols-2 gap-2.5' :
+        'grid-cols-4 gap-1.5'
+      );
+    }
+
+    // IndexedDB Initialization
+    function initDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = (e) => {
+          db = e.target.result;
+          resolve(db);
+        };
+        request.onerror = (e) => reject(e.target.error);
       });
     }
 
-    function renderCars() {
-      const grid = document.getElementById('cars-grid');
-      const emptyState = document.getElementById('empty-state');
-      const emptyMsg = document.getElementById('empty-state-msg');
-
-      const query = currentSearch.trim().toLowerCase();
-
-      const filtered = allCars.filter(car => {
-        const matchesStatus = currentFilter === 'ALL' || car.status === currentFilter;
-        const matchesQuery = !query ||
-          car.name.toLowerCase().includes(query) ||
-          (car.notes && car.notes.toLowerCase().includes(query));
-        return matchesStatus && matchesQuery;
+    function getAllCars() {
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
       });
+    }
+
+    function putCar(car) {
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(car);
+        tx.oncomplete = () => resolve();
+      });
+    }
+
+    function removeCar(id) {
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+      });
+    }
+
+    function generateCarPlaceholder(name, color1 = '#ff2a85', color2 = '#00d2ff') {
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 360;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 640, 360);
+      grad.addColorStop(0, '#141422');
+      grad.addColorStop(1, '#09090f');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 640, 360);
+
+      ctx.strokeStyle = color1;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(40, 290);
+      ctx.lineTo(600, 290);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(name.toUpperCase(), 320, 175);
+
+      ctx.fillStyle = color2;
+      ctx.font = '600 14px Inter, sans-serif';
+      ctx.fillText('TAP TO ADD VEHICLE PHOTO', 320, 210);
+      return canvas.toDataURL('image/jpeg', 0.85);
+    }
+
+    async function seedDemoCarsIfEmpty() {
+      const existing = await getAllCars();
+      if (existing.length === 0 && !localStorage.getItem('leonida_initialized_en')) {
+        const demos = [
+          {
+            id: 'demo-1',
+            name: 'Pegassi Torero XO',
+            status: 'insured',
+            notes: 'Full HSW upgrade, pearl white paint, carbon wheels.',
+            photo: generateCarPlaceholder('Pegassi Torero XO', '#10b981', '#6ee7b7'),
+            updatedAt: Date.now()
+          },
+          {
+            id: 'demo-2',
+            name: 'Bravado Gauntlet Hellfire',
+            status: 'sell',
+            notes: 'Street meet prize car. Ready to sell if garage hits max capacity.',
+            photo: generateCarPlaceholder('Bravado Gauntlet Hellfire', '#f59e0b', '#fcd34d'),
+            updatedAt: Date.now() - 1000
+          }
+        ];
+        for (const item of demos) await putCar(item);
+        localStorage.setItem('leonida_initialized_en', 'true');
+      }
+    }
+
+    // Image Compression
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 800;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > MAX_WIDTH) {
+            height = Math.round((height * MAX_WIDTH) / width);
+            width = MAX_WIDTH;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          currentPhotoData = canvas.toDataURL('image/jpeg', 0.8);
+          showPreview(currentPhotoData);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showPreview(src) {
+      const preview = document.getElementById('photo-preview');
+      const placeholder = document.getElementById('photo-placeholder');
+      if (src) {
+        preview.src = src;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        preview.src = '';
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    // Filter & Render
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.className = 'filter-tab px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white/5 text-zinc-300 border border-white/10';
+      });
+      const active = document.getElementById(`tab-${filter}`);
+      active.className = 'filter-tab px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-black';
+      renderCars();
+    }
+
+    function updateCounters() {
+      document.getElementById('count-all').textContent = carsList.length;
+      document.getElementById('count-registered').textContent = carsList.filter(c => c.status === 'registered').length;
+      document.getElementById('count-insured').textContent = carsList.filter(c => c.status === 'insured').length;
+      document.getElementById('count-sell').textContent = carsList.filter(c => c.status === 'sell').length;
+      updateGarageCapacityUI();
+    }
+
+    function renderCars() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const grid = document.getElementById('cars-grid');
+      const empty = document.getElementById('empty-state');
+
+      const filtered = carsList
+        .sort((a, b) => b.updatedAt - a.updatedAt)
+        .filter(car => {
+          const matchesStatus = currentFilter === 'all' || car.status === currentFilter;
+          const matchesQuery = !query ||
+            car.name.toLowerCase().includes(query) ||
+            (car.notes && car.notes.toLowerCase().includes(query));
+          return matchesStatus && matchesQuery;
+        });
+
+      updateCounters();
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
-        grid.classList.add('hidden');
-        emptyState.classList.remove('hidden');
-        emptyState.classList.add('flex');
-
-        if (allCars.length > 0) {
-          emptyMsg.textContent = 'No vehicles match your current filter or search query.';
-        } else {
-          emptyMsg.textContent = 'Tap the "+" button below to snap or upload your first Leonida ride.';
-        }
+        empty.classList.remove('hidden');
         return;
       }
 
-      emptyState.classList.add('hidden');
-      emptyState.classList.remove('flex');
-      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
 
       grid.innerHTML = filtered.map(car => {
-        const st = STATUS_CONFIG[car.status] || STATUS_CONFIG['Registered'];
-        const safeName = escapeHTML(car.name);
-        const safeNotes = car.notes ? escapeHTML(car.notes) : '';
-        const imgSrc = car.photo || createStyledPlaceholderSVG(car.name, car.status, '#ff2a85', '#00f0ff');
+        const st = STATUS_CONFIG[car.status] || STATUS_CONFIG.registered;
+        const imgSrc = car.photo || generateCarPlaceholder(car.name);
 
+        // 4-Column Ultra Compact Card (Shows many vehicles on screen at once)
+        if (gridCols === 4) {
+          return `
+            <article onclick="openModal('${car.id}')" class="bg-[#12121a] border border-white/10 rounded-xl overflow-hidden shadow-md animate-fade flex flex-col cursor-pointer active:scale-95 transition">
+              <div class="relative aspect-square bg-black">
+                <img src="${imgSrc}" alt="${escapeHtml(car.name)}" class="w-full h-full object-cover" loading="lazy" />
+                <span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full ${st.dot} ring-2 ring-black/80" title="${st.label}"></span>
+              </div>
+              <div class="p-1.5">
+                <h3 class="text-[10px] font-bold text-white truncate leading-tight">${escapeHtml(car.name)}</h3>
+              </div>
+            </article>
+          `;
+        }
+
+        // 2-Column Balanced Card (Displays 4 vehicles comfortably on phone screen)
+        if (gridCols === 2) {
+          return `
+            <article class="bg-[#12121a] border border-white/10 rounded-2xl overflow-hidden shadow-lg animate-fade flex flex-col">
+              <div class="relative aspect-[16/10] bg-black cursor-pointer" onclick="openModal('${car.id}')">
+                <img src="${imgSrc}" alt="${escapeHtml(car.name)}" class="w-full h-full object-cover" loading="lazy" />
+                <button type="button" onclick="event.stopPropagation(); cycleStatus('${car.id}')"
+                  class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold border backdrop-blur-md ${st.badge} shadow-md">
+                  ${st.label}
+                </button>
+              </div>
+              <div class="p-2.5 flex-1 flex flex-col justify-between">
+                <div class="cursor-pointer" onclick="openModal('${car.id}')">
+                  <h3 class="text-xs font-extrabold text-white leading-snug truncate">${escapeHtml(car.name)}</h3>
+                  ${car.notes
+                    ? `<p class="text-[10px] text-zinc-400 mt-0.5 line-clamp-1">${escapeHtml(car.notes)}</p>`
+                    : `<p class="text-[10px] text-zinc-600 mt-0.5 italic">No notes</p>`
+                  }
+                </div>
+                <div class="mt-2 pt-1.5 border-t border-white/5 flex items-center justify-between gap-1">
+                  <button onclick="setCarStatus('${car.id}', 'registered')" class="flex-1 py-1 rounded text-[9px] font-bold transition ${car.status === 'registered' ? 'bg-cyan-500/20 text-cyan-300' : 'text-zinc-500 hover:text-zinc-300'}">Reg</button>
+                  <button onclick="setCarStatus('${car.id}', 'insured')" class="flex-1 py-1 rounded text-[9px] font-bold transition ${car.status === 'insured' ? 'bg-emerald-500/20 text-emerald-300' : 'text-zinc-500 hover:text-zinc-300'}">Ins</button>
+                  <button onclick="setCarStatus('${car.id}', 'sell')" class="flex-1 py-1 rounded text-[9px] font-bold transition ${car.status === 'sell' ? 'bg-amber-500/20 text-amber-300' : 'text-zinc-500 hover:text-zinc-300'}">Sell</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        // 1-Column Detailed Card
         return `
-          <article class="bg-leonida-card border border-leonida-border hover:border-leonida-pink/50 rounded-2xl overflow-hidden flex flex-col shadow-lg transition group">
-            <!-- 16:9 Featured Photo -->
-            <div class="relative aspect-video bg-leonida-bg overflow-hidden cursor-pointer" onclick="openLightbox('${car.id}')">
-              <img
-                src="${imgSrc}"
-                alt="${safeName}"
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-              >
-              <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-leonida-card via-leonida-card/40 to-transparent pointer-events-none"></div>
-
-              <!-- One-Tap Status Cycle Badge -->
-              <button
-                type="button"
-                onclick="event.stopPropagation(); cycleCarStatus('${car.id}')"
-                title="Tap to cycle status"
-                class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold border backdrop-blur-md flex items-center gap-1.5 shadow-md active:scale-95 transition ${st.badgeClass}"
-              >
-                <span class="w-2 h-2 rounded-full ${st.dotClass}"></span>
-                <span>${car.status}</span>
-                <svg class="w-3 h-3 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
-                </svg>
+          <article class="bg-[#12121a] border border-white/10 rounded-2xl overflow-hidden shadow-lg animate-fade flex flex-col">
+            <div class="relative aspect-video bg-black cursor-pointer" onclick="openModal('${car.id}')">
+              <img src="${imgSrc}" alt="${escapeHtml(car.name)}" class="w-full h-full object-cover" loading="lazy" />
+              <button type="button" onclick="event.stopPropagation(); cycleStatus('${car.id}')" title="Tap to switch status"
+                class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold border backdrop-blur-md ${st.badge} shadow-md">
+                ${st.label}
               </button>
             </div>
-
-            <!-- Card Body -->
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-display font-bold text-base text-white leading-snug line-clamp-1" title="${safeName}">
-                  ${safeName}
-                </h3>
-                ${safeNotes
-                  ? `<p class="text-xs text-purple-200/75 mt-1.5 line-clamp-2 leading-relaxed">${safeNotes}</p>`
-                  : `<p class="text-xs text-purple-300/35 italic mt-1.5">No tuning notes added.</p>`
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHtml(car.name)}</h3>
+                  <button onclick="openModal('${car.id}')" class="text-zinc-400 hover:text-white p-1 -mr-1 -mt-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                    </svg>
+                  </button>
+                </div>
+                ${car.notes
+                  ? `<p class="text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed">${escapeHtml(car.notes)}</p>`
+                  : `<p class="text-[11px] text-zinc-600 mt-1.5 italic">No notes</p>`
                 }
               </div>
 
-              <!-- Footer Bar: Direct Status Switcher + Edit/Delete -->
-              <div class="pt-2.5 border-t border-leonida-border/70 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1 bg-leonida-bg/80 p-1 rounded-xl border border-leonida-border/60">
-                  <button
-                    type="button"
-                    onclick="setCarStatusDirect('${car.id}', 'Registered')"
-                    class="px-2 py-1 rounded-lg text-[10px] font-semibold transition ${car.status === 'Registered' ? 'bg-cyan-500/25 text-cyan-300 border border-cyan-400/40' : 'text-purple-300/50 hover:text-cyan-300'}"
-                    title="Set status: Registered"
-                  >Reg.</button>
-                  <button
-                    type="button"
-                    onclick="setCarStatusDirect('${car.id}', 'Insured')"
-                    class="px-2 py-1 rounded-lg text-[10px] font-semibold transition ${car.status === 'Insured' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'text-purple-300/50 hover:text-emerald-300'}"
-                    title="Set status: Insured"
-                  >Insured</button>
-                  <button
-                    type="button"
-                    onclick="setCarStatusDirect('${car.id}', 'Can Sell')"
-                    class="px-2 py-1 rounded-lg text-[10px] font-semibold transition ${car.status === 'Can Sell' ? 'bg-amber-500/25 text-amber-300 border border-amber-400/40' : 'text-purple-300/50 hover:text-amber-300'}"
-                    title="Set status: Can Sell"
-                  >Sell</button>
-                </div>
-
-                <!-- Edit & Delete Buttons -->
-                <div class="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onclick="openCarModal('${car.id}')"
-                    aria-label="Edit ${safeName}"
-                    class="p-2 rounded-xl bg-leonida-surface hover:bg-leonida-border text-cyan-300 border border-leonida-border transition active:scale-95"
-                    title="Edit vehicle"
-                  >
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    onclick="askDeleteCar('${car.id}')"
-                    aria-label="Delete ${safeName}"
-                    class="p-2 rounded-xl bg-leonida-surface hover:bg-rose-500/20 text-rose-400 border border-leonida-border hover:border-rose-500/40 transition active:scale-95"
-                    title="Delete vehicle"
-                  >
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                    </svg>
-                  </button>
+              <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between gap-1">
+                <span class="text-[10px] text-zinc-500 uppercase font-semibold">Quick status:</span>
+                <div class="flex gap-1">
+                  <button onclick="setCarStatus('${car.id}', 'registered')" class="px-2 py-0.5 rounded text-[10px] font-bold transition ${car.status === 'registered' ? 'bg-cyan-500/20 text-cyan-300' : 'text-zinc-500 hover:text-zinc-300'}">Reg.</button>
+                  <button onclick="setCarStatus('${car.id}', 'insured')" class="px-2 py-0.5 rounded text-[10px] font-bold transition ${car.status === 'insured' ? 'bg-emerald-500/20 text-emerald-300' : 'text-zinc-500 hover:text-zinc-300'}">Ins.</button>
+                  <button onclick="setCarStatus('${car.id}', 'sell')" class="px-2 py-0.5 rounded text-[10px] font-bold transition ${car.status === 'sell' ? 'bg-amber-500/20 text-amber-300' : 'text-zinc-500 hover:text-zinc-300'}">Sell</button>
                 </div>
               </div>
             </div>
@@ -972,403 +807,176 @@
       }).join('');
     }
 
-    // =========================================================================
-    // 6. FILTERS, SEARCH & ONE-TAP STATUS SWITCHING
-    // =========================================================================
-    function setFilter(filter) {
-      currentFilter = filter;
-      updateCounts();
-      renderCars();
-    }
-
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      currentSearch = e.target.value;
-      const clearBtn = document.getElementById('btn-clear-search');
-      if (currentSearch.length > 0) {
-        clearBtn.classList.remove('hidden');
-      } else {
-        clearBtn.classList.add('hidden');
-      }
-      renderCars();
-    });
-
-    function clearSearch() {
-      const input = document.getElementById('search-input');
-      input.value = '';
-      currentSearch = '';
-      document.getElementById('btn-clear-search').classList.add('hidden');
-      renderCars();
-    }
-
-    async function cycleCarStatus(id) {
-      const car = allCars.find(c => c.id === id);
+    async function cycleStatus(id) {
+      const car = carsList.find(c => c.id === id);
       if (!car) return;
-      const next = (STATUS_CONFIG[car.status] || STATUS_CONFIG['Registered']).nextStatus;
-      await setCarStatusDirect(id, next);
+      const nextStatus = STATUS_CONFIG[car.status]?.next || 'registered';
+      await setCarStatus(id, nextStatus);
     }
 
-    async function setCarStatusDirect(id, newStatus) {
-      const car = allCars.find(c => c.id === id);
+    async function setCarStatus(id, newStatus) {
+      const car = carsList.find(c => c.id === id);
       if (!car || car.status === newStatus) return;
       car.status = newStatus;
       car.updatedAt = Date.now();
-      await saveCarToDB(car);
-      await refreshCars();
-      showToast(`Status: ${newStatus}`);
+      await putCar(car);
+      renderCars();
+      showToast(`Status: ${STATUS_CONFIG[newStatus].label}`);
     }
 
-    // =========================================================================
-    // 7. HTML5 CANVAS IMAGE COMPRESSION (MAX 800PX, 0.8 JPEG)
-    // =========================================================================
-    function compressImageFile(file, maxWidth = 800, quality = 0.8) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          const img = new Image();
-          img.onload = () => {
-            let width = img.width;
-            let height = img.height;
-
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#0b0614';
-            ctx.fillRect(0, 0, width, height);
-            ctx.drawImage(img, 0, 0, width, height);
-
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve(compressedDataUrl);
-          };
-          img.onerror = () => reject(new Error('Failed to decode image'));
-          img.src = event.target.result;
-        };
-        reader.onerror = () => reject(new Error('Failed to read file'));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handlePhotoSelect(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const loadingEl = document.getElementById('photo-loading');
-      loadingEl.classList.remove('hidden');
-
-      try {
-        const compressed = await compressImageFile(file, 800, 0.8);
-        setPreviewPhoto(compressed);
-        showToast('Photo optimized!');
-      } catch (err) {
-        console.error(err);
-        showToast('Error processing photo.');
-      } finally {
-        loadingEl.classList.add('hidden');
-        event.target.value = '';
-      }
-    }
-
-    function setPreviewPhoto(dataUrl) {
-      currentPhotoDataUrl = dataUrl || '';
-      const previewImg = document.getElementById('photo-preview');
-      const placeholder = document.getElementById('photo-placeholder');
-      const removeBtn = document.getElementById('btn-remove-photo');
-
-      if (currentPhotoDataUrl) {
-        previewImg.src = currentPhotoDataUrl;
-        previewImg.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-        removeBtn.classList.remove('hidden');
-      } else {
-        previewImg.src = '';
-        previewImg.classList.add('hidden');
-        placeholder.classList.remove('hidden');
-        removeBtn.classList.add('hidden');
-      }
-    }
-
-    function clearPhoto() {
-      setPreviewPhoto('');
-    }
-
-    // =========================================================================
-    // 8. ADD / EDIT VEHICLE MODAL
-    // =========================================================================
-    function selectFormStatus(status) {
-      document.getElementById('car-status').value = status;
-      document.querySelectorAll('.status-option').forEach(btn => {
-        const btnStatus = btn.getAttribute('data-status');
-        if (btnStatus === status) {
-          if (status === 'Registered') {
-            btn.className = 'status-option py-2.5 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition bg-cyan-500/20 border-cyan-400 text-cyan-200 shadow-neon-cyan';
-          } else if (status === 'Insured') {
-            btn.className = 'status-option py-2.5 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition bg-emerald-500/20 border-emerald-400 text-emerald-200';
-          } else {
-            btn.className = 'status-option py-2.5 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition bg-amber-500/20 border-amber-400 text-amber-200';
-          }
-        } else {
-          btn.className = 'status-option py-2.5 px-2 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1 transition bg-leonida-bg border-leonida-border text-purple-300/60 hover:text-white';
-        }
-      });
-    }
-
-    function openCarModal(carId = null) {
+    // Modal Controls
+    function openModal(id = null) {
       const modal = document.getElementById('car-modal');
-      const titleEl = document.getElementById('modal-title');
-      const idInput = document.getElementById('car-id');
-      const nameInput = document.getElementById('car-name');
-      const notesInput = document.getElementById('car-notes');
-
-      if (carId) {
-        const car = allCars.find(c => c.id === carId);
-        if (!car) return;
-        titleEl.textContent = 'Edit Vehicle';
-        idInput.value = car.id;
-        nameInput.value = car.name;
-        notesInput.value = car.notes || '';
-        selectFormStatus(car.status || 'Registered');
-        setPreviewPhoto(car.photo || '');
-      } else {
-        titleEl.textContent = 'New Vehicle';
-        idInput.value = '';
-        nameInput.value = '';
-        notesInput.value = '';
-        selectFormStatus('Registered');
-        setPreviewPhoto('');
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeCarModal() {
-      const modal = document.getElementById('car-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function handleSaveCar(event) {
-      event.preventDefault();
-      const id = document.getElementById('car-id').value;
-      const name = document.getElementById('car-name').value.trim();
-      const status = document.getElementById('car-status').value;
-      const notes = document.getElementById('car-notes').value.trim();
-
-      if (!name) {
-        showToast('Please enter the car name or model.');
-        return;
-      }
-
-      const now = Date.now();
-      let carObj;
+      const title = document.getElementById('modal-title');
+      const deleteBtn = document.getElementById('delete-btn');
+      document.getElementById('car-form').reset();
+      document.getElementById('photo-input').value = '';
 
       if (id) {
-        const existing = allCars.find(c => c.id === id);
-        carObj = {
-          ...existing,
-          name,
-          status,
-          notes,
-          photo: currentPhotoDataUrl,
-          updatedAt: now
-        };
+        const car = carsList.find(c => c.id === id);
+        if (!car) return;
+        title.textContent = 'Edit Vehicle';
+        document.getElementById('car-id').value = car.id;
+        document.getElementById('car-name').value = car.name;
+        document.getElementById('car-notes').value = car.notes || '';
+        const radio = document.querySelector(`input[name="car-status"][value="${car.status}"]`);
+        if (radio) radio.checked = true;
+        currentPhotoData = car.photo || '';
+        showPreview(currentPhotoData);
+        deleteBtn.classList.remove('hidden');
       } else {
-        carObj = {
-          id: 'car_' + now + '_' + Math.random().toString(36).slice(2, 6),
-          name,
-          status,
-          notes,
-          photo: currentPhotoDataUrl,
-          createdAt: now,
-          updatedAt: now
-        };
+        title.textContent = 'New Vehicle';
+        document.getElementById('car-id').value = '';
+        currentPhotoData = '';
+        showPreview('');
+        deleteBtn.classList.add('hidden');
       }
 
-      await saveCarToDB(carObj);
-      closeCarModal();
-      await refreshCars();
-      showToast(id ? 'Vehicle updated!' : 'Vehicle added to garage!');
+      modal.classList.remove('hidden');
     }
 
-    // =========================================================================
-    // 9. DELETE CONFIRMATION & FULLSCREEN LIGHTBOX
-    // =========================================================================
-    function askDeleteCar(id) {
-      const car = allCars.find(c => c.id === id);
-      if (!car) return;
+    function closeModal() {
+      document.getElementById('car-modal').classList.add('hidden');
+    }
 
-      document.getElementById('confirm-car-name').textContent = `Permanently delete "${car.name}"?`;
-      const confirmBtn = document.getElementById('btn-confirm-delete');
-      confirmBtn.onclick = async () => {
-        await deleteCarFromDB(id);
-        closeConfirmModal();
-        await refreshCars();
-        showToast('Vehicle removed.');
+    async function saveCar(e) {
+      e.preventDefault();
+      const id = document.getElementById('car-id').value || 'car-' + Date.now();
+      const name = document.getElementById('car-name').value.trim();
+      const status = document.querySelector('input[name="car-status"]:checked').value;
+      const notes = document.getElementById('car-notes').value.trim();
+
+      if (!name) return;
+
+      const carObj = {
+        id,
+        name,
+        status,
+        notes,
+        photo: currentPhotoData,
+        updatedAt: Date.now()
       };
 
-      const modal = document.getElementById('confirm-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      await putCar(carObj);
+      carsList = await getAllCars();
+      closeModal();
+      renderCars();
+      showToast('Vehicle saved!');
     }
 
-    function closeConfirmModal() {
-      const modal = document.getElementById('confirm-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    async function deleteCurrentCar() {
+      const id = document.getElementById('car-id').value;
+      if (!id) return;
+      if (confirm('Remove this vehicle from your collection?')) {
+        await removeCar(id);
+        carsList = await getAllCars();
+        closeModal();
+        renderCars();
+        showToast('Vehicle removed.');
+      }
     }
 
-    function openLightbox(id) {
-      const car = allCars.find(c => c.id === id);
-      if (!car) return;
-      const imgSrc = car.photo || createStyledPlaceholderSVG(car.name, car.status, '#ff2a85', '#00f0ff');
-      document.getElementById('lightbox-img').src = imgSrc;
-      document.getElementById('lightbox-caption').textContent = `${car.name} • ${car.status}`;
-      const modal = document.getElementById('lightbox-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeLightbox() {
-      const modal = document.getElementById('lightbox-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // =========================================================================
-    // 10. SETTINGS, BACKUP EXPORT & IMPORT (.JSON)
-    // =========================================================================
+    // Settings & Backup
     function openSettingsModal() {
-      const modal = document.getElementById('settings-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      document.getElementById('settings-modal').classList.remove('hidden');
     }
 
     function closeSettingsModal() {
-      const modal = document.getElementById('settings-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('settings-modal').classList.add('hidden');
     }
 
-    async function exportBackup() {
-      try {
-        const cars = await getAllCarsFromDB();
-        const ownedGarages = getOwnedGarages();
-        const payload = {
-          app: 'Leonida Garage - GTA 6 Car Tracker',
-          developer: "roots'",
-          version: 1,
-          exportedAt: new Date().toISOString(),
-          ownedGarages,
-          totalVehicles: cars.length,
-          vehicles: cars
-        };
-
-        const jsonStr = JSON.stringify(payload, null, 2);
-        const blob = new Blob([jsonStr], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-
-        const dateTag = new Date().toISOString().slice(0, 10);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `leonida-garage-backup-${dateTag}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-
-        showToast(`Backup exported (${cars.length} cars)!`);
-      } catch (err) {
-        console.error(err);
-        showToast('Error exporting backup.');
-      }
+    function exportBackup() {
+      const payload = {
+        ownedGarages,
+        vehicles: carsList
+      };
+      const dataStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const date = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `leonida-garage-backup-${date}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported!');
     }
 
-    async function importBackup(event) {
-      const file = event.target.files && event.target.files[0];
+    function importBackup(event) {
+      const file = event.target.files[0];
       if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedVehicles = Array.isArray(parsed) ? parsed : parsed.vehicles;
+          if (!Array.isArray(importedVehicles)) throw new Error('Invalid format');
 
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
+          if (typeof parsed.ownedGarages === 'number') {
+            ownedGarages = parsed.ownedGarages;
+            localStorage.setItem('leonida_garages', ownedGarages);
+          }
 
-        const vehicles = Array.isArray(parsed) ? parsed : parsed.vehicles;
-        if (!Array.isArray(vehicles)) {
-          throw new Error('Invalid backup format.');
+          for (const item of importedVehicles) {
+            if (item.id && item.name) {
+              await putCar(item);
+            }
+          }
+          carsList = await getAllCars();
+          renderCars();
+          closeSettingsModal();
+          showToast(`${importedVehicles.length} vehicles restored!`);
+        } catch (err) {
+          alert('Error reading backup file. Make sure it is a valid .JSON exported from this app.');
         }
-
-        if (typeof parsed.ownedGarages === 'number' && parsed.ownedGarages >= 0) {
-          setOwnedGarages(parsed.ownedGarages);
-        }
-
-        const validVehicles = vehicles
-          .filter(v => v && typeof v.name === 'string' && v.name.trim().length > 0)
-          .map((v, idx) => ({
-            id: v.id || ('car_imp_' + Date.now() + '_' + idx),
-            name: v.name.trim(),
-            status: ['Registered', 'Insured', 'Can Sell'].includes(v.status) ? v.status : 'Registered',
-            notes: typeof v.notes === 'string' ? v.notes : '',
-            photo: typeof v.photo === 'string' ? v.photo : '',
-            createdAt: v.createdAt || Date.now(),
-            updatedAt: v.updatedAt || Date.now()
-          }));
-
-        await clearAndBulkInsertDB(validVehicles);
-        localStorage.setItem(SEED_FLAG_KEY, 'true');
-        closeSettingsModal();
-        await refreshCars();
-        showToast(`${validVehicles.length} vehicles restored!`);
-      } catch (err) {
-        console.error(err);
-        showToast('Invalid or corrupted .json file.');
-      } finally {
-        event.target.value = '';
-      }
+      };
+      reader.readAsText(file);
     }
 
-    // =========================================================================
-    // 11. UTILITIES & INITIALIZATION
-    // =========================================================================
-    function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    let toastTimeout = null;
-    function showToast(message) {
+    function showToast(msg) {
       const toast = document.getElementById('toast');
-      const content = document.getElementById('toast-content');
-      content.textContent = message;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2400);
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
     }
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      initPWA();
-      try {
-        await openDB();
-        await seedInitialDataIfNeeded();
-        await refreshCars();
-      } catch (err) {
-        console.error('Error initializing IndexedDB:', err);
-        showToast('Error accessing offline storage.');
-      }
-    });
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // App Boot
+    (async function boot() {
+      setupPWA();
+      applyGarageBarState();
+      updateGridButtonsUI();
+      await initDB();
+      await seedDemoCarsIfEmpty();
+      carsList = await getAllCars();
+      renderCars();
+    })();
   </script>
 </body>
 </html>
