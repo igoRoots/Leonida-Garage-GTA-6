@@ -31,3 +31,13 @@ A base v3 contém 370 registros: 352 classificados como carros e 18 como motos. 
 O catálogo público do MeowDB informa 420 entradas no momento da consulta, incluindo carros, motos, barcos, aeronaves e especiais. Esta atualização filtra e enriquece os registros da base fornecida e acrescenta algumas entradas nomeadas que aparecem no catálogo, mas não afirma cobrir todas as 420 entradas nem que todas as variantes podem ser guardadas. Nomes sem contraparte real confiável ficam com `realName` vazio em vez de receber uma identificação inventada.
 
 As inspirações reais são referências comunitárias e podem ser aproximadas; não são necessariamente confirmações oficiais da Rockstar.
+
+
+### Correção do Sultan (v1.7.1)
+
+A busca exata por “Sultan” agora aponta para Emperor Sultan, com referência real Lexus IS / Mitsubishi Lancer Evolution VI / Subaru Impreza. A antiga entrada “Karin Sultan” foi mantida apenas como rótulo pré-lançamento e não disputa mais o alias “Sultan”.
+
+
+### Correção adicional — Sultan (v1.8)
+
+O nome exato `Sultan` agora aponta sem ambiguidade para `Emperor Sultan`. A referência real foi ajustada para Lexus IS, Mitsubishi Lancer Evolution VI e Subaru Impreza WRX. A antiga entrada pré-lançamento `Karin Sultan` foi distinguida para não competir pelo mesmo apelido. O cache do service worker foi atualizado para forçar a versão nova.

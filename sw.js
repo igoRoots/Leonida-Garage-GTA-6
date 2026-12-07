@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gta6-tracker-v3';
+const CACHE_NAME = 'gta6-tracker-v4';
 
 const ASSETS_TO_CACHE = [
   './',

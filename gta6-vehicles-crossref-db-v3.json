@@ -1672,7 +1672,7 @@
   {
     "fullName": "Emperor Sultan",
     "scooterBros": "Sultan",
-    "realName": "Subaru Impreza WRX STI",
+    "realName": "Lexus IS / Mitsubishi Lancer Evolution VI / Subaru Impreza",
     "category": "car",
     "aliases": [
       "Emperor Sultan",
@@ -2223,12 +2223,11 @@
   },
   {
     "fullName": "Karin Sultan",
-    "scooterBros": "Sultan",
-    "realName": "Subaru Impreza WRX STI / Lexus IS",
+    "scooterBros": "Karin Sultan (nome pré-lançamento)",
+    "realName": "Subaru Impreza WRX / Lexus IS (referência de versões anteriores)",
     "category": "car",
     "aliases": [
-      "Karin Sultan",
-      "Sultan"
+      "Karin Sultan (nome pré-lançamento)"
     ]
   },
   {
