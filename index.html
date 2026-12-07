@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#09090f" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Leonida Garage" />
   <title>Leonida Garage — GTA 6 Car Tracker</title>
-  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
-  <link id="favicon" rel="icon" type="image/png" href="" />
-  <link id="manifest-link" rel="manifest" href="" />
+  <link rel="manifest" href="./manifest.json" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="./icon-512.png" />
+  <link id="favicon" rel="icon" type="image/png" href="./icon-512.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -52,7 +53,6 @@
     <div class="max-w-3xl mx-auto">
       <div class="flex items-center justify-between gap-2 mb-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
-          <!-- Custom SVG Logo Icon -->
           <div class="w-9 h-9 rounded-xl overflow-hidden shadow-lg shadow-pink-500/20 shrink-0 border border-white/15">
             <svg viewBox="0 0 100 100" class="w-full h-full">
               <defs>
@@ -75,12 +75,10 @@
               <rect x="20" y="48" width="60" height="2.5" fill="#180828"/>
               <rect x="20" y="54" width="60" height="3" fill="#180828"/>
               <rect x="20" y="61" width="60" height="4" fill="#180828"/>
-              <!-- Palm Trees -->
               <path d="M18 72 Q21 52 16 36" stroke="#09090f" stroke-width="3" fill="none"/>
               <path d="M16 36 Q8 32 4 38 M16 36 Q10 26 20 24 M16 36 Q24 28 28 36" stroke="#09090f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
               <path d="M82 72 Q79 52 84 36" stroke="#09090f" stroke-width="3" fill="none"/>
               <path d="M84 36 Q92 32 96 38 M84 36 Q90 26 80 24 M84 36 Q76 28 72 36" stroke="#09090f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-              <!-- Supercar Silhouette -->
               <path d="M14 70 L20 61 L35 52 L63 52 L77 60 L86 64 L85 72 L14 72 Z" fill="#0b0c14" stroke="url(#carGrad)" stroke-width="2.5" stroke-linejoin="round"/>
               <path d="M37 54 L61 54 L70 60 L30 60 Z" fill="#1b263b"/>
               <circle cx="29" cy="72" r="7" fill="#09090f" stroke="#00f0ff" stroke-width="2.5"/>
@@ -94,9 +92,14 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Install PWA Prompt Button (visible when Android Chrome allows direct install) -->
+          <button id="install-pwa-btn" onclick="triggerPWAInstall()" class="hidden px-2.5 py-1.5 rounded-xl neon-gradient text-white text-[11px] font-bold shadow-md shadow-pink-500/20">
+            Install App
+          </button>
+
           <!-- Toggle Garage Bar Visibility Button -->
           <button onclick="toggleGarageBar()" id="toggle-garage-btn" title="Show/Hide Garage Counter" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 transition flex items-center gap-1 text-xs">
-            <svg id="garage-eye-icon" class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
             </svg>
             <span id="compact-slot-badge" class="font-bold text-[11px] text-zinc-200">2/4</span>
@@ -143,11 +146,11 @@
           <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
           </svg>
-          <input id="search-input" type="text" placeholder="Search model or notes..." oninput="renderCars()"
+          <input id="search-input" type="text" placeholder="Search GTA name, real car or notes..." oninput="renderCars()"
             class="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-500/60 transition" />
         </div>
 
-        <!-- View Mode Toggle: 1 Col | 2 Cols (4 on screen) | 4 Cols -->
+        <!-- View Mode Toggle: 1 Col | 2 Cols | 4 Cols -->
         <div class="flex items-center bg-white/5 border border-white/10 rounded-xl p-0.5 shrink-0" title="Grid Layout">
           <button onclick="setGridCols(1)" id="grid-btn-1" class="px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1" title="1 Column (Detailed)">
             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="5" rx="1"/><rect x="2" y="9" width="12" height="5" rx="1"/></svg>
@@ -211,7 +214,7 @@
   <!-- Add / Edit Vehicle Modal -->
   <div id="car-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-[#12121a] border border-white/15 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto animate-fade">
-      <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center justify-between mb-3.5">
         <h2 id="modal-title" class="text-base font-extrabold text-white">Add Vehicle</h2>
         <button onclick="closeModal()" class="p-1.5 rounded-lg bg-white/5 text-zinc-400 hover:text-white">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -220,37 +223,64 @@
         </button>
       </div>
 
-      <form id="car-form" onsubmit="saveCar(event)" class="space-y-4">
+      <form id="car-form" onsubmit="saveCar(event)" class="space-y-3.5">
         <input type="hidden" id="car-id" />
 
-        <!-- Photo Picker -->
+        <!-- Photo Picker with Explicit Camera & Gallery Buttons -->
         <div>
           <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Vehicle Photo</label>
-          <div onclick="document.getElementById('photo-input').click()"
-            class="relative aspect-video w-full rounded-2xl bg-[#09090f] border-2 border-dashed border-white/15 hover:border-pink-500/60 overflow-hidden flex flex-col items-center justify-center cursor-pointer transition group">
+          <div class="relative aspect-video w-full rounded-2xl bg-[#09090f] border border-white/15 overflow-hidden flex flex-col items-center justify-center">
             <img id="photo-preview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
-            <div id="photo-placeholder" class="text-center p-4">
-              <svg class="w-8 h-8 text-zinc-500 group-hover:text-pink-400 mx-auto mb-1.5 transition" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <div id="photo-placeholder" class="text-center p-3">
+              <p class="text-xs font-medium text-zinc-400">No photo selected yet</p>
+              <p class="text-[10px] text-zinc-600 mt-0.5">Use Camera or Gallery below</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mt-2">
+            <button type="button" onclick="document.getElementById('camera-input').click()"
+              class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-bold text-white flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
-              <span class="text-xs font-medium text-zinc-300 block">Tap to pick from gallery or take photo</span>
-              <span class="text-[11px] text-zinc-500">Auto-compressed for fast offline storage</span>
-            </div>
+              Take Photo
+            </button>
+            <button type="button" onclick="document.getElementById('gallery-input').click()"
+              class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-200 flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              Gallery
+            </button>
           </div>
-          <input type="file" id="photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+          <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)" />
+          <input type="file" id="gallery-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
         </div>
 
-        <!-- Model Name -->
+        <!-- GTA Model Name + Autocomplete -->
         <div>
-          <label for="car-name" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Car Name / Model *</label>
-          <input type="text" id="car-name" required placeholder="e.g. Pegassi Torero XO, Bravado Gauntlet..."
+          <label for="car-name" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">GTA 6 Car Name / Model *</label>
+          <input type="text" id="car-name" list="gta-models-list" required placeholder="e.g. Pegassi Torero XO, Bravado Banshee..."
+            oninput="autoMatchRealCar(this.value)"
             class="w-full bg-[#09090f] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-pink-500" />
+          <datalist id="gta-models-list"></datalist>
+        </div>
+
+        <!-- Real-World Counterpart (Auto-filled & Selectable) -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="car-real-name" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider">Real-World Equivalent</label>
+            <span id="auto-match-badge" class="hidden text-[10px] font-bold text-cyan-400">Auto-matched</span>
+          </div>
+          <input type="text" id="car-real-name" list="real-models-list" placeholder="Auto-filled from GTA name or select..."
+            class="w-full bg-[#09090f] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-cyan-200 placeholder-zinc-600 focus:outline-none focus:border-cyan-400" />
+          <datalist id="real-models-list"></datalist>
         </div>
 
         <!-- Status -->
         <div>
-          <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Status *</label>
+          <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">Status *</label>
           <div class="grid grid-cols-3 gap-2">
             <label class="cursor-pointer">
               <input type="radio" name="car-status" value="registered" class="peer hidden" checked />
@@ -275,13 +305,13 @@
 
         <!-- Notes -->
         <div>
-          <label for="car-notes" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Notes</label>
+          <label for="car-notes" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">Notes</label>
           <textarea id="car-notes" rows="2" placeholder="Tuning specs, custom paint, HSW upgrades, resale value..."
-            class="w-full bg-[#09090f] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-pink-500 resize-none"></textarea>
+            class="w-full bg-[#09090f] border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-pink-500 resize-none"></textarea>
         </div>
 
         <!-- Form Actions -->
-        <div class="flex items-center gap-2.5 pt-2">
+        <div class="flex items-center gap-2.5 pt-1">
           <button type="button" id="delete-btn" onclick="deleteCurrentCar()" class="hidden px-4 py-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-bold hover:bg-red-500/25 transition">
             Delete
           </button>
@@ -306,7 +336,7 @@
       </div>
 
       <p class="text-xs text-zinc-400 mb-3 leading-relaxed">
-        All vehicles and photos are stored locally on your device. Export a backup file anytime to transfer your garage to another phone.
+        All vehicles and photos are stored locally in <code class="text-cyan-400">LeonidaGarageDB</code>. Export a backup file anytime to protect your collection.
       </p>
 
       <div class="space-y-2 mb-5">
@@ -328,7 +358,7 @@
       <!-- Developer Credits -->
       <div class="pt-3 border-t border-white/10 text-center">
         <p class="text-[11px] uppercase tracking-widest text-zinc-500 font-semibold">About App</p>
-        <p class="text-xs text-zinc-300 mt-1">Leonida Garage v1.1</p>
+        <p class="text-xs text-zinc-300 mt-1">Leonida Garage v1.2</p>
         <p class="text-xs text-zinc-400 mt-0.5">Developed by <span class="font-bold text-pink-400">roots'</span></p>
       </div>
     </div>
@@ -338,14 +368,117 @@
   <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden bg-zinc-900 border border-white/15 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl"></div>
 
   <script>
+    // KEEP EXACT SAME DATABASE NAME SO EXISTING SAVED CARS ARE PRESERVED
     const DB_NAME = 'LeonidaGarageDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'vehicles';
+
+    // GTA 6 / HD Universe <-> Real-World Counterparts Database
+    const GTA_REAL_CAR_MAP = {
+      "Albany Buccaneer": "Buick Riviera (1965)",
+      "Albany Cavalcade XL": "Cadillac Escalade (5th Gen)",
+      "Albany Primo": "Cadillac Allante / Sedan DeVille",
+      "Albany Washington": "Lincoln Town Car",
+      "Annis Elegy RH8": "Nissan GT-R (R35)",
+      "Annis Euros": "Nissan 370Z (Z34)",
+      "Annis ZR350": "Mazda RX-7 (FD3S)",
+      "Benefactor Schafter V12": "Mercedes-Benz E63 AMG (W212)",
+      "Benefactor Schlagen GT": "Mercedes-AMG GT",
+      "Benefactor SM722": "Mercedes-Benz SLR McLaren Stirling Moss",
+      "Bravado Banshee": "Dodge Viper (VX)",
+      "Bravado Banshee GTS": "Dodge Viper GTS (5th Gen)",
+      "Bravado Buffalo EVX": "Dodge Charger Daytona SRT",
+      "Bravado Buffalo STX": "Dodge Charger SRT Hellcat",
+      "Bravado Dorado": "Dodge Durango (1st Gen)",
+      "Bravado Gauntlet Classic": "Dodge Challenger (1970)",
+      "Bravado Gauntlet Hellfire": "Dodge Challenger SRT Demon",
+      "Bravado Greenwood": "Dodge Monaco (1977)",
+      "Cheval Picador": "Chevrolet El Camino (1970)",
+      "Coil Cyclone": "Rimac Concept One",
+      "Coil Raiden": "Tesla Model S",
+      "Declasse Granger 3600LX": "Chevrolet Suburban (12th Gen)",
+      "Declasse Impaler LX": "Chevrolet Impala (1980)",
+      "Declasse Impaler SZ": "Chevrolet Impala SS (1996)",
+      "Declasse Sabre Turbo": "Oldsmobile Cutlass / Chevelle",
+      "Declasse Tulip": "Chevrolet Chevelle Malibu (1972)",
+      "Declasse Vigero ZX": "Chevrolet Camaro ZL1 (6th Gen)",
+      "Dewbauchee Champion": "Aston Martin Victor",
+      "Dewbauchee Vagner": "Aston Martin Valkyrie",
+      "Dinka Blista Kanjo": "Honda Civic Type R (EK9)",
+      "Dinka Jester Classic": "Toyota Supra Mk4 (A80)",
+      "Dinka Jester RR": "Toyota GR Supra (A90)",
+      "Dinka RT3000": "Honda S2000",
+      "Dundreary Landstalker XL": "Lincoln Navigator (4th Gen)",
+      "Emperor ETR1": "Lexus LFA / RC F GT3",
+      "Enus Deity": "Bentley Flying Spur (3rd Gen)",
+      "Enus Jubilee": "Rolls-Royce Cullinan",
+      "Enus Paragon R": "Bentley Continental GT (3rd Gen)",
+      "Enus Windsor Drop": "Rolls-Royce Dawn",
+      "Grotti Carbonizzare": "Ferrari California / F12",
+      "Grotti Cheetah": "Ferrari Enzo / Spano GTA",
+      "Grotti Cheetah Classic": "Ferrari Testarossa",
+      "Grotti Furia": "Ferrari F8 Tributo / Pininfarina Battista",
+      "Grotti Itali GTO": "Ferrari 812 Superfast",
+      "Grotti Itali RSX": "Ferrari SF90 Stradale",
+      "Grotti Turismo Omaggio": "Ferrari F8 Tributo",
+      "Grotti Turismo R": "Ferrari LaFerrari",
+      "Imponte Deluxo": "DeLorean DMC-12",
+      "Imponte Dukes": "Dodge Charger (1969)",
+      "Imponte Phoenix": "Pontiac Firebird Trans Am (1977)",
+      "Imponte Ruiner ZZ-8": "Pontiac Firebird Trans Am (4th Gen)",
+      "Invetero Coquette": "Chevrolet Corvette C7",
+      "Invetero Coquette BlackFin": "Chevrolet Corvette C1",
+      "Invetero Coquette D10": "Chevrolet Corvette C8 Stingray",
+      "Karin Futo GTX": "Toyota Sprinter Trueno (AE86)",
+      "Karin Kuruma": "Mitsubishi Lancer Evolution X",
+      "Karin Sultan RS": "Subaru Impreza WRX STI / Lexus IS300",
+      "Lampadati Corsita": "Maserati MC20",
+      "Lampadati Felon": "Maserati Quattroporte",
+      "Maibatsu Penumbra FF": "Mitsubishi Eclipse (2nd Gen)",
+      "Obey 10F": "Audi R8 (2nd Gen)",
+      "Obey 8F Drafter": "Audi RS5 Coupe",
+      "Obey Omnis e-GT": "Audi e-tron GT",
+      "Obey Tailgater S": "Audi RS3 Sedan",
+      "Ocelot Jugular": "Jaguar XE SV Project 8",
+      "Ocelot Pariah": "Aston Martin Vanquish Zagato / Ferrari 812",
+      "Ocelot Virtue": "Lotus Evija",
+      "Overflod Autarch": "Scuderia Cameron Glickenhaus SCG 003",
+      "Overflod Entity MT": "Koenigsegg Jesko",
+      "Overflod Entity XXR": "Koenigsegg One:1",
+      "Overflod Pipistrello": "Estrema Fulminea",
+      "Pegassi Ignus": "Lamborghini Sian FKP 37",
+      "Pegassi Infernus Classic": "Lamborghini Diablo",
+      "Pegassi Tempesta": "Lamborghini Huracan",
+      "Pegassi Toreador": "Lamborghini Marzal",
+      "Pegassi Torero": "Lamborghini Countach LP5000 QV",
+      "Pegassi Torero XO": "Lamborghini Countach LPI 800-4",
+      "Pegassi Zentorno": "Lamborghini Sesto Elemento",
+      "Pfister Comet S2": "Porsche 911 (992)",
+      "Pfister Comet S2 Cabrio": "Porsche 911 Cabriolet (992)",
+      "Pfister Growler": "Porsche 718 Cayman",
+      "Pfister Neon": "Porsche Taycan / Mission E",
+      "Progen Emerus": "McLaren Senna",
+      "Progen T20": "McLaren P1",
+      "Truffade Adder": "Bugatti Veyron",
+      "Truffade Nero": "Bugatti Chiron",
+      "Truffade Thrax": "Bugatti Divo",
+      "Ubermacht Cypher": "BMW M2 (F87)",
+      "Ubermacht Niobe": "BMW i8",
+      "Ubermacht Rhinehart": "BMW M3 Touring (G81)",
+      "Ubermacht Sentinel Classic": "BMW M3 (E30)",
+      "Vapid Bullet": "Ford GT (2005)",
+      "Vapid Caracara 4x4": "Ford F-150 Raptor",
+      "Vapid Dominator ASP": "Ford Mustang SVT Cobra R (2000)",
+      "Vapid Dominator GT": "Ford Mustang S650 Convertible",
+      "Vapid Dominator GTT": "Ford Mustang Fastback (1969)",
+      "Vapid Dominator GTX": "Ford Mustang (6th Gen)"
+    };
 
     let db = null;
     let carsList = [];
     let currentFilter = 'all';
     let currentPhotoData = '';
+    let deferredInstallPrompt = null;
     let ownedGarages = parseInt(localStorage.getItem('leonida_garages') || '2', 10);
     let gridCols = parseInt(localStorage.getItem('leonida_grid_cols') || '2', 10);
     let garageBarVisible = localStorage.getItem('leonida_garage_bar') !== 'false';
@@ -374,84 +507,88 @@
       }
     };
 
-    // Generate High-Res Leonida Neon Icon & PWA Manifest
+    // Normalize legacy status values so status never gets lost across updates
+    function normalizeStatus(rawStatus) {
+      if (!rawStatus) return 'registered';
+      const s = String(rawStatus).toLowerCase().trim();
+      if (s === 'insured' || s === 'segurado') return 'insured';
+      if (s === 'sell' || s === 'can sell' || s === 'vender' || s === 'posso vender') return 'sell';
+      return 'registered';
+    }
+
+    // Populate Datalists for GTA 6 and Real-World Cars
+    function populateCarDatalists() {
+      const gtaList = document.getElementById('gta-models-list');
+      const realList = document.getElementById('real-models-list');
+      const gtaNames = Object.keys(GTA_REAL_CAR_MAP).sort();
+      const realNames = [...new Set(Object.values(GTA_REAL_CAR_MAP))].sort();
+
+      gtaList.innerHTML = gtaNames.map(name => `<option value="${escapeHtml(name)}">`).join('');
+      realList.innerHTML = realNames.map(name => `<option value="${escapeHtml(name)}">`).join('');
+    }
+
+    // Auto-match Real-World Car when user types/edits GTA Car Name
+    function autoMatchRealCar(gtaName) {
+      const input = gtaName.trim().toLowerCase();
+      const realField = document.getElementById('car-real-name');
+      const badge = document.getElementById('auto-match-badge');
+
+      if (!input) {
+        badge.classList.add('hidden');
+        return;
+      }
+
+      // 1. Exact match (case-insensitive)
+      for (const [gta, real] of Object.entries(GTA_REAL_CAR_MAP)) {
+        if (gta.toLowerCase() === input) {
+          realField.value = real;
+          badge.classList.remove('hidden');
+          return;
+        }
+      }
+
+      // 2. Model suffix match (e.g., typing "Torero XO" matches "Pegassi Torero XO")
+      if (input.length >= 4) {
+        for (const [gta, real] of Object.entries(GTA_REAL_CAR_MAP)) {
+          const modelOnly = gta.split(' ').slice(1).join(' ').toLowerCase();
+          if (modelOnly && modelOnly === input) {
+            realField.value = real;
+            badge.classList.remove('hidden');
+            return;
+          }
+        }
+      }
+
+      badge.classList.add('hidden');
+    }
+
+    // Register Service Worker & Capture Install Prompt for Android PWA
     function setupPWA() {
-      const svgIcon = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-          <defs>
-            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#19072b"/>
-              <stop offset="50%" stop-color="#0d0d18"/>
-              <stop offset="100%" stop-color="#051c2c"/>
-            </linearGradient>
-            <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ff2a85"/>
-              <stop offset="50%" stop-color="#ff7b00"/>
-              <stop offset="100%" stop-color="#ffe600"/>
-            </linearGradient>
-            <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#00f0ff"/>
-              <stop offset="100%" stop-color="#ff2a85"/>
-            </linearGradient>
-          </defs>
-          <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-          <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="url(#neon)" stroke-width="10" opacity="0.75"/>
-          <!-- Sunset -->
-          <circle cx="256" cy="230" r="135" fill="url(#sun)"/>
-          <rect x="100" y="242" width="312" height="10" fill="#120920"/>
-          <rect x="100" y="268" width="312" height="13" fill="#120920"/>
-          <rect x="100" y="298" width="312" height="16" fill="#120920"/>
-          <!-- Left Palm -->
-          <path d="M88 370 Q105 265 78 180" stroke="#090910" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <path d="M78 180 Q35 160 18 190 M78 180 Q45 130 95 120 M78 180 Q120 140 140 180" stroke="#090910" stroke-width="12" fill="none" stroke-linecap="round"/>
-          <!-- Right Palm -->
-          <path d="M424 370 Q407 265 434 180" stroke="#090910" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <path d="M434 180 Q477 160 494 190 M434 180 Q467 130 417 120 M434 180 Q392 140 372 180" stroke="#090910" stroke-width="12" fill="none" stroke-linecap="round"/>
-          <!-- Exotic Supercar Silhouette -->
-          <path d="M68 360 L98 312 L176 266 L324 266 L396 306 L444 328 L438 368 L68 368 Z" fill="#090a12" stroke="url(#neon)" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M186 276 L314 276 L360 306 L150 306 Z" fill="#162138"/>
-          <!-- Neon Underglow -->
-          <line x1="115" y1="382" x2="397" y2="382" stroke="#00f0ff" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
-          <!-- Wheels -->
-          <circle cx="148" cy="366" r="36" fill="#090910" stroke="#00f0ff" stroke-width="11"/>
-          <circle cx="148" cy="366" r="14" fill="#ff2a85"/>
-          <circle cx="364" cy="366" r="36" fill="#090910" stroke="#ff2a85" stroke-width="11"/>
-          <circle cx="364" cy="366" r="14" fill="#00f0ff"/>
-          <!-- VI Badge -->
-          <text x="256" y="452" font-family="Arial, sans-serif" font-weight="900" font-size="44" fill="#ffffff" text-anchor="middle" letter-spacing="6">GARAGE VI</text>
-        </svg>
-      `;
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
 
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 512;
-        canvas.height = 512;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, 512, 512);
-        const pngDataUrl = canvas.toDataURL('image/png');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        document.getElementById('install-pwa-btn').classList.remove('hidden');
+      });
 
-        document.getElementById('apple-touch-icon').href = pngDataUrl;
-        document.getElementById('favicon').href = pngDataUrl;
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        document.getElementById('install-pwa-btn').classList.add('hidden');
+        showToast('App installed on home screen!');
+      });
+    }
 
-        const manifest = {
-          name: 'Leonida Garage — GTA 6',
-          short_name: 'Leonida Garage',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#09090f',
-          theme_color: '#09090f',
-          icons: [{
-            src: pngDataUrl,
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any maskable'
-          }]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        document.getElementById('manifest-link').href = URL.createObjectURL(blob);
-      };
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+    async function triggerPWAInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('install-pwa-btn').classList.add('hidden');
+      }
+      deferredInstallPrompt = null;
     }
 
     // Garage Capacity & Visibility Controls
@@ -555,14 +692,26 @@
         const tx = db.transaction(STORE_NAME, 'readonly');
         const store = tx.objectStore(STORE_NAME);
         const req = store.getAll();
-        req.onsuccess = () => resolve(req.result || []);
+        req.onsuccess = () => {
+          const raw = req.result || [];
+          // Normalize status & auto-fill realName if missing
+          const normalized = raw.map(car => ({
+            ...car,
+            status: normalizeStatus(car.status),
+            realName: car.realName || GTA_REAL_CAR_MAP[car.name] || ''
+          }));
+          resolve(normalized);
+        };
       });
     }
 
     function putCar(car) {
       return new Promise((resolve) => {
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put(car);
+        tx.objectStore(STORE_NAME).put({
+          ...car,
+          status: normalizeStatus(car.status)
+        });
         tx.oncomplete = () => resolve();
       });
     }
@@ -602,32 +751,6 @@
       ctx.font = '600 14px Inter, sans-serif';
       ctx.fillText('TAP TO ADD VEHICLE PHOTO', 320, 210);
       return canvas.toDataURL('image/jpeg', 0.85);
-    }
-
-    async function seedDemoCarsIfEmpty() {
-      const existing = await getAllCars();
-      if (existing.length === 0 && !localStorage.getItem('leonida_initialized_en')) {
-        const demos = [
-          {
-            id: 'demo-1',
-            name: 'Pegassi Torero XO',
-            status: 'insured',
-            notes: 'Full HSW upgrade, pearl white paint, carbon wheels.',
-            photo: generateCarPlaceholder('Pegassi Torero XO', '#10b981', '#6ee7b7'),
-            updatedAt: Date.now()
-          },
-          {
-            id: 'demo-2',
-            name: 'Bravado Gauntlet Hellfire',
-            status: 'sell',
-            notes: 'Street meet prize car. Ready to sell if garage hits max capacity.',
-            photo: generateCarPlaceholder('Bravado Gauntlet Hellfire', '#f59e0b', '#fcd34d'),
-            updatedAt: Date.now() - 1000
-          }
-        ];
-        for (const item of demos) await putCar(item);
-        localStorage.setItem('leonida_initialized_en', 'true');
-      }
     }
 
     // Image Compression
@@ -700,11 +823,12 @@
       const empty = document.getElementById('empty-state');
 
       const filtered = carsList
-        .sort((a, b) => b.updatedAt - a.updatedAt)
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
         .filter(car => {
           const matchesStatus = currentFilter === 'all' || car.status === currentFilter;
           const matchesQuery = !query ||
             car.name.toLowerCase().includes(query) ||
+            (car.realName && car.realName.toLowerCase().includes(query)) ||
             (car.notes && car.notes.toLowerCase().includes(query));
           return matchesStatus && matchesQuery;
         });
@@ -722,8 +846,9 @@
       grid.innerHTML = filtered.map(car => {
         const st = STATUS_CONFIG[car.status] || STATUS_CONFIG.registered;
         const imgSrc = car.photo || generateCarPlaceholder(car.name);
+        const realSub = car.realName ? escapeHtml(car.realName) : '';
 
-        // 4-Column Ultra Compact Card (Shows many vehicles on screen at once)
+        // 4-Column Ultra Compact Card
         if (gridCols === 4) {
           return `
             <article onclick="openModal('${car.id}')" class="bg-[#12121a] border border-white/10 rounded-xl overflow-hidden shadow-md animate-fade flex flex-col cursor-pointer active:scale-95 transition">
@@ -738,7 +863,7 @@
           `;
         }
 
-        // 2-Column Balanced Card (Displays 4 vehicles comfortably on phone screen)
+        // 2-Column Balanced Card
         if (gridCols === 2) {
           return `
             <article class="bg-[#12121a] border border-white/10 rounded-2xl overflow-hidden shadow-lg animate-fade flex flex-col">
@@ -752,9 +877,10 @@
               <div class="p-2.5 flex-1 flex flex-col justify-between">
                 <div class="cursor-pointer" onclick="openModal('${car.id}')">
                   <h3 class="text-xs font-extrabold text-white leading-snug truncate">${escapeHtml(car.name)}</h3>
+                  ${realSub ? `<p class="text-[10px] text-cyan-400/90 font-medium truncate">${realSub}</p>` : ''}
                   ${car.notes
                     ? `<p class="text-[10px] text-zinc-400 mt-0.5 line-clamp-1">${escapeHtml(car.notes)}</p>`
-                    : `<p class="text-[10px] text-zinc-600 mt-0.5 italic">No notes</p>`
+                    : (!realSub ? `<p class="text-[10px] text-zinc-600 mt-0.5 italic">No notes</p>` : '')
                   }
                 </div>
                 <div class="mt-2 pt-1.5 border-t border-white/5 flex items-center justify-between gap-1">
@@ -780,7 +906,10 @@
             <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-start justify-between gap-2">
-                  <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHtml(car.name)}</h3>
+                  <div>
+                    <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHtml(car.name)}</h3>
+                    ${realSub ? `<p class="text-xs text-cyan-400 font-medium mt-0.5">${realSub}</p>` : ''}
+                  </div>
                   <button onclick="openModal('${car.id}')" class="text-zinc-400 hover:text-white p-1 -mr-1 -mt-1">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
@@ -817,11 +946,11 @@
     async function setCarStatus(id, newStatus) {
       const car = carsList.find(c => c.id === id);
       if (!car || car.status === newStatus) return;
-      car.status = newStatus;
+      car.status = normalizeStatus(newStatus);
       car.updatedAt = Date.now();
       await putCar(car);
       renderCars();
-      showToast(`Status: ${STATUS_CONFIG[newStatus].label}`);
+      showToast(`Status: ${STATUS_CONFIG[car.status].label}`);
     }
 
     // Modal Controls
@@ -829,8 +958,11 @@
       const modal = document.getElementById('car-modal');
       const title = document.getElementById('modal-title');
       const deleteBtn = document.getElementById('delete-btn');
+      const badge = document.getElementById('auto-match-badge');
       document.getElementById('car-form').reset();
-      document.getElementById('photo-input').value = '';
+      document.getElementById('camera-input').value = '';
+      document.getElementById('gallery-input').value = '';
+      badge.classList.add('hidden');
 
       if (id) {
         const car = carsList.find(c => c.id === id);
@@ -838,8 +970,10 @@
         title.textContent = 'Edit Vehicle';
         document.getElementById('car-id').value = car.id;
         document.getElementById('car-name').value = car.name;
+        document.getElementById('car-real-name').value = car.realName || '';
+        if (!car.realName) autoMatchRealCar(car.name);
         document.getElementById('car-notes').value = car.notes || '';
-        const radio = document.querySelector(`input[name="car-status"][value="${car.status}"]`);
+        const radio = document.querySelector(`input[name="car-status"][value="${normalizeStatus(car.status)}"]`);
         if (radio) radio.checked = true;
         currentPhotoData = car.photo || '';
         showPreview(currentPhotoData);
@@ -847,6 +981,7 @@
       } else {
         title.textContent = 'New Vehicle';
         document.getElementById('car-id').value = '';
+        document.getElementById('car-real-name').value = '';
         currentPhotoData = '';
         showPreview('');
         deleteBtn.classList.add('hidden');
@@ -863,7 +998,8 @@
       e.preventDefault();
       const id = document.getElementById('car-id').value || 'car-' + Date.now();
       const name = document.getElementById('car-name').value.trim();
-      const status = document.querySelector('input[name="car-status"]:checked').value;
+      const realName = document.getElementById('car-real-name').value.trim();
+      const status = normalizeStatus(document.querySelector('input[name="car-status"]:checked').value);
       const notes = document.getElementById('car-notes').value.trim();
 
       if (!name) return;
@@ -871,6 +1007,7 @@
       const carObj = {
         id,
         name,
+        realName,
         status,
         notes,
         photo: currentPhotoData,
@@ -939,7 +1076,10 @@
 
           for (const item of importedVehicles) {
             if (item.id && item.name) {
-              await putCar(item);
+              await putCar({
+                ...item,
+                status: normalizeStatus(item.status)
+              });
             }
           }
           carsList = await getAllCars();
@@ -969,11 +1109,11 @@
 
     // App Boot
     (async function boot() {
+      populateCarDatalists();
       setupPWA();
       applyGarageBarState();
       updateGridButtonsUI();
       await initDB();
-      await seedDemoCarsIfEmpty();
       carsList = await getAllCars();
       renderCars();
     })();
