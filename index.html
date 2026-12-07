@@ -177,6 +177,9 @@
         <button onclick="setFilter('sell')" id="tab-sell" class="filter-tab px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white/5 text-zinc-300 border border-white/10">
           Can Sell (<span id="count-sell">0</span>)
         </button>
+        <button onclick="setFilter('archived')" id="tab-archived" class="filter-tab px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white/5 text-zinc-300 border border-white/10">
+          Archived (<span id="count-archived">0</span>)
+        </button>
       </div>
     </div>
   </header>
@@ -298,6 +301,9 @@
         </div>
 
         <div class="flex items-center gap-2.5 pt-1">
+          <button type="button" id="archive-btn" onclick="toggleArchiveCurrentCar()" class="hidden px-4 py-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold hover:bg-amber-500/25 transition">
+            Archive
+          </button>
           <button type="button" id="delete-btn" onclick="deleteCurrentCar()" class="hidden px-4 py-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-bold hover:bg-red-500/25 transition">
             Delete
           </button>
@@ -352,7 +358,7 @@
 
       <div class="pt-3 border-t border-white/10 text-center">
         <p class="text-[11px] uppercase tracking-widest text-zinc-500 font-semibold">About App</p>
-        <p class="text-xs text-zinc-300 mt-1">Leonida Garage v1.7.1</p>
+        <p class="text-xs text-zinc-300 mt-1">Leonida Garage v2.1</p>
         <p class="text-xs text-zinc-400 mt-0.5">Developed by <span class="font-bold text-pink-400">roots'</span></p>
       </div>
     </div>
@@ -4542,7 +4548,7 @@
 
     function updateGarageCapacityUI() {
       const maxSlots = ownedGarages + 2;
-      const usedSlots = carsList.length;
+      const usedSlots = carsList.filter(car => !car.archived).length;
       document.getElementById('garage-count').textContent = ownedGarages;
 
       const capEl = document.getElementById('capacity-display');
@@ -4732,10 +4738,12 @@
     }
 
     function updateCounters() {
-      document.getElementById('count-all').textContent = carsList.length;
-      document.getElementById('count-registered').textContent = carsList.filter(c => c.status === 'registered').length;
-      document.getElementById('count-insured').textContent = carsList.filter(c => c.status === 'insured').length;
-      document.getElementById('count-sell').textContent = carsList.filter(c => c.status === 'sell').length;
+      const activeCars = carsList.filter(c => !c.archived);
+      document.getElementById('count-all').textContent = activeCars.length;
+      document.getElementById('count-registered').textContent = activeCars.filter(c => c.status === 'registered').length;
+      document.getElementById('count-insured').textContent = activeCars.filter(c => c.status === 'insured').length;
+      document.getElementById('count-sell').textContent = activeCars.filter(c => c.status === 'sell').length;
+      document.getElementById('count-archived').textContent = carsList.filter(c => c.archived).length;
       updateGarageCapacityUI();
     }
 
@@ -4743,11 +4751,17 @@
       const query = document.getElementById('search-input').value.trim().toLowerCase();
       const grid = document.getElementById('cars-grid');
       const empty = document.getElementById('empty-state');
+      empty.querySelector('h3').textContent = currentFilter === 'archived' ? 'No archived vehicles' : 'No vehicles found';
+      empty.querySelector('p').textContent = currentFilter === 'archived'
+        ? 'Vehicles you archive will appear here. You can restore them at any time.'
+        : 'Tap the + button below to add your first GTA 6 vehicle.';
 
       const filtered = carsList
         .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
         .filter(car => {
-          const matchesStatus = currentFilter === 'all' || car.status === currentFilter;
+          const matchesStatus = currentFilter === 'archived'
+            ? !!car.archived
+            : !car.archived && (currentFilter === 'all' || car.status === currentFilter);
           const matchedReal = findRealCarMatch(car.name) || car.realName || '';
           const matchesQuery = !query ||
             car.name.toLowerCase().includes(query) ||
@@ -4761,6 +4775,10 @@
       if (filtered.length === 0) {
         grid.innerHTML = '';
         empty.classList.remove('hidden');
+        empty.querySelector('h3').textContent = currentFilter === 'archived' ? 'No archived vehicles' : 'No vehicles found';
+        empty.querySelector('p').textContent = currentFilter === 'archived'
+          ? 'Vehicles you archive will appear here. You can restore them at any time.'
+          : 'Tap the + button below to add your first GTA 6 vehicle.';
         return;
       }
 
@@ -4880,6 +4898,7 @@
       const modal = document.getElementById('car-modal');
       const title = document.getElementById('modal-title');
       const deleteBtn = document.getElementById('delete-btn');
+      const archiveBtn = document.getElementById('archive-btn');
       document.getElementById('car-form').reset();
       document.getElementById('camera-input').value = '';
       document.getElementById('gallery-input').value = '';
@@ -4897,6 +4916,12 @@
         currentPhotoData = car.photo || '';
         showPreview(currentPhotoData);
         deleteBtn.classList.remove('hidden');
+        archiveBtn.classList.remove('hidden');
+        archiveBtn.textContent = car.archived ? 'Restore to Garage' : 'Archive';
+        archiveBtn.className = car.archived
+          ? 'hidden px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition'
+          : 'hidden px-4 py-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold hover:bg-amber-500/25 transition';
+        archiveBtn.classList.remove('hidden');
       } else {
         title.textContent = 'New Vehicle';
         document.getElementById('car-id').value = '';
@@ -4904,6 +4929,7 @@
         currentPhotoData = '';
         showPreview('');
         deleteBtn.classList.add('hidden');
+        archiveBtn.classList.add('hidden');
       }
 
       modal.classList.remove('hidden');
@@ -4923,8 +4949,11 @@
 
       if (!name) return;
 
+      const existingCar = carsList.find(car => car.id === id);
       const carObj = {
         id,
+        archived: existingCar ? !!existingCar.archived : false,
+        archivedAt: existingCar?.archivedAt || null,
         name,
         realName: matchedReal,
         status,
@@ -4938,6 +4967,36 @@
       closeModal();
       renderCars();
       showToast('Vehicle saved!');
+    }
+
+    async function toggleArchiveCurrentCar() {
+      const id = document.getElementById('car-id').value;
+      if (!id) return;
+      const car = carsList.find(item => item.id === id);
+      if (!car) return;
+
+      if (car.archived) {
+        car.archived = false;
+        car.archivedAt = null;
+        car.updatedAt = Date.now();
+        await putCar(car);
+        carsList = await getAllCars();
+        closeModal();
+        currentFilter = 'all';
+        setFilter('all');
+        showToast('Vehicle restored to garage.');
+      } else {
+        if (!confirm(`Archive ${car.name}? It will be hidden from your garages but its photo and details will be kept.`)) return;
+        car.archived = true;
+        car.archivedAt = Date.now();
+        car.updatedAt = Date.now();
+        await putCar(car);
+        carsList = await getAllCars();
+        closeModal();
+        currentFilter = 'all';
+        setFilter('all');
+        showToast('Vehicle archived.');
+      }
     }
 
     async function deleteCurrentCar() {
