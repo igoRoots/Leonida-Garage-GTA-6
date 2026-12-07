@@ -1677,7 +1677,8 @@
     "aliases": [
       "Emperor Sultan",
       "Sultan"
-    ]
+    ],
+    "gtabaseUrl": "https://www.gtabase.com/pt/gta-6/veiculos/sultan"
   },
   {
     "fullName": "Emperor Vectre",
@@ -2188,8 +2189,10 @@
     "category": "car",
     "aliases": [
       "Karin Moses' Sultan",
-      "Moses' Sultan"
-    ]
+      "Moses' Sultan",
+      "Moses Sultan"
+    ],
+    "gtabaseUrl": "https://www.gtabase.com/pt/gta-6/veiculos/moses-sultan"
   },
   {
     "fullName": "Karin pickup",

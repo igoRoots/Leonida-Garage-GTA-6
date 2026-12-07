@@ -41,3 +41,14 @@ A busca exata por “Sultan” agora aponta para Emperor Sultan, com referência
 ### Correção adicional — Sultan (v1.8)
 
 O nome exato `Sultan` agora aponta sem ambiguidade para `Emperor Sultan`. A referência real foi ajustada para Lexus IS, Mitsubishi Lancer Evolution VI e Subaru Impreza WRX. A antiga entrada pré-lançamento `Karin Sultan` foi distinguida para não competir pelo mesmo apelido. O cache do service worker foi atualizado para forçar a versão nova.
+
+
+## Correções da versão 1.9
+
+- Corrigido o caso `Sultan`: a versão antiga `gta6-vehicles-crossref-db-v2.json` tinha dois registros com o mesmo apelido `Sultan`. O carregador agora nunca recorre ao banco v2 e mantém o banco v3 incorporado ao HTML como fallback.
+- O apelido simples `Sultan` aponta explicitamente para `Emperor Sultan`; `Moses' Sultan` continua sendo uma variante separada.
+- Confirmado no GTABase o endereço direto do Emperor Sultan: `https://www.gtabase.com/pt/gta-6/veiculos/sultan`. Também incluído o endereço direto de Moses' Sultan. Para os demais veículos sem URL individual confirmada, o app abre o catálogo em vez de inventar um endereço.
+- Novo ícone PNG de 512×512 e cache PWA renovado (`gta6-tracker-v5`).
+- O banco local de fotos e veículos (`LeonidaGarageDB`) não foi alterado.
+
+**Arquivos desta versão:** `index.html`, `gta6-vehicles-crossref-db-v3.json`, `manifest.json`, `sw.js` e `icon-512.png`. Remova/ignore o ícone antigo `icon-512.svg`; não é mais referenciado pelo manifesto nem pelo cache.

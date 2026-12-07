@@ -366,7 +366,7 @@
     const DB_VERSION = 1;
     const STORE_NAME = 'vehicles';
 
-    // Embedded fallback + external ./gta6-vehicles-crossref-db-v2.json loader
+    // Embedded v3 fallback + external v3 database loader
     let VEHICLE_CROSSREF_DB = [
   {
     "fullName": "'55 Declasse Bobcat 500",
@@ -2046,7 +2046,8 @@
     "aliases": [
       "Emperor Sultan",
       "Sultan"
-    ]
+    ],
+    "gtabaseUrl": "https://www.gtabase.com/pt/gta-6/veiculos/sultan"
   },
   {
     "fullName": "Emperor Vectre",
@@ -2557,8 +2558,10 @@
     "category": "car",
     "aliases": [
       "Karin Moses' Sultan",
-      "Moses' Sultan"
-    ]
+      "Moses' Sultan",
+      "Moses Sultan"
+    ],
+    "gtabaseUrl": "https://www.gtabase.com/pt/gta-6/veiculos/moses-sultan"
   },
   {
     "fullName": "Karin pickup",
@@ -4364,20 +4367,19 @@
     }
 
     async function loadExternalCrossRefDB() {
+      // Keep the embedded v3 database as the safe default. Never load v2:
+      // that older file contains duplicate "Sultan" aliases and causes Not found.
       try {
-        const resp = await fetch('./gta6-vehicles-crossref-db-v3.json', { cache: 'no-store' });
+        const resp = await fetch('./gta6-vehicles-crossref-db-v3.json?v=1.9', { cache: 'no-store' });
         if (resp.ok) {
           const jsonData = await resp.json();
-          if (Array.isArray(jsonData) && jsonData.length > 0) VEHICLE_CROSSREF_DB = jsonData;
-        } else {
-          const legacy = await fetch('./gta6-vehicles-crossref-db-v2.json', { cache: 'no-store' });
-          if (legacy.ok) {
-            const oldData = await legacy.json();
-            if (Array.isArray(oldData) && oldData.length > 0) VEHICLE_CROSSREF_DB = oldData;
-          }
+          const valid = Array.isArray(jsonData) && jsonData.length > 0 &&
+            jsonData.some(item => item && item.fullName === 'Emperor Sultan' &&
+              Array.isArray(item.aliases) && item.aliases.includes('Sultan') && item.realName);
+          if (valid) VEHICLE_CROSSREF_DB = jsonData;
         }
       } catch (_) {
-        // Embedded v3 database remains available offline.
+        // Embedded v3 database remains available offline or if the JSON file is missing.
       }
       const label = document.getElementById('db-count-label');
       if (label) label.textContent = VEHICLE_CROSSREF_DB.length;
@@ -4386,6 +4388,15 @@
     function findVehicleCrossRef(rawInput) {
       const variants = expandYearVariants(rawInput);
       if (!variants.length || !variants[0]) return null;
+
+      // In GTA 6 the plain Scooter Bros name "Sultan" is the Emperor Sultan.
+      // Moses' Sultan remains a separate named variant.
+      if (variants.includes('sultan')) {
+        const baseSultan = VEHICLE_CROSSREF_DB.find(item =>
+          normalizeText(item.fullName) === 'emperor sultan'
+        );
+        if (baseSultan) return baseSultan;
+      }
 
       // 1. Exact match against all names and aliases (highest confidence).
       const exactCandidates = VEHICLE_CROSSREF_DB.filter(item =>
@@ -4432,8 +4443,10 @@
       const trimmed = String(carName || '').trim();
       if (!trimmed) return baseUrl;
       const match = findVehicleCrossRef(trimmed);
-      const searchTerm = match ? match.fullName : trimmed;
-      return `${baseUrl}#q=${encodeURIComponent(searchTerm)}`;
+      if (match && match.gtabaseUrl) return match.gtabaseUrl;
+      // For vehicles without a verified individual page, open the catalogue
+      // rather than constructing a potentially broken URL or fake search fragment.
+      return baseUrl;
     }
 
     function populateCarDatalists() {
