@@ -1,0 +1,3923 @@
+[
+  {
+    "fullName": "'55 Declasse Bobcat 500",
+    "scooterBros": "Bobcat 500 '55",
+    "realName": "Chevrolet Task Force Pickup (1955)",
+    "category": "car",
+    "aliases": [
+      "'55 Declasse Bobcat 500",
+      "(1955) Declasse Bobcat 500",
+      "1955 Declasse Bobcat 500",
+      "Bobcat 500 '55",
+      "Bobcat 500 (1955)",
+      "Bobcat 500 1955"
+    ]
+  },
+  {
+    "fullName": "'59 Albany Devanity",
+    "scooterBros": "Devanity '59",
+    "realName": "Cadillac Eldorado (1959)",
+    "category": "car",
+    "aliases": [
+      "'59 Albany Devanity",
+      "(1959) Albany Devanity",
+      "1959 Albany Devanity",
+      "Devanity '59",
+      "Devanity (1959)",
+      "Devanity 1959"
+    ]
+  },
+  {
+    "fullName": "'65 Vapid Dominator",
+    "scooterBros": "Dominator '65",
+    "realName": "Ford Mustang (1965)",
+    "category": "car",
+    "aliases": [
+      "'65 Vapid Dominator",
+      "(1965) Vapid Dominator",
+      "1965 Vapid Dominator",
+      "Dominator '65",
+      "Dominator (1965)",
+      "Dominator 1965"
+    ]
+  },
+  {
+    "fullName": "'69 Bravado Gauntlet Custom",
+    "scooterBros": "Gauntlet Custom '69",
+    "realName": "Dodge Charger Daytona (1969)",
+    "category": "car",
+    "aliases": [
+      "'69 Bravado Gauntlet Custom",
+      "(1969) Bravado Gauntlet Custom",
+      "1969 Bravado Gauntlet Custom",
+      "Gauntlet Custom '69",
+      "Gauntlet Custom (1969)",
+      "Gauntlet Custom 1969"
+    ]
+  },
+  {
+    "fullName": "'70 Vapid Ganado",
+    "scooterBros": "Ganado '70",
+    "realName": "Ford Torino / Muscle (1970)",
+    "category": "car",
+    "aliases": [
+      "'70 Vapid Ganado",
+      "(1970) Vapid Ganado",
+      "1970 Vapid Ganado",
+      "Ganado '70",
+      "Ganado (1970)",
+      "Ganado 1970"
+    ]
+  },
+  {
+    "fullName": "'85 Dinka Blista",
+    "scooterBros": "Blista '85",
+    "realName": "Honda CR-X (1985)",
+    "category": "car",
+    "aliases": [
+      "'85 Dinka Blista",
+      "(1985) Dinka Blista",
+      "1985 Dinka Blista",
+      "Blista '85",
+      "Blista (1985)",
+      "Blista 1985"
+    ]
+  },
+  {
+    "fullName": "'95 Grotti Cheetah",
+    "scooterBros": "'95 Grotti Cheetah",
+    "realName": "",
+    "category": "car",
+    "aliases": [
+      "'95 Grotti Cheetah",
+      "'95 Grotti Cheetah"
+    ]
+  },
+  {
+    "fullName": "Albany '65 Buccaneer",
+    "scooterBros": "Buccaneer '65",
+    "realName": "Buick Riviera (1965)",
+    "category": "car",
+    "aliases": [
+      "Albany '65 Buccaneer",
+      "Albany (1965) Buccaneer",
+      "Albany 1965 Buccaneer",
+      "Buccaneer '65",
+      "Buccaneer (1965)",
+      "Buccaneer 1965"
+    ]
+  },
+  {
+    "fullName": "Albany '77 Manana",
+    "scooterBros": "'77 Manana",
+    "realName": "Pontiac Grand Prix / Buick ('77)",
+    "category": "car",
+    "aliases": [
+      "'77 Manana",
+      "(1977) Manana",
+      "1977 Manana",
+      "Albany '77 Manana",
+      "Albany (1977) Manana",
+      "Albany 1977 Manana"
+    ]
+  },
+  {
+    "fullName": "Albany '85 Emperor",
+    "scooterBros": "Emperor '85",
+    "realName": "Cadillac Fleetwood Brougham (1985)",
+    "category": "car",
+    "aliases": [
+      "Albany '85 Emperor",
+      "Albany (1985) Emperor",
+      "Albany 1985 Emperor",
+      "Emperor '85",
+      "Emperor (1985)",
+      "Emperor 1985"
+    ]
+  },
+  {
+    "fullName": "Albany Alpha",
+    "scooterBros": "Alpha",
+    "realName": "Cadillac ATS-V Coupe",
+    "category": "car",
+    "aliases": [
+      "Albany Alpha",
+      "Alpha"
+    ]
+  },
+  {
+    "fullName": "Albany Cavalcade XL",
+    "scooterBros": "Cavalcade XL",
+    "realName": "Cadillac Escalade ESV",
+    "category": "car",
+    "aliases": [
+      "Albany Cavalcade XL",
+      "Cavalcade XL"
+    ]
+  },
+  {
+    "fullName": "Albany Cereza Manana",
+    "scooterBros": "Cereza Manana",
+    "realName": "Pontiac Grand Prix / Classic Coupe",
+    "category": "car",
+    "aliases": [
+      "Albany Cereza Manana",
+      "Cereza Manana"
+    ]
+  },
+  {
+    "fullName": "Albany Cotton Candy Devanity",
+    "scooterBros": "Cotton Candy Devanity",
+    "realName": "Cadillac / Luxury Coupe",
+    "category": "car",
+    "aliases": [
+      "Albany Cotton Candy Devanity",
+      "Cotton Candy Devanity"
+    ]
+  },
+  {
+    "fullName": "Albany coupe",
+    "scooterBros": "Albany Coupe",
+    "realName": "Classic / Luxury Coupe",
+    "category": "car",
+    "aliases": [
+      "Albany Coupe",
+      "Albany coupe"
+    ]
+  },
+  {
+    "fullName": "Albany Cuban Hermes",
+    "scooterBros": "Cuban Hermes",
+    "realName": "Mercury Eight (1950)",
+    "category": "car",
+    "aliases": [
+      "Albany Cuban Hermes",
+      "Cuban Hermes"
+    ]
+  },
+  {
+    "fullName": "Albany DriveShaft Devanity",
+    "scooterBros": "DriveShaft Devanity",
+    "realName": "Cadillac / Luxury Coupe",
+    "category": "car",
+    "aliases": [
+      "Albany DriveShaft Devanity",
+      "DriveShaft Devanity"
+    ]
+  },
+  {
+    "fullName": "Albany Emperor",
+    "scooterBros": "Emperor",
+    "realName": "Cadillac DeVille",
+    "category": "car",
+    "aliases": [
+      "Albany Emperor",
+      "Emperor"
+    ]
+  },
+  {
+    "fullName": "Albany Narcos Cavalcade",
+    "scooterBros": "Narcos Cavalcade",
+    "realName": "Cadillac Escalade",
+    "category": "car",
+    "aliases": [
+      "Albany Narcos Cavalcade",
+      "Narcos Cavalcade"
+    ]
+  },
+  {
+    "fullName": "Albany Primo",
+    "scooterBros": "Primo",
+    "realName": "Cadillac DTS",
+    "category": "car",
+    "aliases": [
+      "Albany Primo",
+      "Primo"
+    ]
+  },
+  {
+    "fullName": "Albany Sunrise Emperor",
+    "scooterBros": "Sunrise Emperor",
+    "realName": "Cadillac DeVille",
+    "category": "car",
+    "aliases": [
+      "Albany Sunrise Emperor",
+      "Sunrise Emperor"
+    ]
+  },
+  {
+    "fullName": "Albany Teniente Manana",
+    "scooterBros": "Teniente Manana",
+    "realName": "Pontiac Grand Prix / Buick ('77)",
+    "category": "car",
+    "aliases": [
+      "Albany Teniente Manana",
+      "Teniente Manana"
+    ]
+  },
+  {
+    "fullName": "Albany V-STR",
+    "scooterBros": "V-STR",
+    "realName": "Cadillac CTS-V",
+    "category": "car",
+    "aliases": [
+      "Albany V-STR",
+      "V-STR"
+    ]
+  },
+  {
+    "fullName": "Albany Verdant Buccaneer",
+    "scooterBros": "Verdant Buccaneer",
+    "realName": "Buick Riviera (1965)",
+    "category": "car",
+    "aliases": [
+      "Albany Verdant Buccaneer",
+      "Verdant Buccaneer"
+    ]
+  },
+  {
+    "fullName": "Annis '90 Elegy",
+    "scooterBros": "'90 Elegy",
+    "realName": "Nissan Skyline GT-R (R32)",
+    "category": "car",
+    "aliases": [
+      "'90 Elegy",
+      "(1990) Elegy",
+      "1990 Elegy",
+      "Annis '90 Elegy",
+      "Annis (1990) Elegy",
+      "Annis 1990 Elegy"
+    ]
+  },
+  {
+    "fullName": "Annis '95 Hellion",
+    "scooterBros": "'95 Hellion",
+    "realName": "Nissan Patrol Safari (Y60)",
+    "category": "car",
+    "aliases": [
+      "'95 Hellion",
+      "(1995) Hellion",
+      "1995 Hellion",
+      "Annis '95 Hellion",
+      "Annis (1995) Hellion",
+      "Annis 1995 Hellion"
+    ]
+  },
+  {
+    "fullName": "Annis Chameleon Elegy",
+    "scooterBros": "Chameleon Elegy",
+    "realName": "Nissan Skyline GT-R",
+    "category": "car",
+    "aliases": [
+      "Annis Chameleon Elegy",
+      "Chameleon Elegy"
+    ]
+  },
+  {
+    "fullName": "Annis Drifter Elegy",
+    "scooterBros": "Drifter Elegy",
+    "realName": "Nissan Skyline GT-R",
+    "category": "car",
+    "aliases": [
+      "Annis Drifter Elegy",
+      "Drifter Elegy"
+    ]
+  },
+  {
+    "fullName": "Annis Elegy",
+    "scooterBros": "Elegy",
+    "realName": "Nissan Skyline GT-R",
+    "category": "car",
+    "aliases": [
+      "Annis Elegy",
+      "Elegy"
+    ]
+  },
+  {
+    "fullName": "Annis Elegy Retro Custom",
+    "scooterBros": "Elegy Retro Custom",
+    "realName": "Nissan Skyline GT-R (R32)",
+    "category": "car",
+    "aliases": [
+      "Annis Elegy Retro Custom",
+      "Elegy Retro Custom"
+    ]
+  },
+  {
+    "fullName": "Annis Euros",
+    "scooterBros": "Euros",
+    "realName": "Nissan 370Z (Z34)",
+    "category": "car",
+    "aliases": [
+      "Annis Euros",
+      "Euros"
+    ]
+  },
+  {
+    "fullName": "Annis Pixel Elegy",
+    "scooterBros": "Pixel Elegy",
+    "realName": "Nissan Skyline GT-R",
+    "category": "car",
+    "aliases": [
+      "Annis Pixel Elegy",
+      "Pixel Elegy"
+    ]
+  },
+  {
+    "fullName": "Annis Yago's Elegy",
+    "scooterBros": "Yago's Elegy",
+    "realName": "Nissan Skyline GT-R",
+    "category": "car",
+    "aliases": [
+      "Annis Yago's Elegy",
+      "Yago's Elegy"
+    ]
+  },
+  {
+    "fullName": "Ascot Paragon",
+    "scooterBros": "Paragon",
+    "realName": "Aston Martin Vantage / DB11",
+    "category": "car",
+    "aliases": [
+      "Ascot Paragon",
+      "Paragon"
+    ]
+  },
+  {
+    "fullName": "Ascot Queen Bee Paragon",
+    "scooterBros": "Queen Bee Paragon",
+    "realName": "Aston Martin Vantage / DB11",
+    "category": "car",
+    "aliases": [
+      "Ascot Queen Bee Paragon",
+      "Queen Bee Paragon"
+    ]
+  },
+  {
+    "fullName": "Benefactor Dubsta",
+    "scooterBros": "Dubsta",
+    "realName": "Mercedes-Benz G-Class",
+    "category": "car",
+    "aliases": [
+      "Benefactor Dubsta",
+      "Dubsta"
+    ]
+  },
+  {
+    "fullName": "Benefactor Freddie's Dubsta",
+    "scooterBros": "Freddie's Dubsta",
+    "realName": "Mercedes-Benz G-Class",
+    "category": "car",
+    "aliases": [
+      "Benefactor Freddie's Dubsta",
+      "Freddie's Dubsta"
+    ]
+  },
+  {
+    "fullName": "Benefactor Gilded Dubsta",
+    "scooterBros": "Gilded Dubsta",
+    "realName": "Mercedes-Benz G-Class",
+    "category": "car",
+    "aliases": [
+      "Benefactor Gilded Dubsta",
+      "Gilded Dubsta"
+    ]
+  },
+  {
+    "fullName": "Benefactor Jason's Schafter S",
+    "scooterBros": "Jason's Schafter S",
+    "realName": "Mercedes-Benz C-Class / E-Class",
+    "category": "car",
+    "aliases": [
+      "Benefactor Jason's Schafter S",
+      "Jason's Schafter S"
+    ]
+  },
+  {
+    "fullName": "Benefactor Krieger",
+    "scooterBros": "Krieger",
+    "realName": "Mercedes-AMG Project ONE",
+    "category": "car",
+    "aliases": [
+      "Benefactor Krieger",
+      "Krieger"
+    ]
+  },
+  {
+    "fullName": "Benefactor Lagoon Schafter",
+    "scooterBros": "Lagoon Schafter",
+    "realName": "Mercedes-Benz C-Class (W205)",
+    "category": "car",
+    "aliases": [
+      "Benefactor Lagoon Schafter",
+      "Lagoon Schafter"
+    ]
+  },
+  {
+    "fullName": "Benefactor Nightlight Schafter",
+    "scooterBros": "Nightlight Schafter",
+    "realName": "Mercedes-Benz C-Class (W205)",
+    "category": "car",
+    "aliases": [
+      "Benefactor Nightlight Schafter",
+      "Nightlight Schafter"
+    ]
+  },
+  {
+    "fullName": "Benefactor Red Queen Dubsta",
+    "scooterBros": "Red Queen Dubsta",
+    "realName": "Mercedes-Benz G-Class",
+    "category": "car",
+    "aliases": [
+      "Benefactor Red Queen Dubsta",
+      "Red Queen Dubsta"
+    ]
+  },
+  {
+    "fullName": "Benefactor Schafter",
+    "scooterBros": "Schafter",
+    "realName": "Mercedes-Benz C-Class (W205)",
+    "category": "car",
+    "aliases": [
+      "Benefactor Schafter",
+      "Schafter"
+    ]
+  },
+  {
+    "fullName": "Benefactor Schafter LWB",
+    "scooterBros": "Schafter LWB",
+    "realName": "Mercedes-Benz S-Class LWB",
+    "category": "car",
+    "aliases": [
+      "Benefactor Schafter LWB",
+      "Schafter LWB"
+    ]
+  },
+  {
+    "fullName": "Benefactor Schafter S",
+    "scooterBros": "Schafter S",
+    "realName": "Mercedes-Benz C-Class / E-Class",
+    "category": "car",
+    "aliases": [
+      "Benefactor Schafter S",
+      "Schafter S"
+    ]
+  },
+  {
+    "fullName": "Benefactor Schafter V12",
+    "scooterBros": "Schafter V12",
+    "realName": "Mercedes-Benz S65 / E63 AMG",
+    "category": "car",
+    "aliases": [
+      "Benefactor Schafter V12",
+      "Schafter V12"
+    ]
+  },
+  {
+    "fullName": "Benefactor Schutzen",
+    "scooterBros": "Schutzen",
+    "realName": "Mercedes-Benz Coupe",
+    "category": "car",
+    "aliases": [
+      "Benefactor Schutzen",
+      "Schutzen"
+    ]
+  },
+  {
+    "fullName": "Benefactor SM722",
+    "scooterBros": "SM722",
+    "realName": "Mercedes-Benz SLR Stirling Moss",
+    "category": "car",
+    "aliases": [
+      "Benefactor SM722",
+      "SM722"
+    ]
+  },
+  {
+    "fullName": "Benefactor Spritz",
+    "scooterBros": "Spritz",
+    "realName": "Mercedes-Benz Sprinter Van",
+    "category": "car",
+    "aliases": [
+      "Benefactor Spritz",
+      "Spritz"
+    ]
+  },
+  {
+    "fullName": "Benefactor XLS",
+    "scooterBros": "XLS",
+    "realName": "Mercedes-Benz GLS",
+    "category": "car",
+    "aliases": [
+      "Benefactor XLS",
+      "XLS"
+    ]
+  },
+  {
+    "fullName": "BF '73 Injection",
+    "scooterBros": "'73 Injection",
+    "realName": "Sand Rail Buggy (1973)",
+    "category": "car",
+    "aliases": [
+      "'73 Injection",
+      "(1973) Injection",
+      "1973 Injection",
+      "BF '73 Injection",
+      "BF (1973) Injection",
+      "BF 1973 Injection"
+    ]
+  },
+  {
+    "fullName": "BF '77 Bandito",
+    "scooterBros": "'77 Bandito",
+    "realName": "Dune Buggy (1977)",
+    "category": "car",
+    "aliases": [
+      "'77 Bandito",
+      "(1977) Bandito",
+      "1977 Bandito",
+      "BF '77 Bandito",
+      "BF (1977) Bandito",
+      "BF 1977 Bandito"
+    ]
+  },
+  {
+    "fullName": "BF Greta",
+    "scooterBros": "Greta",
+    "realName": "Compact / Buggy",
+    "category": "car",
+    "aliases": [
+      "BF Greta",
+      "Greta"
+    ]
+  },
+  {
+    "fullName": "BF Muckspreader Bandito",
+    "scooterBros": "Muckspreader Bandito",
+    "realName": "Dune Buggy",
+    "category": "car",
+    "aliases": [
+      "BF Muckspreader Bandito",
+      "Muckspreader Bandito"
+    ]
+  },
+  {
+    "fullName": "BF Sludge Wraith Injection",
+    "scooterBros": "Sludge Wraith Injection",
+    "realName": "Sand Rail Buggy",
+    "category": "car",
+    "aliases": [
+      "BF Sludge Wraith Injection",
+      "Sludge Wraith Injection"
+    ]
+  },
+  {
+    "fullName": "Bravado '07 Buffalo",
+    "scooterBros": "'07 Buffalo",
+    "realName": "Dodge Charger",
+    "category": "car",
+    "aliases": [
+      "'07 Buffalo",
+      "(2007) Buffalo",
+      "2007 Buffalo",
+      "Bravado '07 Buffalo",
+      "Bravado (2007) Buffalo",
+      "Bravado 2007 Buffalo"
+    ]
+  },
+  {
+    "fullName": "Bravado '19 Buffalo",
+    "scooterBros": "'19 Buffalo",
+    "realName": "Dodge Charger",
+    "category": "car",
+    "aliases": [
+      "'19 Buffalo",
+      "(2019) Buffalo",
+      "2019 Buffalo",
+      "Bravado '19 Buffalo",
+      "Bravado (2019) Buffalo",
+      "Bravado 2019 Buffalo"
+    ]
+  },
+  {
+    "fullName": "Bravado '74 Youga",
+    "scooterBros": "'74 Youga",
+    "realName": "Chevrolet Van / Ford Econoline ('74)",
+    "category": "car",
+    "aliases": [
+      "'74 Youga",
+      "(1974) Youga",
+      "1974 Youga",
+      "Bravado '74 Youga",
+      "Bravado (1974) Youga",
+      "Bravado 1974 Youga"
+    ]
+  },
+  {
+    "fullName": "Bravado '79 Youga XL",
+    "scooterBros": "'79 Youga XL",
+    "realName": "Chevrolet Van / Ford Econoline ('79)",
+    "category": "car",
+    "aliases": [
+      "'79 Youga XL",
+      "(1979) Youga XL",
+      "1979 Youga XL",
+      "Bravado '79 Youga XL",
+      "Bravado (1979) Youga XL",
+      "Bravado 1979 Youga XL"
+    ]
+  },
+  {
+    "fullName": "Bravado '95 Bison 900",
+    "scooterBros": "'95 Bison 900",
+    "realName": "Dodge Ram ('95)",
+    "category": "car",
+    "aliases": [
+      "'95 Bison 900",
+      "(1995) Bison 900",
+      "1995 Bison 900",
+      "Bravado '95 Bison 900",
+      "Bravado (1995) Bison 900",
+      "Bravado 1995 Bison 900"
+    ]
+  },
+  {
+    "fullName": "Bravado Aphid",
+    "scooterBros": "Aphid",
+    "realName": "Bicycle",
+    "category": "car",
+    "aliases": [
+      "Aphid",
+      "Bravado Aphid"
+    ]
+  },
+  {
+    "fullName": "Bravado Banshee",
+    "scooterBros": "Banshee",
+    "realName": "Dodge Viper",
+    "category": "car",
+    "aliases": [
+      "Banshee",
+      "Bravado Banshee"
+    ]
+  },
+  {
+    "fullName": "Bravado Bison",
+    "scooterBros": "Bison",
+    "realName": "Dodge Ram 1500",
+    "category": "car",
+    "aliases": [
+      "Bison",
+      "Bravado Bison"
+    ]
+  },
+  {
+    "fullName": "Bravado Bison 1800",
+    "scooterBros": "Bison 1800",
+    "realName": "Dodge Ram",
+    "category": "car",
+    "aliases": [
+      "Bison 1800",
+      "Bravado Bison 1800"
+    ]
+  },
+  {
+    "fullName": "Bravado Bison 3800",
+    "scooterBros": "Bison 3800",
+    "realName": "Dodge Ram",
+    "category": "car",
+    "aliases": [
+      "Bison 3800",
+      "Bravado Bison 3800"
+    ]
+  },
+  {
+    "fullName": "Bravado Bogan",
+    "scooterBros": "Bogan",
+    "realName": "Pickup / Muscle",
+    "category": "car",
+    "aliases": [
+      "Bogan",
+      "Bravado Bogan"
+    ]
+  },
+  {
+    "fullName": "Bravado Buffalo STX",
+    "scooterBros": "Buffalo STX",
+    "realName": "Dodge Charger SRT Hellcat",
+    "category": "car",
+    "aliases": [
+      "Bravado Buffalo STX",
+      "Buffalo STX"
+    ]
+  },
+  {
+    "fullName": "Bravado Bullion Gauntlet",
+    "scooterBros": "Bullion Gauntlet",
+    "realName": "Dodge Challenger SRT Demon",
+    "category": "car",
+    "aliases": [
+      "Bravado Bullion Gauntlet",
+      "Bullion Gauntlet"
+    ]
+  },
+  {
+    "fullName": "Bravado Copperheads Gauntlet",
+    "scooterBros": "Copperheads Gauntlet",
+    "realName": "Dodge Challenger SRT Demon",
+    "category": "car",
+    "aliases": [
+      "Bravado Copperheads Gauntlet",
+      "Copperheads Gauntlet"
+    ]
+  },
+  {
+    "fullName": "Bravado Devil's Rope Gauntlet",
+    "scooterBros": "Devil's Rope Gauntlet",
+    "realName": "Dodge Challenger SRT Demon",
+    "category": "car",
+    "aliases": [
+      "Bravado Devil's Rope Gauntlet",
+      "Devil's Rope Gauntlet"
+    ]
+  },
+  {
+    "fullName": "Bravado Dorado",
+    "scooterBros": "Dorado",
+    "realName": "Dodge Durango",
+    "category": "car",
+    "aliases": [
+      "Bravado Dorado",
+      "Dorado"
+    ]
+  },
+  {
+    "fullName": "Bravado DriveShaft Banshee",
+    "scooterBros": "DriveShaft Banshee",
+    "realName": "Dodge Viper",
+    "category": "car",
+    "aliases": [
+      "Bravado DriveShaft Banshee",
+      "DriveShaft Banshee"
+    ]
+  },
+  {
+    "fullName": "Bravado Driveshaft Gauntlet",
+    "scooterBros": "Driveshaft Gauntlet",
+    "realName": "Dodge Challenger SRT Demon",
+    "category": "car",
+    "aliases": [
+      "Bravado Driveshaft Gauntlet",
+      "Driveshaft Gauntlet"
+    ]
+  },
+  {
+    "fullName": "Bravado DriveShaft Youga",
+    "scooterBros": "DriveShaft Youga",
+    "realName": "Chevrolet Van / Ford Econoline",
+    "category": "car",
+    "aliases": [
+      "Bravado DriveShaft Youga",
+      "DriveShaft Youga"
+    ]
+  },
+  {
+    "fullName": "Bravado Gator Shack Bison",
+    "scooterBros": "Gator Shack Bison",
+    "realName": "Dodge Ram",
+    "category": "car",
+    "aliases": [
+      "Bravado Gator Shack Bison",
+      "Gator Shack Bison"
+    ]
+  },
+  {
+    "fullName": "Bravado Gauntlet Hellfire",
+    "scooterBros": "Gauntlet Hellfire",
+    "realName": "Dodge Challenger SRT Demon",
+    "category": "car",
+    "aliases": [
+      "Bravado Gauntlet Hellfire",
+      "Gauntlet Hellfire"
+    ]
+  },
+  {
+    "fullName": "Bravado Gresley XT",
+    "scooterBros": "Gresley XT",
+    "realName": "Jeep Grand Cherokee / Dodge Durango",
+    "category": "car",
+    "aliases": [
+      "Bravado Gresley XT",
+      "Gresley XT"
+    ]
+  },
+  {
+    "fullName": "Bravado race car",
+    "scooterBros": "Bravado Race Car",
+    "realName": "Stock / Muscle Race Car",
+    "category": "car",
+    "aliases": [
+      "Bravado Race Car",
+      "Bravado race car"
+    ]
+  },
+  {
+    "fullName": "Bravado Revenant Gauntlet",
+    "scooterBros": "Revenant Gauntlet",
+    "realName": "Dodge Challenger SRT Demon",
+    "category": "car",
+    "aliases": [
+      "Bravado Revenant Gauntlet",
+      "Revenant Gauntlet"
+    ]
+  },
+  {
+    "fullName": "Bravado Sojourn",
+    "scooterBros": "Sojourn",
+    "realName": "Chrysler / Dodge Van",
+    "category": "car",
+    "aliases": [
+      "Bravado Sojourn",
+      "Sojourn"
+    ]
+  },
+  {
+    "fullName": "Brute Boxville",
+    "scooterBros": "Boxville",
+    "realName": "Step Van / Delivery Truck",
+    "category": "car",
+    "aliases": [
+      "Boxville",
+      "Brute Boxville"
+    ]
+  },
+  {
+    "fullName": "Brute Cherry Popper Boxville",
+    "scooterBros": "Cherry Popper Boxville",
+    "realName": "Ice Cream / Step Van",
+    "category": "car",
+    "aliases": [
+      "Brute Cherry Popper Boxville",
+      "Cherry Popper Boxville"
+    ]
+  },
+  {
+    "fullName": "Brute Stockade",
+    "scooterBros": "Stockade",
+    "realName": "Armored Cash Transport Truck",
+    "category": "car",
+    "aliases": [
+      "Brute Stockade",
+      "Stockade"
+    ]
+  },
+  {
+    "fullName": "Buckingham Bourbon Windsor",
+    "scooterBros": "Bourbon Windsor",
+    "realName": "Rolls-Royce Ghost / Dawn",
+    "category": "car",
+    "aliases": [
+      "Bourbon Windsor",
+      "Buckingham Bourbon Windsor"
+    ]
+  },
+  {
+    "fullName": "Buckingham GILF Windsor",
+    "scooterBros": "GILF Windsor",
+    "realName": "Rolls-Royce Ghost / Dawn",
+    "category": "car",
+    "aliases": [
+      "Buckingham GILF Windsor",
+      "GILF Windsor"
+    ]
+  },
+  {
+    "fullName": "Buckingham Gold Scarab Windsor",
+    "scooterBros": "Gold Scarab Windsor",
+    "realName": "Rolls-Royce Ghost / Dawn",
+    "category": "car",
+    "aliases": [
+      "Buckingham Gold Scarab Windsor",
+      "Gold Scarab Windsor"
+    ]
+  },
+  {
+    "fullName": "Buckingham Jubilee",
+    "scooterBros": "Jubilee",
+    "realName": "Rolls-Royce Cullinan",
+    "category": "car",
+    "aliases": [
+      "Buckingham Jubilee",
+      "Jubilee"
+    ]
+  },
+  {
+    "fullName": "Buckingham Windsor",
+    "scooterBros": "Windsor",
+    "realName": "Rolls-Royce Ghost / Dawn",
+    "category": "car",
+    "aliases": [
+      "Buckingham Windsor",
+      "Windsor"
+    ]
+  },
+  {
+    "fullName": "Buckingham Windsor Drop",
+    "scooterBros": "Windsor Drop",
+    "realName": "Rolls-Royce Dawn",
+    "category": "car",
+    "aliases": [
+      "Buckingham Windsor Drop",
+      "Windsor Drop"
+    ]
+  },
+  {
+    "fullName": "Canis '82 Crawler",
+    "scooterBros": "'82 Crawler",
+    "realName": "Off-Road Crawler ('82)",
+    "category": "car",
+    "aliases": [
+      "'82 Crawler",
+      "(1982) Crawler",
+      "1982 Crawler",
+      "Canis '82 Crawler",
+      "Canis (1982) Crawler",
+      "Canis 1982 Crawler"
+    ]
+  },
+  {
+    "fullName": "Canis Black Moth Kamacho",
+    "scooterBros": "Black Moth Kamacho",
+    "realName": "Jeep / Off-Road SUV",
+    "category": "car",
+    "aliases": [
+      "Black Moth Kamacho",
+      "Canis Black Moth Kamacho"
+    ]
+  },
+  {
+    "fullName": "Canis Gunrunner Kamacho",
+    "scooterBros": "Gunrunner Kamacho",
+    "realName": "Jeep / Off-Road SUV",
+    "category": "car",
+    "aliases": [
+      "Canis Gunrunner Kamacho",
+      "Gunrunner Kamacho"
+    ]
+  },
+  {
+    "fullName": "Canis Kamacho",
+    "scooterBros": "Kamacho",
+    "realName": "Jeep / Off-Road SUV",
+    "category": "car",
+    "aliases": [
+      "Canis Kamacho",
+      "Kamacho"
+    ]
+  },
+  {
+    "fullName": "Canis Mesa",
+    "scooterBros": "Mesa",
+    "realName": "Jeep Wrangler",
+    "category": "car",
+    "aliases": [
+      "Canis Mesa",
+      "Mesa"
+    ]
+  },
+  {
+    "fullName": "Canis pickup",
+    "scooterBros": "Canis Pickup",
+    "realName": "Jeep Gladiator / Pickup",
+    "category": "car",
+    "aliases": [
+      "Canis Pickup",
+      "Canis pickup"
+    ]
+  },
+  {
+    "fullName": "Canis Seminole",
+    "scooterBros": "Seminole",
+    "realName": "Jeep Grand Cherokee",
+    "category": "car",
+    "aliases": [
+      "Canis Seminole",
+      "Seminole"
+    ]
+  },
+  {
+    "fullName": "Canis Seminole Frontier",
+    "scooterBros": "Seminole Frontier",
+    "realName": "Jeep Grand Wagoneer",
+    "category": "car",
+    "aliases": [
+      "Canis Seminole Frontier",
+      "Seminole Frontier"
+    ]
+  },
+  {
+    "fullName": "Cartright Hauler",
+    "scooterBros": "Hauler",
+    "realName": "Heavy Truck",
+    "category": "car",
+    "aliases": [
+      "Cartright Hauler",
+      "Hauler"
+    ]
+  },
+  {
+    "fullName": "Classique '68 Stallion",
+    "scooterBros": "'68 Stallion",
+    "realName": "Oldsmobile Cutlass / Ford Mustang (1968)",
+    "category": "car",
+    "aliases": [
+      "'68 Stallion",
+      "(1968) Stallion",
+      "1968 Stallion",
+      "Classique '68 Stallion",
+      "Classique (1968) Stallion",
+      "Classique 1968 Stallion"
+    ]
+  },
+  {
+    "fullName": "Classique Apocalypse Stallion",
+    "scooterBros": "Apocalypse Stallion",
+    "realName": "Oldsmobile Cutlass / Mustang",
+    "category": "car",
+    "aliases": [
+      "Apocalypse Stallion",
+      "Classique Apocalypse Stallion"
+    ]
+  },
+  {
+    "fullName": "Classique Rampant Stallion",
+    "scooterBros": "Rampant Stallion",
+    "realName": "Oldsmobile Cutlass / Mustang",
+    "category": "car",
+    "aliases": [
+      "Classique Rampant Stallion",
+      "Rampant Stallion"
+    ]
+  },
+  {
+    "fullName": "Coil Cyclone",
+    "scooterBros": "Cyclone",
+    "realName": "Rimac Concept One",
+    "category": "car",
+    "aliases": [
+      "Coil Cyclone",
+      "Cyclone"
+    ]
+  },
+  {
+    "fullName": "Coil Raiden",
+    "scooterBros": "Raiden",
+    "realName": "Tesla Model S",
+    "category": "car",
+    "aliases": [
+      "Coil Raiden",
+      "Raiden"
+    ]
+  },
+  {
+    "fullName": "Declasse '20 Impaler",
+    "scooterBros": "'20 Impaler",
+    "realName": "Chevrolet Impala (2020)",
+    "category": "car",
+    "aliases": [
+      "'20 Impaler",
+      "(2020) Impaler",
+      "2020 Impaler",
+      "Declasse '20 Impaler",
+      "Declasse (2020) Impaler",
+      "Declasse 2020 Impaler"
+    ]
+  },
+  {
+    "fullName": "Declasse '64 Mamba GT",
+    "scooterBros": "'64 Mamba GT",
+    "realName": "Shelby Cobra Daytona (1964)",
+    "category": "car",
+    "aliases": [
+      "'64 Mamba GT",
+      "(1964) Mamba GT",
+      "1964 Mamba GT",
+      "Declasse '64 Mamba GT",
+      "Declasse (1964) Mamba GT",
+      "Declasse 1964 Mamba GT",
+      "Declasse Mamba GT 1964",
+      "Mamba GT",
+      "Mamba GT (1964)",
+      "Mamba GT 1964"
+    ]
+  },
+  {
+    "fullName": "Declasse '67 Yosemite",
+    "scooterBros": "'67 Yosemite",
+    "realName": "Chevrolet C10 (1967)",
+    "category": "car",
+    "aliases": [
+      "'67 Yosemite",
+      "(1967) Yosemite",
+      "1967 Yosemite",
+      "Declasse '67 Yosemite",
+      "Declasse (1967) Yosemite",
+      "Declasse 1967 Yosemite"
+    ]
+  },
+  {
+    "fullName": "Declasse '71 Parkland",
+    "scooterBros": "'71 Parkland",
+    "realName": "Chevrolet Impala / Caprice (1971)",
+    "category": "car",
+    "aliases": [
+      "'71 Parkland",
+      "(1971) Parkland",
+      "1971 Parkland",
+      "Declasse '71 Parkland",
+      "Declasse (1971) Parkland",
+      "Declasse 1971 Parkland"
+    ]
+  },
+  {
+    "fullName": "Declasse '72 Picador",
+    "scooterBros": "'72 Picador",
+    "realName": "Chevrolet El Camino (1972)",
+    "category": "car",
+    "aliases": [
+      "'72 Picador",
+      "(1972) Picador",
+      "1972 Picador",
+      "Declasse '72 Picador",
+      "Declasse (1972) Picador",
+      "Declasse 1972 Picador"
+    ]
+  },
+  {
+    "fullName": "Declasse '72 Tulip",
+    "scooterBros": "'72 Tulip",
+    "realName": "Chevrolet Chevelle / Malibu (1972)",
+    "category": "car",
+    "aliases": [
+      "'72 Tulip",
+      "(1972) Tulip",
+      "1972 Tulip",
+      "Declasse '72 Tulip",
+      "Declasse (1972) Tulip",
+      "Declasse 1972 Tulip"
+    ]
+  },
+  {
+    "fullName": "Declasse '74 Vamos",
+    "scooterBros": "'74 Vamos",
+    "realName": "Chevrolet Nova SS (1974)",
+    "category": "car",
+    "aliases": [
+      "'74 Vamos",
+      "(1974) Vamos",
+      "1974 Vamos",
+      "Declasse '74 Vamos",
+      "Declasse (1974) Vamos",
+      "Declasse 1974 Vamos"
+    ]
+  },
+  {
+    "fullName": "Declasse '80 Impaler",
+    "scooterBros": "'80 Impaler",
+    "realName": "Chevrolet Impala (1980)",
+    "category": "car",
+    "aliases": [
+      "'80 Impaler",
+      "(1980) Impaler",
+      "1980 Impaler",
+      "Declasse '80 Impaler",
+      "Declasse (1980) Impaler",
+      "Declasse 1980 Impaler"
+    ]
+  },
+  {
+    "fullName": "Declasse '81 Walton",
+    "scooterBros": "'81 Walton",
+    "realName": "Chevrolet C10 Pickup (1981)",
+    "category": "car",
+    "aliases": [
+      "'81 Walton",
+      "(1981) Walton",
+      "1981 Walton",
+      "Declasse '81 Walton",
+      "Declasse (1981) Walton",
+      "Declasse 1981 Walton"
+    ]
+  },
+  {
+    "fullName": "Declasse '84 Bobcat XL",
+    "scooterBros": "'84 Bobcat XL",
+    "realName": "Chevrolet / GMC Pickup (1984)",
+    "category": "car",
+    "aliases": [
+      "'84 Bobcat XL",
+      "(1984) Bobcat XL",
+      "1984 Bobcat XL",
+      "Declasse '84 Bobcat XL",
+      "Declasse (1984) Bobcat XL",
+      "Declasse 1984 Bobcat XL"
+    ]
+  },
+  {
+    "fullName": "Declasse '86 Rancher",
+    "scooterBros": "'86 Rancher",
+    "realName": "Chevrolet K5 Blazer (1986)",
+    "category": "car",
+    "aliases": [
+      "'86 Rancher",
+      "(1986) Rancher",
+      "1986 Rancher",
+      "Declasse '86 Rancher",
+      "Declasse (1986) Rancher",
+      "Declasse 1986 Rancher"
+    ]
+  },
+  {
+    "fullName": "Declasse '95 Impaler SZ",
+    "scooterBros": "'95 Impaler SZ",
+    "realName": "Chevrolet Impala SS (1995)",
+    "category": "car",
+    "aliases": [
+      "'95 Impaler SZ",
+      "(1995) Impaler SZ",
+      "1995 Impaler SZ",
+      "Declasse '95 Impaler SZ",
+      "Declasse (1995) Impaler SZ",
+      "Declasse 1995 Impaler SZ"
+    ]
+  },
+  {
+    "fullName": "Declasse Akane",
+    "scooterBros": "Akane",
+    "realName": "Coupe",
+    "category": "car",
+    "aliases": [
+      "Akane",
+      "Declasse Akane"
+    ]
+  },
+  {
+    "fullName": "Declasse Beach Candy Bobcat",
+    "scooterBros": "Beach Candy Bobcat",
+    "realName": "Pickup Truck",
+    "category": "car",
+    "aliases": [
+      "Beach Candy Bobcat",
+      "Declasse Beach Candy Bobcat"
+    ]
+  },
+  {
+    "fullName": "Declasse Broken Oak Bobcat",
+    "scooterBros": "Broken Oak Bobcat",
+    "realName": "Pickup Truck",
+    "category": "car",
+    "aliases": [
+      "Broken Oak Bobcat",
+      "Declasse Broken Oak Bobcat"
+    ]
+  },
+  {
+    "fullName": "Declasse Bugstars Burrito",
+    "scooterBros": "Bugstars Burrito",
+    "realName": "Chevrolet Express Van",
+    "category": "car",
+    "aliases": [
+      "Bugstars Burrito",
+      "Declasse Bugstars Burrito"
+    ]
+  },
+  {
+    "fullName": "Declasse Burrito",
+    "scooterBros": "Burrito",
+    "realName": "Chevrolet Express Van",
+    "category": "car",
+    "aliases": [
+      "Burrito",
+      "Declasse Burrito"
+    ]
+  },
+  {
+    "fullName": "Declasse Caliente Picador",
+    "scooterBros": "Caliente Picador",
+    "realName": "Chevrolet El Camino",
+    "category": "car",
+    "aliases": [
+      "Caliente Picador",
+      "Declasse Caliente Picador"
+    ]
+  },
+  {
+    "fullName": "Declasse Cousin Carlo's Akane",
+    "scooterBros": "Cousin Carlo's Akane",
+    "realName": "Coupe",
+    "category": "car",
+    "aliases": [
+      "Cousin Carlo's Akane",
+      "Declasse Cousin Carlo's Akane"
+    ]
+  },
+  {
+    "fullName": "Declasse D7700",
+    "scooterBros": "D7700",
+    "realName": "Heavy Truck",
+    "category": "car",
+    "aliases": [
+      "D7700",
+      "Declasse D7700"
+    ]
+  },
+  {
+    "fullName": "Declasse Endurance Mamba GT",
+    "scooterBros": "Endurance Mamba GT",
+    "realName": "Shelby Daytona Coupe",
+    "category": "car",
+    "aliases": [
+      "Declasse Endurance Mamba GT",
+      "Endurance Mamba GT"
+    ]
+  },
+  {
+    "fullName": "Declasse Fruit Outlet Walton",
+    "scooterBros": "Fruit Outlet Walton",
+    "realName": "Chevrolet C10 Pickup",
+    "category": "car",
+    "aliases": [
+      "Declasse Fruit Outlet Walton",
+      "Fruit Outlet Walton"
+    ]
+  },
+  {
+    "fullName": "Declasse Granger",
+    "scooterBros": "Granger",
+    "realName": "Chevrolet Suburban",
+    "category": "car",
+    "aliases": [
+      "Declasse Granger",
+      "Granger"
+    ]
+  },
+  {
+    "fullName": "Declasse Granger 3600LX",
+    "scooterBros": "Granger 3600LX",
+    "realName": "Chevrolet Suburban (High Country)",
+    "category": "car",
+    "aliases": [
+      "Declasse Granger 3600LX",
+      "Granger 3600LX"
+    ]
+  },
+  {
+    "fullName": "Declasse Gravekeeper Walton",
+    "scooterBros": "Gravekeeper Walton",
+    "realName": "Chevrolet C10 Pickup",
+    "category": "car",
+    "aliases": [
+      "Declasse Gravekeeper Walton",
+      "Gravekeeper Walton"
+    ]
+  },
+  {
+    "fullName": "Declasse Martha's Vamos",
+    "scooterBros": "Martha's Vamos",
+    "realName": "Chevrolet Nova SS",
+    "category": "car",
+    "aliases": [
+      "Declasse Martha's Vamos",
+      "Martha's Vamos"
+    ]
+  },
+  {
+    "fullName": "Declasse muscle car",
+    "scooterBros": "Declasse Muscle Car",
+    "realName": "Classic American Muscle",
+    "category": "car",
+    "aliases": [
+      "Declasse Muscle Car",
+      "Declasse muscle car"
+    ]
+  },
+  {
+    "fullName": "Declasse Pink Gin Tulip",
+    "scooterBros": "Pink Gin Tulip",
+    "realName": "Chevrolet Chevelle / Malibu",
+    "category": "car",
+    "aliases": [
+      "Declasse Pink Gin Tulip",
+      "Pink Gin Tulip"
+    ]
+  },
+  {
+    "fullName": "Declasse Red Apple Orchard Rancher",
+    "scooterBros": "Red Apple Orchard Rancher",
+    "realName": "Chevrolet K5 Blazer",
+    "category": "car",
+    "aliases": [
+      "Declasse Red Apple Orchard Rancher",
+      "Red Apple Orchard Rancher"
+    ]
+  },
+  {
+    "fullName": "Declasse Sabre Turbo",
+    "scooterBros": "Sabre Turbo",
+    "realName": "Oldsmobile Cutlass",
+    "category": "car",
+    "aliases": [
+      "Declasse Sabre Turbo",
+      "Sabre Turbo"
+    ]
+  },
+  {
+    "fullName": "Declasse Tornado",
+    "scooterBros": "Tornado",
+    "realName": "Chevrolet Bel Air",
+    "category": "car",
+    "aliases": [
+      "Declasse Tornado",
+      "Tornado"
+    ]
+  },
+  {
+    "fullName": "Declasse Truther Burrito",
+    "scooterBros": "Truther Burrito",
+    "realName": "Chevrolet Express Van",
+    "category": "car",
+    "aliases": [
+      "Declasse Truther Burrito",
+      "Truther Burrito"
+    ]
+  },
+  {
+    "fullName": "Declasse Tulip M-100",
+    "scooterBros": "Tulip M-100",
+    "realName": "Chevrolet Malibu / Monte Carlo",
+    "category": "car",
+    "aliases": [
+      "Declasse Tulip M-100",
+      "Tulip M-100"
+    ]
+  },
+  {
+    "fullName": "Declasse Tulip M-100 '78",
+    "scooterBros": "Tulip M-100 '78",
+    "realName": "Chevrolet Malibu / Monte Carlo ('78)",
+    "category": "car",
+    "aliases": [
+      "Declasse Tulip M-100 '78",
+      "Declasse Tulip M-100 (1978)",
+      "Declasse Tulip M-100 1978",
+      "Tulip M-100 '78",
+      "Tulip M-100 (1978)",
+      "Tulip M-100 1978"
+    ]
+  },
+  {
+    "fullName": "Declasse Twinstripe Vigero",
+    "scooterBros": "Twinstripe Vigero",
+    "realName": "Chevrolet Camaro (Gen VI)",
+    "category": "car",
+    "aliases": [
+      "Declasse Twinstripe Vigero",
+      "Twinstripe Vigero"
+    ]
+  },
+  {
+    "fullName": "Declasse Vamos",
+    "scooterBros": "Vamos",
+    "realName": "Chevrolet Nova SS",
+    "category": "car",
+    "aliases": [
+      "Declasse Vamos",
+      "Vamos"
+    ]
+  },
+  {
+    "fullName": "Declasse Vigero",
+    "scooterBros": "Vigero",
+    "realName": "Chevrolet Camaro (Gen VI)",
+    "category": "car",
+    "aliases": [
+      "Declasse Vigero",
+      "Vigero"
+    ]
+  },
+  {
+    "fullName": "Declasse Vigero ZX Convertible",
+    "scooterBros": "Vigero ZX Convertible",
+    "realName": "Chevrolet Camaro ZL1 Convertible",
+    "category": "car",
+    "aliases": [
+      "Declasse Vigero ZX Convertible",
+      "Vigero ZX Convertible"
+    ]
+  },
+  {
+    "fullName": "Declasse Yosemite 1500",
+    "scooterBros": "Yosemite 1500",
+    "realName": "Chevrolet Silverado / C10",
+    "category": "car",
+    "aliases": [
+      "Declasse Yosemite 1500",
+      "Yosemite 1500"
+    ]
+  },
+  {
+    "fullName": "Dinka Blista",
+    "scooterBros": "Blista",
+    "realName": "Honda CR-X / Civic",
+    "category": "car",
+    "aliases": [
+      "Blista",
+      "Dinka Blista"
+    ]
+  },
+  {
+    "fullName": "Dinka Chavos XS",
+    "scooterBros": "Chavos XS",
+    "realName": "Honda Accord",
+    "category": "car",
+    "aliases": [
+      "Chavos XS",
+      "Dinka Chavos XS"
+    ]
+  },
+  {
+    "fullName": "Dinka Double-T",
+    "scooterBros": "Double-T",
+    "realName": "Honda CBR1000RR",
+    "category": "car",
+    "aliases": [
+      "Dinka Double-T",
+      "Double-T"
+    ]
+  },
+  {
+    "fullName": "Dinka Jester RR",
+    "scooterBros": "Jester RR",
+    "realName": "Toyota GR Supra (A90)",
+    "category": "car",
+    "aliases": [
+      "Dinka Jester RR",
+      "Jester RR"
+    ]
+  },
+  {
+    "fullName": "Dinka She's All That Blista",
+    "scooterBros": "She's All That Blista",
+    "realName": "Honda CR-X / Civic",
+    "category": "car",
+    "aliases": [
+      "Dinka She's All That Blista",
+      "She's All That Blista"
+    ]
+  },
+  {
+    "fullName": "Dinka Sugoi",
+    "scooterBros": "Sugoi",
+    "realName": "Honda Civic Type R (FK8)",
+    "category": "car",
+    "aliases": [
+      "Dinka Sugoi",
+      "Sugoi"
+    ]
+  },
+  {
+    "fullName": "Dundreary '93 Arcturus",
+    "scooterBros": "'93 Arcturus",
+    "realName": "Mercury / Lincoln Sedan ('93)",
+    "category": "car",
+    "aliases": [
+      "'93 Arcturus",
+      "(1993) Arcturus",
+      "1993 Arcturus",
+      "Dundreary '93 Arcturus",
+      "Dundreary (1993) Arcturus",
+      "Dundreary 1993 Arcturus"
+    ]
+  },
+  {
+    "fullName": "Dundreary Cherry Bomb Chino",
+    "scooterBros": "Cherry Bomb Chino",
+    "realName": "Lincoln Continental",
+    "category": "car",
+    "aliases": [
+      "Cherry Bomb Chino",
+      "Dundreary Cherry Bomb Chino"
+    ]
+  },
+  {
+    "fullName": "Dundreary Chino",
+    "scooterBros": "Chino",
+    "realName": "Lincoln Continental",
+    "category": "car",
+    "aliases": [
+      "Chino",
+      "Dundreary Chino"
+    ]
+  },
+  {
+    "fullName": "Dundreary Landstalker XL",
+    "scooterBros": "Landstalker XL",
+    "realName": "Ford Expedition / Lincoln Navigator",
+    "category": "car",
+    "aliases": [
+      "Dundreary Landstalker XL",
+      "Landstalker XL"
+    ]
+  },
+  {
+    "fullName": "Emperor Sultan",
+    "scooterBros": "Sultan",
+    "realName": "Subaru Impreza WRX STI",
+    "category": "car",
+    "aliases": [
+      "Emperor Sultan",
+      "Sultan"
+    ]
+  },
+  {
+    "fullName": "Emperor Vectre",
+    "scooterBros": "Vectre",
+    "realName": "Lexus RC F",
+    "category": "car",
+    "aliases": [
+      "Emperor Vectre",
+      "Vectre"
+    ]
+  },
+  {
+    "fullName": "Enus Jubilee",
+    "scooterBros": "Jubilee",
+    "realName": "Rolls-Royce Cullinan",
+    "category": "car",
+    "aliases": [
+      "Enus Jubilee",
+      "Jubilee"
+    ]
+  },
+  {
+    "fullName": "Enus Princess Jubilee",
+    "scooterBros": "Princess Jubilee",
+    "realName": "Rolls-Royce Cullinan",
+    "category": "car",
+    "aliases": [
+      "Enus Princess Jubilee",
+      "Princess Jubilee"
+    ]
+  },
+  {
+    "fullName": "Enus Windsor / Enus Cognoscenti",
+    "scooterBros": "Cognoscenti",
+    "realName": "Bentley Flying Spur",
+    "category": "car",
+    "aliases": [
+      "Cognoscenti",
+      "Enus Windsor / Enus Cognoscenti"
+    ]
+  },
+  {
+    "fullName": "Fathom FR36",
+    "scooterBros": "FR36",
+    "realName": "Lexus RC / Infiniti Q60",
+    "category": "car",
+    "aliases": [
+      "FR36",
+      "Fathom FR36"
+    ]
+  },
+  {
+    "fullName": "Gallivanter Baller",
+    "scooterBros": "Baller",
+    "realName": "Range Rover Autobiography",
+    "category": "car",
+    "aliases": [
+      "Baller",
+      "Gallivanter Baller"
+    ]
+  },
+  {
+    "fullName": "Gallivanter Baller ST",
+    "scooterBros": "Baller ST",
+    "realName": "Range Rover Sport",
+    "category": "car",
+    "aliases": [
+      "Baller ST",
+      "Gallivanter Baller ST"
+    ]
+  },
+  {
+    "fullName": "Gallivanter Baller ST-D",
+    "scooterBros": "Baller ST-D",
+    "realName": "Range Rover Sport",
+    "category": "car",
+    "aliases": [
+      "Baller ST-D",
+      "Gallivanter Baller ST-D"
+    ]
+  },
+  {
+    "fullName": "Gallivanter Big Shot Baller-STD",
+    "scooterBros": "Big Shot Baller-STD",
+    "realName": "Range Rover Sport",
+    "category": "car",
+    "aliases": [
+      "Big Shot Baller-STD",
+      "Gallivanter Big Shot Baller-STD"
+    ]
+  },
+  {
+    "fullName": "Gallivanter Pink Sunset Baller",
+    "scooterBros": "Pink Sunset Baller",
+    "realName": "Range Rover Autobiography",
+    "category": "car",
+    "aliases": [
+      "Gallivanter Pink Sunset Baller",
+      "Pink Sunset Baller"
+    ]
+  },
+  {
+    "fullName": "Granforma Tsunami Zorrusso",
+    "scooterBros": "Tsunami Zorrusso",
+    "realName": "Italdesign Zerouno",
+    "category": "car",
+    "aliases": [
+      "Granforma Tsunami Zorrusso",
+      "Tsunami Zorrusso"
+    ]
+  },
+  {
+    "fullName": "Granforma Zorrusso",
+    "scooterBros": "Zorrusso",
+    "realName": "Italdesign Zerouno",
+    "category": "car",
+    "aliases": [
+      "Granforma Zorrusso",
+      "Zorrusso"
+    ]
+  },
+  {
+    "fullName": "Grotti '95 Cheetah",
+    "scooterBros": "'95 Cheetah",
+    "realName": "Ferrari Testarossa",
+    "category": "car",
+    "aliases": [
+      "'95 Cheetah",
+      "(1995) Cheetah",
+      "1995 Cheetah",
+      "Grotti '95 Cheetah",
+      "Grotti (1995) Cheetah",
+      "Grotti 1995 Cheetah"
+    ]
+  },
+  {
+    "fullName": "Grotti Brioso R/A",
+    "scooterBros": "Brioso R/A",
+    "realName": "Fiat 500 Abarth",
+    "category": "car",
+    "aliases": [
+      "Brioso R/A",
+      "Grotti Brioso R/A"
+    ]
+  },
+  {
+    "fullName": "Grotti Carbonizzare",
+    "scooterBros": "Carbonizzare",
+    "realName": "Aston Martin V12 Zagato",
+    "category": "car",
+    "aliases": [
+      "Carbonizzare",
+      "Grotti Carbonizzare"
+    ]
+  },
+  {
+    "fullName": "Grotti Cheetah 1010",
+    "scooterBros": "Cheetah 1010",
+    "realName": "Ferrari Testarossa / 512 BB",
+    "category": "car",
+    "aliases": [
+      "Cheetah 1010",
+      "Grotti Cheetah 1010"
+    ]
+  },
+  {
+    "fullName": "Grotti Dolce Vita RSX",
+    "scooterBros": "Dolce Vita RSX",
+    "realName": "Ferrari SF90 Stradale",
+    "category": "car",
+    "aliases": [
+      "Dolce Vita RSX",
+      "Grotti Dolce Vita RSX"
+    ]
+  },
+  {
+    "fullName": "Grotti Furia",
+    "scooterBros": "Furia",
+    "realName": "Ferrari SF90 Stradale / Pininfarina Battista",
+    "category": "car",
+    "aliases": [
+      "Furia",
+      "Grotti Furia"
+    ]
+  },
+  {
+    "fullName": "Grotti Itali RSX",
+    "scooterBros": "Itali RSX",
+    "realName": "Ferrari SF90 Stradale",
+    "category": "car",
+    "aliases": [
+      "Grotti Itali RSX",
+      "Itali RSX"
+    ]
+  },
+  {
+    "fullName": "Grotti Status RSX",
+    "scooterBros": "Status RSX",
+    "realName": "Ferrari SF90 Stradale",
+    "category": "car",
+    "aliases": [
+      "Grotti Status RSX",
+      "Status RSX"
+    ]
+  },
+  {
+    "fullName": "Grotti Turismo Omaggio",
+    "scooterBros": "Turismo Omaggio",
+    "realName": "Ferrari 296 GTB",
+    "category": "car",
+    "aliases": [
+      "Grotti Turismo Omaggio",
+      "Turismo Omaggio"
+    ]
+  },
+  {
+    "fullName": "Grotti Turismo R",
+    "scooterBros": "Turismo R",
+    "realName": "Ferrari LaFerrari",
+    "category": "car",
+    "aliases": [
+      "Grotti Turismo R",
+      "Turismo R"
+    ]
+  },
+  {
+    "fullName": "Hauners P-996 Lazer",
+    "scooterBros": "P-996 Lazer",
+    "realName": "Fighter Jet",
+    "category": "car",
+    "aliases": [
+      "Hauners P-996 Lazer",
+      "P-996 Lazer"
+    ]
+  },
+  {
+    "fullName": "HVY Airtug",
+    "scooterBros": "Airtug",
+    "realName": "Airport Tug",
+    "category": "car",
+    "aliases": [
+      "Airtug",
+      "HVY Airtug"
+    ]
+  },
+  {
+    "fullName": "HVY Wastelander",
+    "scooterBros": "Wastelander",
+    "realName": "Heavy Off-Road Truck",
+    "category": "car",
+    "aliases": [
+      "HVY Wastelander",
+      "Wastelander"
+    ]
+  },
+  {
+    "fullName": "Imponte '77 Phoenix",
+    "scooterBros": "'77 Phoenix",
+    "realName": "Pontiac Firebird Trans Am (1977)",
+    "category": "car",
+    "aliases": [
+      "'77 Phoenix",
+      "(1977) Phoenix",
+      "1977 Phoenix",
+      "Imponte '77 Phoenix",
+      "Imponte (1977) Phoenix",
+      "Imponte 1977 Phoenix"
+    ]
+  },
+  {
+    "fullName": "Imponte Bloodbath Phoenix",
+    "scooterBros": "Bloodbath Phoenix",
+    "realName": "Pontiac Firebird Trans Am",
+    "category": "car",
+    "aliases": [
+      "Bloodbath Phoenix",
+      "Imponte Bloodbath Phoenix"
+    ]
+  },
+  {
+    "fullName": "Imponte DF8-90",
+    "scooterBros": "DF8-90",
+    "realName": "Pontiac Firebird Trans Am",
+    "category": "car",
+    "aliases": [
+      "DF8-(1990)",
+      "DF8-1990",
+      "DF8-90",
+      "Imponte DF8-(1990)",
+      "Imponte DF8-1990",
+      "Imponte DF8-90"
+    ]
+  },
+  {
+    "fullName": "Imponte Ruiner",
+    "scooterBros": "Ruiner",
+    "realName": "Pontiac Firebird / Chevrolet Camaro",
+    "category": "car",
+    "aliases": [
+      "Imponte Ruiner",
+      "Ruiner"
+    ]
+  },
+  {
+    "fullName": "Imponte Turbo Ruiner",
+    "scooterBros": "Turbo Ruiner",
+    "realName": "Pontiac Firebird / Chevrolet Camaro",
+    "category": "car",
+    "aliases": [
+      "Imponte Turbo Ruiner",
+      "Turbo Ruiner"
+    ]
+  },
+  {
+    "fullName": "Invetero '64 Coquette",
+    "scooterBros": "'64 Coquette",
+    "realName": "Chevrolet Corvette Stingray (1964)",
+    "category": "car",
+    "aliases": [
+      "'64 Coquette",
+      "(1964) Coquette",
+      "1964 Coquette",
+      "Invetero '64 Coquette",
+      "Invetero (1964) Coquette",
+      "Invetero 1964 Coquette"
+    ]
+  },
+  {
+    "fullName": "Invetero Coquette",
+    "scooterBros": "Coquette",
+    "realName": "Chevrolet Corvette C8",
+    "category": "car",
+    "aliases": [
+      "Coquette",
+      "Invetero Coquette"
+    ]
+  },
+  {
+    "fullName": "Invetero Coquette D10",
+    "scooterBros": "Coquette D10",
+    "realName": "Chevrolet Corvette C8",
+    "category": "car",
+    "aliases": [
+      "Coquette D10",
+      "Invetero Coquette D10"
+    ]
+  },
+  {
+    "fullName": "Invetero Enforcer Coquette",
+    "scooterBros": "Enforcer Coquette",
+    "realName": "Chevrolet Corvette C8",
+    "category": "car",
+    "aliases": [
+      "Enforcer Coquette",
+      "Invetero Enforcer Coquette"
+    ]
+  },
+  {
+    "fullName": "Invetero Executor Coquette",
+    "scooterBros": "Executor Coquette",
+    "realName": "Chevrolet Corvette C8",
+    "category": "car",
+    "aliases": [
+      "Executor Coquette",
+      "Invetero Executor Coquette"
+    ]
+  },
+  {
+    "fullName": "Invetero Oubliette Coquette",
+    "scooterBros": "Oubliette Coquette",
+    "realName": "Chevrolet Corvette C8",
+    "category": "car",
+    "aliases": [
+      "Invetero Oubliette Coquette",
+      "Oubliette Coquette"
+    ]
+  },
+  {
+    "fullName": "Invetero Spiderweb Coquette",
+    "scooterBros": "Spiderweb Coquette",
+    "realName": "Chevrolet Corvette C8",
+    "category": "car",
+    "aliases": [
+      "Invetero Spiderweb Coquette",
+      "Spiderweb Coquette"
+    ]
+  },
+  {
+    "fullName": "Invetero Vice Vinyl Coquette",
+    "scooterBros": "Vice Vinyl Coquette",
+    "realName": "Chevrolet Corvette C8",
+    "category": "car",
+    "aliases": [
+      "Invetero Vice Vinyl Coquette",
+      "Vice Vinyl Coquette"
+    ]
+  },
+  {
+    "fullName": "JoBuilt MB2-10",
+    "scooterBros": "MB2-10",
+    "realName": "Heavy Truck",
+    "category": "car",
+    "aliases": [
+      "JoBuilt MB2-(2010)",
+      "JoBuilt MB2-10",
+      "JoBuilt MB2-2010",
+      "MB2-(2010)",
+      "MB2-10",
+      "MB2-2010"
+    ]
+  },
+  {
+    "fullName": "Karin '84 Rebel",
+    "scooterBros": "'84 Rebel",
+    "realName": "Toyota Hilux Pickup (1984)",
+    "category": "car",
+    "aliases": [
+      "'84 Rebel",
+      "(1984) Rebel",
+      "1984 Rebel",
+      "Karin '84 Rebel",
+      "Karin (1984) Rebel",
+      "Karin 1984 Rebel"
+    ]
+  },
+  {
+    "fullName": "Karin '85 Futo",
+    "scooterBros": "'85 Futo",
+    "realName": "Toyota Corolla Levin AE86 (1985)",
+    "category": "car",
+    "aliases": [
+      "'85 Futo",
+      "(1985) Futo",
+      "1985 Futo",
+      "Karin '85 Futo",
+      "Karin (1985) Futo",
+      "Karin 1985 Futo"
+    ]
+  },
+  {
+    "fullName": "Karin '98 Feroci",
+    "scooterBros": "'98 Feroci",
+    "realName": "Sedan ('98)",
+    "category": "car",
+    "aliases": [
+      "'98 Feroci",
+      "(1998) Feroci",
+      "1998 Feroci",
+      "Karin '98 Feroci",
+      "Karin (1998) Feroci",
+      "Karin 1998 Feroci"
+    ]
+  },
+  {
+    "fullName": "Karin Allander",
+    "scooterBros": "Allander",
+    "realName": "Toyota RAV4 / Crossover SUV",
+    "category": "car",
+    "aliases": [
+      "Allander",
+      "Karin Allander"
+    ]
+  },
+  {
+    "fullName": "Karin Asterope GZ",
+    "scooterBros": "Asterope GZ",
+    "realName": "Toyota Camry / Corolla",
+    "category": "car",
+    "aliases": [
+      "Asterope GZ",
+      "Karin Asterope GZ"
+    ]
+  },
+  {
+    "fullName": "Karin Contender",
+    "scooterBros": "Contender",
+    "realName": "Toyota Tundra",
+    "category": "car",
+    "aliases": [
+      "Contender",
+      "Karin Contender"
+    ]
+  },
+  {
+    "fullName": "Karin Intruder",
+    "scooterBros": "Intruder",
+    "realName": "Toyota Crown / Nissan Cima",
+    "category": "car",
+    "aliases": [
+      "Intruder",
+      "Karin Intruder"
+    ]
+  },
+  {
+    "fullName": "Karin Kuruma",
+    "scooterBros": "Kuruma",
+    "realName": "Mitsubishi Lancer Evolution X",
+    "category": "car",
+    "aliases": [
+      "Karin Kuruma",
+      "Kuruma"
+    ]
+  },
+  {
+    "fullName": "Karin Moses' Sultan",
+    "scooterBros": "Moses' Sultan",
+    "realName": "Subaru Impreza WRX STI",
+    "category": "car",
+    "aliases": [
+      "Karin Moses' Sultan",
+      "Moses' Sultan"
+    ]
+  },
+  {
+    "fullName": "Karin pickup",
+    "scooterBros": "Karin Pickup",
+    "realName": "Toyota Pickup",
+    "category": "car",
+    "aliases": [
+      "Karin Pickup",
+      "Karin pickup"
+    ]
+  },
+  {
+    "fullName": "Karin Previon",
+    "scooterBros": "Previon",
+    "realName": "Honda Prelude (BB6)",
+    "category": "car",
+    "aliases": [
+      "Karin Previon",
+      "Previon"
+    ]
+  },
+  {
+    "fullName": "Karin Rebel",
+    "scooterBros": "Rebel",
+    "realName": "Toyota Hilux",
+    "category": "car",
+    "aliases": [
+      "Karin Rebel",
+      "Rebel"
+    ]
+  },
+  {
+    "fullName": "Karin Sultan",
+    "scooterBros": "Sultan",
+    "realName": "Subaru Impreza WRX STI / Lexus IS",
+    "category": "car",
+    "aliases": [
+      "Karin Sultan",
+      "Sultan"
+    ]
+  },
+  {
+    "fullName": "Karin Sultan RS",
+    "scooterBros": "Sultan RS",
+    "realName": "Subaru Impreza WRX STI",
+    "category": "car",
+    "aliases": [
+      "Karin Sultan RS",
+      "Sultan RS"
+    ]
+  },
+  {
+    "fullName": "Karin Vivanite",
+    "scooterBros": "Vivanite",
+    "realName": "Toyota Alphard / Sienna Van",
+    "category": "car",
+    "aliases": [
+      "Karin Vivanite",
+      "Vivanite"
+    ]
+  },
+  {
+    "fullName": "LCC Monarch Avarus",
+    "scooterBros": "Monarch Avarus",
+    "realName": "Harley-Davidson Cruiser",
+    "category": "car",
+    "aliases": [
+      "LCC Monarch Avarus",
+      "Monarch Avarus"
+    ]
+  },
+  {
+    "fullName": "Maibatsu '82 Caddy",
+    "scooterBros": "'82 Caddy",
+    "realName": "Utility Golf Cart ('82)",
+    "category": "car",
+    "aliases": [
+      "'82 Caddy",
+      "(1982) Caddy",
+      "1982 Caddy",
+      "Maibatsu '82 Caddy",
+      "Maibatsu (1982) Caddy",
+      "Maibatsu 1982 Caddy"
+    ]
+  },
+  {
+    "fullName": "Maibatsu '97 Penumbra FF",
+    "scooterBros": "'97 Penumbra FF",
+    "realName": "Mitsubishi Eclipse (1997)",
+    "category": "car",
+    "aliases": [
+      "'97 Penumbra FF",
+      "(1997) Penumbra FF",
+      "1997 Penumbra FF",
+      "Maibatsu '97 Penumbra FF",
+      "Maibatsu (1997) Penumbra FF",
+      "Maibatsu 1997 Penumbra FF"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Blue Drake Penumbra",
+    "scooterBros": "Blue Drake Penumbra",
+    "realName": "Mitsubishi Eclipse",
+    "category": "car",
+    "aliases": [
+      "Blue Drake Penumbra",
+      "Maibatsu Blue Drake Penumbra"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Boomazoom",
+    "scooterBros": "Boomazoom",
+    "realName": "Bicycle",
+    "category": "car",
+    "aliases": [
+      "Boomazoom",
+      "Maibatsu Boomazoom"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Caddy",
+    "scooterBros": "Caddy",
+    "realName": "Golf Cart",
+    "category": "car",
+    "aliases": [
+      "Caddy",
+      "Maibatsu Caddy"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Camo Caddy",
+    "scooterBros": "Camo Caddy",
+    "realName": "Golf Cart",
+    "category": "car",
+    "aliases": [
+      "Camo Caddy",
+      "Maibatsu Camo Caddy"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Glamor Caddy",
+    "scooterBros": "Glamor Caddy",
+    "realName": "Golf Cart",
+    "category": "car",
+    "aliases": [
+      "Glamor Caddy",
+      "Maibatsu Glamor Caddy"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Iota",
+    "scooterBros": "Iota",
+    "realName": "Truck",
+    "category": "car",
+    "aliases": [
+      "Iota",
+      "Maibatsu Iota"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Party Girl Penumbra",
+    "scooterBros": "Party Girl Penumbra",
+    "realName": "Mitsubishi Eclipse",
+    "category": "car",
+    "aliases": [
+      "Maibatsu Party Girl Penumbra",
+      "Party Girl Penumbra"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Paul Walker Tribute Penumbra FF",
+    "scooterBros": "Paul Walker Tribute Penumbra FF",
+    "realName": "Mitsubishi Eclipse (1997)",
+    "category": "car",
+    "aliases": [
+      "Maibatsu Paul Walker Tribute Penumbra FF",
+      "Paul Walker Tribute Penumbra FF"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Penumbra",
+    "scooterBros": "Penumbra",
+    "realName": "Mitsubishi Eclipse",
+    "category": "car",
+    "aliases": [
+      "Maibatsu Penumbra",
+      "Penumbra"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Pink Champagne Caddy",
+    "scooterBros": "Pink Champagne Caddy",
+    "realName": "Golf Cart",
+    "category": "car",
+    "aliases": [
+      "Maibatsu Pink Champagne Caddy",
+      "Pink Champagne Caddy"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Seashell Boomazoom",
+    "scooterBros": "Seashell Boomazoom",
+    "realName": "Bicycle",
+    "category": "car",
+    "aliases": [
+      "Maibatsu Seashell Boomazoom",
+      "Seashell Boomazoom"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Swampy Sal's Caddy",
+    "scooterBros": "Swampy Sal's Caddy",
+    "realName": "Golf Cart",
+    "category": "car",
+    "aliases": [
+      "Maibatsu Swampy Sal's Caddy",
+      "Swampy Sal's Caddy"
+    ]
+  },
+  {
+    "fullName": "Mammoth '92 Patriot",
+    "scooterBros": "'92 Patriot",
+    "realName": "Hummer H1 (1992)",
+    "category": "car",
+    "aliases": [
+      "'92 Patriot",
+      "(1992) Patriot",
+      "1992 Patriot",
+      "Mammoth '92 Patriot",
+      "Mammoth (1992) Patriot",
+      "Mammoth 1992 Patriot"
+    ]
+  },
+  {
+    "fullName": "Mammoth Dodo",
+    "scooterBros": "Dodo",
+    "realName": "de Havilland Canada DHC-2 Beaver",
+    "category": "car",
+    "aliases": [
+      "Dodo",
+      "Mammoth Dodo"
+    ]
+  },
+  {
+    "fullName": "Mer-Can Blast",
+    "scooterBros": "Blast",
+    "realName": "Off-Road Buggy",
+    "category": "car",
+    "aliases": [
+      "Blast",
+      "Mer-Can Blast"
+    ]
+  },
+  {
+    "fullName": "Mer-Can Outlaw",
+    "scooterBros": "Outlaw",
+    "realName": "Can-Am Maverick X3",
+    "category": "car",
+    "aliases": [
+      "Mer-Can Outlaw",
+      "Outlaw"
+    ]
+  },
+  {
+    "fullName": "Nagasaki Azalea Street Blazer",
+    "scooterBros": "Azalea Street Blazer",
+    "realName": "Street Quad",
+    "category": "car",
+    "aliases": [
+      "Azalea Street Blazer",
+      "Nagasaki Azalea Street Blazer"
+    ]
+  },
+  {
+    "fullName": "Nagasaki Blazer",
+    "scooterBros": "Blazer",
+    "realName": "Yamaha Banshee / Quad",
+    "category": "car",
+    "aliases": [
+      "Blazer",
+      "Nagasaki Blazer"
+    ]
+  },
+  {
+    "fullName": "Nagasaki KD's SFB 1000",
+    "scooterBros": "KD's SFB 1000",
+    "realName": "Suzuki GSX-R1000 / Ducati Panigale V2",
+    "category": "car",
+    "aliases": [
+      "KD's SFB 1000",
+      "Nagasaki KD's SFB 1000"
+    ]
+  },
+  {
+    "fullName": "Nagasaki Outlaw",
+    "scooterBros": "Outlaw",
+    "realName": "Can-Am Maverick X3",
+    "category": "car",
+    "aliases": [
+      "Nagasaki Outlaw",
+      "Outlaw"
+    ]
+  },
+  {
+    "fullName": "Nagasaki SFB 1000",
+    "scooterBros": "SFB 1000",
+    "realName": "Suzuki GSX-R1000 / Ducati Panigale V2",
+    "category": "car",
+    "aliases": [
+      "Nagasaki SFB 1000",
+      "SFB 1000"
+    ]
+  },
+  {
+    "fullName": "Obey 8F Drafter",
+    "scooterBros": "8F Drafter",
+    "realName": "Audi RS5 Coupe",
+    "category": "car",
+    "aliases": [
+      "8F Drafter",
+      "Obey 8F Drafter"
+    ]
+  },
+  {
+    "fullName": "Obey 9F",
+    "scooterBros": "9F",
+    "realName": "Audi R8",
+    "category": "car",
+    "aliases": [
+      "9F",
+      "Obey 9F"
+    ]
+  },
+  {
+    "fullName": "Obey Animus",
+    "scooterBros": "Animus",
+    "realName": "",
+    "category": "car",
+    "aliases": [
+      "Obey Animus",
+      "Animus"
+    ]
+  },
+  {
+    "fullName": "Obey Tailgater",
+    "scooterBros": "Tailgater",
+    "realName": "Audi A6",
+    "category": "car",
+    "aliases": [
+      "Obey Tailgater",
+      "Tailgater"
+    ]
+  },
+  {
+    "fullName": "Obey Tailgater S",
+    "scooterBros": "Tailgater S",
+    "realName": "Audi A6 / S6",
+    "category": "car",
+    "aliases": [
+      "Obey Tailgater S",
+      "Tailgater S"
+    ]
+  },
+  {
+    "fullName": "Ocelot Bloodless Jugular",
+    "scooterBros": "Bloodless Jugular",
+    "realName": "Jaguar XE SV Project 8",
+    "category": "car",
+    "aliases": [
+      "Bloodless Jugular",
+      "Ocelot Bloodless Jugular"
+    ]
+  },
+  {
+    "fullName": "Ocelot Jugular",
+    "scooterBros": "Jugular",
+    "realName": "Jaguar XE SV Project 8",
+    "category": "car",
+    "aliases": [
+      "Jugular",
+      "Ocelot Jugular"
+    ]
+  },
+  {
+    "fullName": "Ocelot Locust",
+    "scooterBros": "Locust",
+    "realName": "Lotus Elise",
+    "category": "car",
+    "aliases": [
+      "Locust",
+      "Ocelot Locust"
+    ]
+  },
+  {
+    "fullName": "Ocelot Lynx",
+    "scooterBros": "Lynx",
+    "realName": "Jaguar F-Type Coupe",
+    "category": "car",
+    "aliases": [
+      "Lynx",
+      "Ocelot Lynx"
+    ]
+  },
+  {
+    "fullName": "Ocelot Pariah",
+    "scooterBros": "Pariah",
+    "realName": "Aston Martin V12 Zagato / Jaguar F-Type",
+    "category": "car",
+    "aliases": [
+      "Ocelot Pariah",
+      "Pariah"
+    ]
+  },
+  {
+    "fullName": "Ocelot Virtue",
+    "scooterBros": "Virtue",
+    "realName": "Lotus Evija",
+    "category": "car",
+    "aliases": [
+      "Ocelot Virtue",
+      "Virtue"
+    ]
+  },
+  {
+    "fullName": "Overflod Entity XXR",
+    "scooterBros": "Entity XXR",
+    "realName": "Koenigsegg Agera RS",
+    "category": "car",
+    "aliases": [
+      "Entity XXR",
+      "Overflod Entity XXR"
+    ]
+  },
+  {
+    "fullName": "Overflod Tyrant",
+    "scooterBros": "Tyrant",
+    "realName": "Apollo Intensa Emozione",
+    "category": "car",
+    "aliases": [
+      "Overflod Tyrant",
+      "Tyrant"
+    ]
+  },
+  {
+    "fullName": "Pegassi Charred Toros",
+    "scooterBros": "Charred Toros",
+    "realName": "Lamborghini Urus",
+    "category": "car",
+    "aliases": [
+      "Charred Toros",
+      "Pegassi Charred Toros"
+    ]
+  },
+  {
+    "fullName": "Pegassi Dante's Vitello",
+    "scooterBros": "Dante's Vitello",
+    "realName": "Lamborghini Aventador",
+    "category": "car",
+    "aliases": [
+      "Dante's Vitello",
+      "Pegassi Dante's Vitello"
+    ]
+  },
+  {
+    "fullName": "Pegassi Gold Rope Infernus",
+    "scooterBros": "Gold Rope Infernus",
+    "realName": "Lamborghini Diablo / Cizeta V16T / Ferrari Testarossa",
+    "category": "car",
+    "aliases": [
+      "Gold Rope Infernus",
+      "Pegassi Gold Rope Infernus"
+    ]
+  },
+  {
+    "fullName": "Pegassi Gold Rush Tempesta",
+    "scooterBros": "Gold Rush Tempesta",
+    "realName": "Lamborghini Huracan / Centenario",
+    "category": "car",
+    "aliases": [
+      "Gold Rush Tempesta",
+      "Pegassi Gold Rush Tempesta"
+    ]
+  },
+  {
+    "fullName": "Pegassi Ignus",
+    "scooterBros": "Ignus",
+    "realName": "Lamborghini Sian",
+    "category": "car",
+    "aliases": [
+      "Ignus",
+      "Pegassi Ignus"
+    ]
+  },
+  {
+    "fullName": "Pegassi Infernus",
+    "scooterBros": "Infernus",
+    "realName": "Lamborghini Diablo / Cizeta V16T / Ferrari Testarossa",
+    "category": "car",
+    "aliases": [
+      "Infernus",
+      "Pegassi Infernus"
+    ]
+  },
+  {
+    "fullName": "Pegassi Lipgloss Vitello",
+    "scooterBros": "Lipgloss Vitello",
+    "realName": "Lamborghini Aventador",
+    "category": "car",
+    "aliases": [
+      "Lipgloss Vitello",
+      "Pegassi Lipgloss Vitello"
+    ]
+  },
+  {
+    "fullName": "Pegassi Lustrous Toros",
+    "scooterBros": "Lustrous Toros",
+    "realName": "Lamborghini Urus",
+    "category": "car",
+    "aliases": [
+      "Lustrous Toros",
+      "Pegassi Lustrous Toros"
+    ]
+  },
+  {
+    "fullName": "Pegassi Mojito Tempesta",
+    "scooterBros": "Mojito Tempesta",
+    "realName": "Lamborghini Huracan / Centenario",
+    "category": "car",
+    "aliases": [
+      "Mojito Tempesta",
+      "Pegassi Mojito Tempesta"
+    ]
+  },
+  {
+    "fullName": "Pegassi Monroe",
+    "scooterBros": "Monroe",
+    "realName": "Ferrari 250 GTO / Maserati Bora",
+    "category": "car",
+    "aliases": [
+      "Monroe",
+      "Pegassi Monroe"
+    ]
+  },
+  {
+    "fullName": "Pegassi Osiris",
+    "scooterBros": "Osiris",
+    "realName": "Pagani Huayra",
+    "category": "car",
+    "aliases": [
+      "Osiris",
+      "Pegassi Osiris"
+    ]
+  },
+  {
+    "fullName": "Pegassi Raul's Tempesta",
+    "scooterBros": "Raul's Tempesta",
+    "realName": "Lamborghini Huracan / Centenario",
+    "category": "car",
+    "aliases": [
+      "Pegassi Raul's Tempesta",
+      "Raul's Tempesta"
+    ]
+  },
+  {
+    "fullName": "Pegassi Reaper",
+    "scooterBros": "Reaper",
+    "realName": "Lykan Hypersport / Lamborghini Huracan",
+    "category": "car",
+    "aliases": [
+      "Pegassi Reaper",
+      "Reaper"
+    ]
+  },
+  {
+    "fullName": "Pegassi Splattered Vitello",
+    "scooterBros": "Splattered Vitello",
+    "realName": "Lamborghini Aventador",
+    "category": "car",
+    "aliases": [
+      "Pegassi Splattered Vitello",
+      "Splattered Vitello"
+    ]
+  },
+  {
+    "fullName": "Pegassi Tempesta",
+    "scooterBros": "Tempesta",
+    "realName": "Lamborghini Huracan / Centenario",
+    "category": "car",
+    "aliases": [
+      "Pegassi Tempesta",
+      "Tempesta"
+    ]
+  },
+  {
+    "fullName": "Pegassi Torero XO",
+    "scooterBros": "Torero XO",
+    "realName": "Lamborghini Countach LPI 800-4",
+    "category": "car",
+    "aliases": [
+      "Pegassi Torero XO",
+      "Torero XO"
+    ]
+  },
+  {
+    "fullName": "Pegassi Toros",
+    "scooterBros": "Toros",
+    "realName": "Lamborghini Urus",
+    "category": "car",
+    "aliases": [
+      "Pegassi Toros",
+      "Toros"
+    ]
+  },
+  {
+    "fullName": "Pegassi Vacca",
+    "scooterBros": "Vacca",
+    "realName": "Lamborghini Gallardo",
+    "category": "car",
+    "aliases": [
+      "Pegassi Vacca",
+      "Vacca"
+    ]
+  },
+  {
+    "fullName": "Pegassi Valiant Tempesta (Police)",
+    "scooterBros": "Valiant Tempesta",
+    "realName": "Lamborghini Huracan / Centenario",
+    "category": "car",
+    "aliases": [
+      "Pegassi Valiant Tempesta (Police)",
+      "Valiant Tempesta"
+    ]
+  },
+  {
+    "fullName": "Pegassi Vitello",
+    "scooterBros": "Vitello",
+    "realName": "Lamborghini Aventador",
+    "category": "car",
+    "aliases": [
+      "Pegassi Vitello",
+      "Vitello"
+    ]
+  },
+  {
+    "fullName": "Pegassi Zentorno",
+    "scooterBros": "Zentorno",
+    "realName": "Lamborghini Sesto Elemento",
+    "category": "car",
+    "aliases": [
+      "Pegassi Zentorno",
+      "Zentorno"
+    ]
+  },
+  {
+    "fullName": "Pfister '88 Comet",
+    "scooterBros": "'88 Comet",
+    "realName": "",
+    "category": "car",
+    "aliases": [
+      "Pfister '88 Comet",
+      "'88 Comet"
+    ]
+  },
+  {
+    "fullName": "Pfister 811",
+    "scooterBros": "811",
+    "realName": "Porsche 918 Spyder",
+    "category": "car",
+    "aliases": [
+      "811",
+      "Pfister 811"
+    ]
+  },
+  {
+    "fullName": "Pfister Astron",
+    "scooterBros": "Astron",
+    "realName": "Porsche Macan / Cayenne",
+    "category": "car",
+    "aliases": [
+      "Astron",
+      "Pfister Astron"
+    ]
+  },
+  {
+    "fullName": "Pfister Astron Custom",
+    "scooterBros": "Astron Custom",
+    "realName": "Porsche Macan / Cayenne",
+    "category": "car",
+    "aliases": [
+      "Astron Custom",
+      "Pfister Astron Custom"
+    ]
+  },
+  {
+    "fullName": "Pfister Bubblegum Growler",
+    "scooterBros": "Bubblegum Growler",
+    "realName": "Porsche 718 Cayman",
+    "category": "car",
+    "aliases": [
+      "Bubblegum Growler",
+      "Pfister Bubblegum Growler"
+    ]
+  },
+  {
+    "fullName": "Pfister Class Act Comet",
+    "scooterBros": "Class Act Comet",
+    "realName": "Rauh-Welt Porsche 911 (930)",
+    "category": "car",
+    "aliases": [
+      "Class Act Comet",
+      "Pfister Class Act Comet"
+    ]
+  },
+  {
+    "fullName": "Pfister Comet S2",
+    "scooterBros": "Comet S2",
+    "realName": "Porsche 911 Turbo S (992)",
+    "category": "car",
+    "aliases": [
+      "Comet S2",
+      "Pfister Comet S2"
+    ]
+  },
+  {
+    "fullName": "Pfister Comet S2 Cabrio",
+    "scooterBros": "Comet S2 Cabrio",
+    "realName": "Porsche 911 Turbo S Cabriolet",
+    "category": "car",
+    "aliases": [
+      "Comet S2 Cabrio",
+      "Pfister Comet S2 Cabrio"
+    ]
+  },
+  {
+    "fullName": "Pfister Gentrifier Comet",
+    "scooterBros": "Gentrifier Comet",
+    "realName": "Porsche 911 Turbo S Cabriolet",
+    "category": "car",
+    "aliases": [
+      "Gentrifier Comet",
+      "Pfister Gentrifier Comet"
+    ]
+  },
+  {
+    "fullName": "Pfister Growler",
+    "scooterBros": "Growler",
+    "realName": "Porsche 718 Cayman",
+    "category": "car",
+    "aliases": [
+      "Growler",
+      "Pfister Growler"
+    ]
+  },
+  {
+    "fullName": "Pfister Hornet Growler",
+    "scooterBros": "Hornet Growler",
+    "realName": "Porsche 718 Cayman GT4 / 718 Cayman",
+    "category": "car",
+    "aliases": [
+      "Hornet Growler",
+      "Pfister Hornet Growler"
+    ]
+  },
+  {
+    "fullName": "Pfister Neon",
+    "scooterBros": "Neon",
+    "realName": "Porsche Taycan",
+    "category": "car",
+    "aliases": [
+      "Neon",
+      "Pfister Neon"
+    ]
+  },
+  {
+    "fullName": "Pfister Pink Licorice Astron",
+    "scooterBros": "Pink Licorice Astron",
+    "realName": "Porsche Macan / Cayenne",
+    "category": "car",
+    "aliases": [
+      "Pfister Pink Licorice Astron",
+      "Pink Licorice Astron"
+    ]
+  },
+  {
+    "fullName": "Pfister Vanessa's Growler",
+    "scooterBros": "Vanessa's Growler",
+    "realName": "Porsche 718 Cayman",
+    "category": "car",
+    "aliases": [
+      "Pfister Vanessa's Growler",
+      "Vanessa's Growler"
+    ]
+  },
+  {
+    "fullName": "Piccia Big Cat Furia",
+    "scooterBros": "Big Cat Furia",
+    "realName": "Pininfarina Battista",
+    "category": "car",
+    "aliases": [
+      "Big Cat Furia",
+      "Piccia Big Cat Furia"
+    ]
+  },
+  {
+    "fullName": "Piccia Dragon Gate Furia",
+    "scooterBros": "Dragon Gate Furia",
+    "realName": "Pininfarina Battista",
+    "category": "car",
+    "aliases": [
+      "Dragon Gate Furia",
+      "Piccia Dragon Gate Furia"
+    ]
+  },
+  {
+    "fullName": "Piccia Furia",
+    "scooterBros": "Furia",
+    "realName": "Pininfarina Battista",
+    "category": "car",
+    "aliases": [
+      "Furia",
+      "Piccia Furia"
+    ]
+  },
+  {
+    "fullName": "Principe Alvino",
+    "scooterBros": "Alvino",
+    "realName": "Ducati Panigale V2",
+    "category": "car",
+    "aliases": [
+      "Alvino",
+      "Principe Alvino"
+    ]
+  },
+  {
+    "fullName": "Principe Alvino V1",
+    "scooterBros": "Alvino V1",
+    "realName": "Ducati Panigale V4",
+    "category": "car",
+    "aliases": [
+      "Alvino V1",
+      "Principe Alvino V1"
+    ]
+  },
+  {
+    "fullName": "Principe Burnished Alvino",
+    "scooterBros": "Burnished Alvino",
+    "realName": "Ducati Panigale V2",
+    "category": "car",
+    "aliases": [
+      "Burnished Alvino",
+      "Principe Burnished Alvino"
+    ]
+  },
+  {
+    "fullName": "Principe Emilio's Lectro",
+    "scooterBros": "Emilio's Lectro",
+    "realName": "Ducati Streetfighter S / MV Agusta Brutale",
+    "category": "car",
+    "aliases": [
+      "Emilio's Lectro",
+      "Principe Emilio's Lectro"
+    ]
+  },
+  {
+    "fullName": "Principe Lectro",
+    "scooterBros": "Lectro",
+    "realName": "Ducati Streetfighter S / MV Agusta Brutale",
+    "category": "car",
+    "aliases": [
+      "Lectro",
+      "Principe Lectro"
+    ]
+  },
+  {
+    "fullName": "Principe Thicc Esskey",
+    "scooterBros": "Thicc Esskey",
+    "realName": "Cafe Racer / Scrambler",
+    "category": "car",
+    "aliases": [
+      "Principe Thicc Esskey",
+      "Thicc Esskey"
+    ]
+  },
+  {
+    "fullName": "Progen Black Widow Emerus",
+    "scooterBros": "Black Widow Emerus",
+    "realName": "McLaren Senna",
+    "category": "car",
+    "aliases": [
+      "Black Widow Emerus",
+      "Progen Black Widow Emerus"
+    ]
+  },
+  {
+    "fullName": "Progen Emerus",
+    "scooterBros": "Emerus",
+    "realName": "McLaren Senna",
+    "category": "car",
+    "aliases": [
+      "Emerus",
+      "Progen Emerus"
+    ]
+  },
+  {
+    "fullName": "Progen GP1",
+    "scooterBros": "GP1",
+    "realName": "McLaren F1",
+    "category": "car",
+    "aliases": [
+      "GP1",
+      "Progen GP1"
+    ]
+  },
+  {
+    "fullName": "Progen Honeycomb Emerus",
+    "scooterBros": "Honeycomb Emerus",
+    "realName": "McLaren Senna",
+    "category": "car",
+    "aliases": [
+      "Honeycomb Emerus",
+      "Progen Honeycomb Emerus"
+    ]
+  },
+  {
+    "fullName": "Progen Itali GTB",
+    "scooterBros": "Itali GTB",
+    "realName": "McLaren 570S",
+    "category": "car",
+    "aliases": [
+      "Itali GTB",
+      "Progen Itali GTB"
+    ]
+  },
+  {
+    "fullName": "Progen Purple Drank Emerus",
+    "scooterBros": "Purple Drank Emerus",
+    "realName": "McLaren Senna",
+    "category": "car",
+    "aliases": [
+      "Progen Purple Drank Emerus",
+      "Purple Drank Emerus"
+    ]
+  },
+  {
+    "fullName": "Progen Royal Ruby Emerus",
+    "scooterBros": "Royal Ruby Emerus",
+    "realName": "McLaren Senna",
+    "category": "car",
+    "aliases": [
+      "Progen Royal Ruby Emerus",
+      "Royal Ruby Emerus"
+    ]
+  },
+  {
+    "fullName": "Progen Seaspray Emerus",
+    "scooterBros": "Seaspray Emerus",
+    "realName": "McLaren Senna",
+    "category": "car",
+    "aliases": [
+      "Progen Seaspray Emerus",
+      "Seaspray Emerus"
+    ]
+  },
+  {
+    "fullName": "Progen T20",
+    "scooterBros": "T20",
+    "realName": "McLaren P1",
+    "category": "car",
+    "aliases": [
+      "Progen T20",
+      "T20"
+    ]
+  },
+  {
+    "fullName": "Reynolds Revival Kit Car",
+    "scooterBros": "Revival Kit Car",
+    "realName": "Classic Sports Kit Car",
+    "category": "car",
+    "aliases": [
+      "Revival Kit Car",
+      "Reynolds Revival Kit Car"
+    ]
+  },
+  {
+    "fullName": "Schyster Born Free Deviant",
+    "scooterBros": "Born Free Deviant",
+    "realName": "AMC Javelin",
+    "category": "car",
+    "aliases": [
+      "Born Free Deviant",
+      "Schyster Born Free Deviant"
+    ]
+  },
+  {
+    "fullName": "Schyster PMP",
+    "scooterBros": "PMP",
+    "realName": "Chrysler 300 / Luxury Sedan",
+    "category": "car",
+    "aliases": [
+      "PMP",
+      "Schyster PMP"
+    ]
+  },
+  {
+    "fullName": "Sirius '67 Transgressor",
+    "scooterBros": "Transgressor (1967)",
+    "realName": "Mercury Cougar (1967)",
+    "category": "car",
+    "aliases": [
+      "1967 Transgressor",
+      "Sirius '67 Transgressor",
+      "Sirius (1967) Transgressor",
+      "Sirius 1967 Transgressor",
+      "Sirius Transgressor",
+      "Sirius Transgressor 1967",
+      "Transgressor",
+      "Transgressor (1967)",
+      "Transgressor 1967"
+    ]
+  },
+  {
+    "fullName": "Sirius Axanthic Transgressor",
+    "scooterBros": "Axanthic Transgressor",
+    "realName": "",
+    "category": "car",
+    "aliases": [
+      "Sirius Axanthic Transgressor",
+      "Axanthic Transgressor"
+    ]
+  },
+  {
+    "fullName": "Truffade Adder",
+    "scooterBros": "Adder",
+    "realName": "Bugatti Veyron",
+    "category": "car",
+    "aliases": [
+      "Adder",
+      "Truffade Adder"
+    ]
+  },
+  {
+    "fullName": "Truffade Andrew Node's Thrax",
+    "scooterBros": "Andrew Node's Thrax",
+    "realName": "Bugatti Divo / Italdesign Zerouno",
+    "category": "car",
+    "aliases": [
+      "Andrew Node's Thrax",
+      "Truffade Andrew Node's Thrax"
+    ]
+  },
+  {
+    "fullName": "Truffade Nero",
+    "scooterBros": "Nero",
+    "realName": "Bugatti Chiron",
+    "category": "car",
+    "aliases": [
+      "Nero",
+      "Truffade Nero"
+    ]
+  },
+  {
+    "fullName": "Truffade Thrax",
+    "scooterBros": "Thrax",
+    "realName": "Bugatti Divo / Italdesign Zerouno",
+    "category": "car",
+    "aliases": [
+      "Thrax",
+      "Truffade Thrax"
+    ]
+  },
+  {
+    "fullName": "Ubermacht '85 Sentinel",
+    "scooterBros": "'85 Sentinel",
+    "realName": "BMW 3-Series (E30)",
+    "category": "car",
+    "aliases": [
+      "'85 Sentinel",
+      "(1985) Sentinel",
+      "1985 Sentinel",
+      "Ubermacht '85 Sentinel",
+      "Ubermacht (1985) Sentinel",
+      "Ubermacht 1985 Sentinel"
+    ]
+  },
+  {
+    "fullName": "Ubermacht Bareback Cypher",
+    "scooterBros": "Bareback Cypher",
+    "realName": "BMW M2 (F87)",
+    "category": "car",
+    "aliases": [
+      "Bareback Cypher",
+      "Ubermacht Bareback Cypher"
+    ]
+  },
+  {
+    "fullName": "Ubermacht Burning Cypher",
+    "scooterBros": "Burning Cypher",
+    "realName": "BMW M2 (F87)",
+    "category": "car",
+    "aliases": [
+      "Burning Cypher",
+      "Ubermacht Burning Cypher"
+    ]
+  },
+  {
+    "fullName": "Ubermacht Cypher",
+    "scooterBros": "Cypher",
+    "realName": "BMW M2 (F87)",
+    "category": "car",
+    "aliases": [
+      "Cypher",
+      "Ubermacht Cypher"
+    ]
+  },
+  {
+    "fullName": "Ubermacht Pop Art Cypher",
+    "scooterBros": "Pop Art Cypher",
+    "realName": "BMW M2 (F87)",
+    "category": "car",
+    "aliases": [
+      "Pop Art Cypher",
+      "Ubermacht Pop Art Cypher"
+    ]
+  },
+  {
+    "fullName": "Ubermacht Rebla GTS",
+    "scooterBros": "Rebla GTS",
+    "realName": "BMW X5 M",
+    "category": "car",
+    "aliases": [
+      "Rebla GTS",
+      "Ubermacht Rebla GTS"
+    ]
+  },
+  {
+    "fullName": "Ubermacht Rhinehart",
+    "scooterBros": "Rhinehart",
+    "realName": "BMW 5-Series Touring (G31)",
+    "category": "car",
+    "aliases": [
+      "Rhinehart",
+      "Ubermacht Rhinehart"
+    ]
+  },
+  {
+    "fullName": "Ubermacht Sentinel Convertible",
+    "scooterBros": "Sentinel Convertible",
+    "realName": "BMW 3-Series Convertible",
+    "category": "car",
+    "aliases": [
+      "Sentinel Convertible",
+      "Ubermacht Sentinel Convertible"
+    ]
+  },
+  {
+    "fullName": "Vapid '32 Hustler",
+    "scooterBros": "'32 Hustler",
+    "realName": "Ford Model B Hot Rod (1932)",
+    "category": "car",
+    "aliases": [
+      "'32 Hustler",
+      "(1932) Hustler",
+      "1932 Hustler",
+      "Vapid '32 Hustler",
+      "Vapid (1932) Hustler",
+      "Vapid 1932 Hustler"
+    ]
+  },
+  {
+    "fullName": "Vapid '98 Stanier",
+    "scooterBros": "'98 Stanier",
+    "realName": "",
+    "category": "car",
+    "aliases": [
+      "Vapid '98 Stanier",
+      "'98 Stanier"
+    ]
+  },
+  {
+    "fullName": "Vapid Aleutian",
+    "scooterBros": "Aleutian",
+    "realName": "Ford Expedition (4th Gen)",
+    "category": "car",
+    "aliases": [
+      "Aleutian",
+      "Vapid Aleutian"
+    ]
+  },
+  {
+    "fullName": "Vapid Anarchist Dominator",
+    "scooterBros": "Anarchist Dominator",
+    "realName": "Ford Mustang GT",
+    "category": "car",
+    "aliases": [
+      "Anarchist Dominator",
+      "Vapid Anarchist Dominator"
+    ]
+  },
+  {
+    "fullName": "Vapid Brimstone Golfer",
+    "scooterBros": "Brimstone Golfer",
+    "realName": "",
+    "category": "car",
+    "aliases": [
+      "Vapid Brimstone Golfer",
+      "Brimstone Golfer"
+    ]
+  },
+  {
+    "fullName": "Vapid Caracara 4x4",
+    "scooterBros": "Caracara 4x4",
+    "realName": "Ford F-150 / F-250",
+    "category": "car",
+    "aliases": [
+      "Caracara 4x4",
+      "Vapid Caracara 4x4"
+    ]
+  },
+  {
+    "fullName": "Vapid Creado",
+    "scooterBros": "Creado",
+    "realName": "Ford Muscle (1970s)",
+    "category": "car",
+    "aliases": [
+      "Creado",
+      "Vapid Creado"
+    ]
+  },
+  {
+    "fullName": "Vapid Dominator",
+    "scooterBros": "Dominator",
+    "realName": "Ford Mustang GT",
+    "category": "car",
+    "aliases": [
+      "Dominator",
+      "Vapid Dominator"
+    ]
+  },
+  {
+    "fullName": "Vapid Dominator '67",
+    "scooterBros": "Dominator '67",
+    "realName": "Ford Mustang (1967)",
+    "category": "car",
+    "aliases": [
+      "Dominator '67",
+      "Dominator (1967)",
+      "Dominator 1967",
+      "Vapid Dominator '67",
+      "Vapid Dominator (1967)",
+      "Vapid Dominator 1967"
+    ]
+  },
+  {
+    "fullName": "Vapid Dominator '67 Buggy",
+    "scooterBros": "Dominator '67 Buggy",
+    "realName": "Ford Mustang Buggy",
+    "category": "car",
+    "aliases": [
+      "Dominator '67 Buggy",
+      "Dominator (1967) Buggy",
+      "Dominator 1967 Buggy",
+      "Vapid Dominator '67 Buggy",
+      "Vapid Dominator (1967) Buggy",
+      "Vapid Dominator 1967 Buggy"
+    ]
+  },
+  {
+    "fullName": "Vapid Dominator ASP",
+    "scooterBros": "Dominator ASP",
+    "realName": "Ford Mustang SVT Cobra R (SN95)",
+    "category": "car",
+    "aliases": [
+      "Dominator ASP",
+      "Vapid Dominator ASP"
+    ]
+  },
+  {
+    "fullName": "Vapid Dominator GT",
+    "scooterBros": "Dominator GT",
+    "realName": "Ford Mustang GT",
+    "category": "car",
+    "aliases": [
+      "Dominator GT",
+      "Vapid Dominator GT"
+    ]
+  },
+  {
+    "fullName": "Vapid Dominator GTX",
+    "scooterBros": "Dominator GTX",
+    "realName": "Ford Mustang (6th Gen)",
+    "category": "car",
+    "aliases": [
+      "Dominator GTX",
+      "Vapid Dominator GTX"
+    ]
+  },
+  {
+    "fullName": "Vapid Firebug Dominator",
+    "scooterBros": "Firebug Dominator",
+    "realName": "",
+    "category": "car",
+    "aliases": [
+      "Vapid Firebug Dominator",
+      "Firebug Dominator"
+    ]
+  },
+  {
+    "fullName": "Vapid Lowline",
+    "scooterBros": "Lowline",
+    "realName": "Ford / Compact Car",
+    "category": "car",
+    "aliases": [
+      "Lowline",
+      "Vapid Lowline"
+    ]
+  },
+  {
+    "fullName": "Vapid Montagne",
+    "scooterBros": "Montagne",
+    "realName": "",
+    "category": "car",
+    "aliases": [
+      "Vapid Montagne",
+      "Montagne"
+    ]
+  },
+  {
+    "fullName": "Vapid Montagne Pickup",
+    "scooterBros": "Montagne Pickup",
+    "realName": "Ford Ranger / Pickup",
+    "category": "car",
+    "aliases": [
+      "Montagne Pickup",
+      "Vapid Montagne Pickup"
+    ]
+  },
+  {
+    "fullName": "Vapid Montagne XL",
+    "scooterBros": "Montagne XL",
+    "realName": "Ford Explorer / SUV",
+    "category": "car",
+    "aliases": [
+      "Montagne XL",
+      "Vapid Montagne XL"
+    ]
+  },
+  {
+    "fullName": "Vapid Mustang / GT",
+    "scooterBros": "Mustang GT",
+    "realName": "Ford Mustang GT",
+    "category": "car",
+    "aliases": [
+      "Mustang GT",
+      "Vapid Mustang / GT"
+    ]
+  },
+  {
+    "fullName": "Vapid Reclaimer",
+    "scooterBros": "Reclaimer",
+    "realName": "Off-Road / Utility Truck",
+    "category": "car",
+    "aliases": [
+      "Reclaimer",
+      "Vapid Reclaimer"
+    ]
+  },
+  {
+    "fullName": "Vapid Red Hot Hustler",
+    "scooterBros": "Red Hot Hustler",
+    "realName": "",
+    "category": "car",
+    "aliases": [
+      "Vapid Red Hot Hustler",
+      "Red Hot Hustler"
+    ]
+  },
+  {
+    "fullName": "Vapid Riata",
+    "scooterBros": "Riata",
+    "realName": "Ford F-150 Raptor",
+    "category": "car",
+    "aliases": [
+      "Riata",
+      "Vapid Riata"
+    ]
+  },
+  {
+    "fullName": "Vapid Rocket Slamvan",
+    "scooterBros": "Rocket Slamvan",
+    "realName": "Ford F-100 Hot Rod Truck",
+    "category": "car",
+    "aliases": [
+      "Rocket Slamvan",
+      "Vapid Rocket Slamvan"
+    ]
+  },
+  {
+    "fullName": "Vapid Sadler",
+    "scooterBros": "Sadler",
+    "realName": "Ford F-Series Pickup",
+    "category": "car",
+    "aliases": [
+      "Sadler",
+      "Vapid Sadler"
+    ]
+  },
+  {
+    "fullName": "Vapid Sandking XL",
+    "scooterBros": "Sandking XL",
+    "realName": "Ford F-250 / F-350 Monster Truck",
+    "category": "car",
+    "aliases": [
+      "Sandking XL",
+      "Vapid Sandking XL"
+    ]
+  },
+  {
+    "fullName": "Vapid Stanier '55",
+    "scooterBros": "Stanier '55",
+    "realName": "Ford Fairlane / Crown Victoria (1955)",
+    "category": "car",
+    "aliases": [
+      "1955 Stanier",
+      "Stanier",
+      "Stanier '55",
+      "Stanier (1955)",
+      "Stanier 1955",
+      "Vapid Stanier '55",
+      "Vapid Stanier (1955)",
+      "Vapid Stanier 1955"
+    ]
+  },
+  {
+    "fullName": "Vapid Stanier G2",
+    "scooterBros": "Stanier G2",
+    "realName": "",
+    "category": "car",
+    "aliases": [
+      "Vapid Stanier G2",
+      "Stanier G2"
+    ]
+  },
+  {
+    "fullName": "Vapid Survivor Riata",
+    "scooterBros": "Survivor Riata",
+    "realName": "Ford F-150 Raptor",
+    "category": "car",
+    "aliases": [
+      "Survivor Riata",
+      "Vapid Survivor Riata"
+    ]
+  },
+  {
+    "fullName": "Vapid Tow Truck",
+    "scooterBros": "Tow Truck",
+    "realName": "Ford F-Series Tow Truck",
+    "category": "car",
+    "aliases": [
+      "Tow Truck",
+      "Vapid Tow Truck"
+    ]
+  },
+  {
+    "fullName": "Vapid Truth & Justice Caracara",
+    "scooterBros": "Truth & Justice Caracara",
+    "realName": "Ford F-250 / F-150",
+    "category": "car",
+    "aliases": [
+      "Truth & Justice Caracara",
+      "Vapid Truth & Justice Caracara"
+    ]
+  },
+  {
+    "fullName": "Western Dirt Rocket Zombie Bobber",
+    "scooterBros": "Dirt Rocket Zombie Bobber",
+    "realName": "Custom Chopper / Bobber",
+    "category": "car",
+    "aliases": [
+      "Dirt Rocket Zombie Bobber",
+      "Western Dirt Rocket Zombie Bobber"
+    ]
+  },
+  {
+    "fullName": "Western Nightblade",
+    "scooterBros": "Nightblade",
+    "realName": "Harley-Davidson Night Rod",
+    "category": "car",
+    "aliases": [
+      "Nightblade",
+      "Western Nightblade"
+    ]
+  },
+  {
+    "fullName": "Western Oxygen Zombie Bobber",
+    "scooterBros": "Oxygen Zombie Bobber",
+    "realName": "Custom Chopper / Bobber",
+    "category": "car",
+    "aliases": [
+      "Oxygen Zombie Bobber",
+      "Western Oxygen Zombie Bobber"
+    ]
+  },
+  {
+    "fullName": "Willard '90 Lasso",
+    "scooterBros": "'90 Lasso",
+    "realName": "Ford / Mercury Coupe ('90)",
+    "category": "car",
+    "aliases": [
+      "'90 Lasso",
+      "(1990) Lasso",
+      "1990 Lasso",
+      "Willard '90 Lasso",
+      "Willard (1990) Lasso",
+      "Willard 1990 Lasso"
+    ]
+  },
+  {
+    "fullName": "Willard '92 Grouse",
+    "scooterBros": "'92 Grouse",
+    "realName": "Sedan / Coupe ('92)",
+    "category": "car",
+    "aliases": [
+      "'92 Grouse",
+      "(1992) Grouse",
+      "1992 Grouse",
+      "Willard '92 Grouse",
+      "Willard (1992) Grouse",
+      "Willard 1992 Grouse"
+    ]
+  },
+  {
+    "fullName": "Willard Thirsty Grouse",
+    "scooterBros": "Thirsty Grouse",
+    "realName": "",
+    "category": "car",
+    "aliases": [
+      "Willard Thirsty Grouse",
+      "Thirsty Grouse"
+    ]
+  },
+  {
+    "fullName": "Übermacht Apoc",
+    "scooterBros": "Apoc",
+    "realName": "BMW Coupe",
+    "category": "car",
+    "aliases": [
+      "Apoc",
+      "Übermacht Apoc"
+    ]
+  },
+  {
+    "fullName": "Bravado Swamp Blaster",
+    "scooterBros": "Swamp Blaster",
+    "realName": "ATV / Quad",
+    "category": "motorcycle",
+    "aliases": [
+      "Bravado Swamp Blaster",
+      "Swamp Blaster"
+    ]
+  },
+  {
+    "fullName": "Dinka Enduro",
+    "scooterBros": "Enduro",
+    "realName": "Yamaha WR450F",
+    "category": "motorcycle",
+    "aliases": [
+      "Dinka Enduro",
+      "Enduro"
+    ]
+  },
+  {
+    "fullName": "Dinka Enduro '72",
+    "scooterBros": "Enduro '72",
+    "realName": "",
+    "category": "motorcycle",
+    "aliases": [
+      "Dinka Enduro '72",
+      "Enduro '72"
+    ]
+  },
+  {
+    "fullName": "Dinka Verus",
+    "scooterBros": "Verus",
+    "realName": "Polaris / ATV",
+    "category": "motorcycle",
+    "aliases": [
+      "Dinka Verus",
+      "Verus"
+    ]
+  },
+  {
+    "fullName": "Maibatsu dirt bike",
+    "scooterBros": "Maibatsu Dirt Bike",
+    "realName": "Off-Road Dirt Bike",
+    "category": "motorcycle",
+    "aliases": [
+      "Maibatsu Dirt Bike",
+      "Maibatsu dirt bike"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Manchez",
+    "scooterBros": "Manchez",
+    "realName": "Dual-Sport Motorcycle",
+    "category": "motorcycle",
+    "aliases": [
+      "Maibatsu Manchez",
+      "Manchez"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Royal Sanchez",
+    "scooterBros": "Royal Sanchez",
+    "realName": "Dirt Bike / Enduro",
+    "category": "motorcycle",
+    "aliases": [
+      "Maibatsu Royal Sanchez",
+      "Royal Sanchez"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Sanchez",
+    "scooterBros": "Sanchez",
+    "realName": "Dirt Bike / Enduro",
+    "category": "motorcycle",
+    "aliases": [
+      "Maibatsu Sanchez",
+      "Sanchez"
+    ]
+  },
+  {
+    "fullName": "Maibatsu Tropical Manchez",
+    "scooterBros": "Tropical Manchez",
+    "realName": "Dual-Sport Motorcycle",
+    "category": "motorcycle",
+    "aliases": [
+      "Maibatsu Tropical Manchez",
+      "Tropical Manchez"
+    ]
+  },
+  {
+    "fullName": "Nagasaki Nimbe",
+    "scooterBros": "Nimbe",
+    "realName": "Motorcycle",
+    "category": "motorcycle",
+    "aliases": [
+      "Nagasaki Nimbe",
+      "Nimbe"
+    ]
+  },
+  {
+    "fullName": "Nagasaki Smokescreen Carbon RS",
+    "scooterBros": "Smokescreen Carbon RS",
+    "realName": "Sport Motorcycle",
+    "category": "motorcycle",
+    "aliases": [
+      "Nagasaki Smokescreen Carbon RS",
+      "Smokescreen Carbon RS"
+    ]
+  },
+  {
+    "fullName": "Western Blood Fever Sovereign",
+    "scooterBros": "Blood Fever Sovereign",
+    "realName": "",
+    "category": "motorcycle",
+    "aliases": [
+      "Western Blood Fever Sovereign",
+      "Blood Fever Sovereign"
+    ]
+  },
+  {
+    "fullName": "Western DriveShaft Sovereign",
+    "scooterBros": "DriveShaft Sovereign",
+    "realName": "",
+    "category": "motorcycle",
+    "aliases": [
+      "Western DriveShaft Sovereign",
+      "DriveShaft Sovereign"
+    ]
+  },
+  {
+    "fullName": "Western Magma Cliffhanger",
+    "scooterBros": "Magma Cliffhanger",
+    "realName": "",
+    "category": "motorcycle",
+    "aliases": [
+      "Western Magma Cliffhanger",
+      "Magma Cliffhanger"
+    ]
+  },
+  {
+    "fullName": "Western Searing Zombie Bobber",
+    "scooterBros": "Searing Zombie Bobber",
+    "realName": "",
+    "category": "motorcycle",
+    "aliases": [
+      "Western Searing Zombie Bobber",
+      "Searing Zombie Bobber"
+    ]
+  },
+  {
+    "fullName": "Western Sovereign 107",
+    "scooterBros": "Sovereign 107",
+    "realName": "",
+    "category": "motorcycle",
+    "aliases": [
+      "Western Sovereign 107",
+      "Sovereign 107"
+    ]
+  },
+  {
+    "fullName": "Western Zombie Bobber",
+    "scooterBros": "Zombie Bobber",
+    "realName": "",
+    "category": "motorcycle",
+    "aliases": [
+      "Western Zombie Bobber",
+      "Zombie Bobber"
+    ]
+  },
+  {
+    "fullName": "Übermacht Booty FCR 1000",
+    "scooterBros": "Booty FCR 1000",
+    "realName": "",
+    "category": "motorcycle",
+    "aliases": [
+      "Übermacht Booty FCR 1000",
+      "Booty FCR 1000"
+    ]
+  }
+]

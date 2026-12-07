@@ -1,0 +1,33 @@
+# Leonida Garage — atualização da base de veículos
+
+## Arquivos para atualizar no GitHub
+
+Substitua `index.html` e `sw.js` pelos arquivos desta versão e adicione `gta6-vehicles-crossref-db-v3.json` na raiz do repositório (mesma pasta do `index.html`). Também substitua `sw.js` para atualizar o cache do PWA e fazer o navegador carregar o JSON v3. `manifest.json` e `icon-512.svg` permanecem iguais.
+
+## Conteúdo desta versão
+
+A base v3 contém 370 registros: 352 classificados como carros e 18 como motos. Ela é uma ampliação/limpeza da base enviada, não uma declaração de catálogo 100% completo.
+
+## O que mudou
+
+- Base separada em `car` e `motorcycle`.
+- Remoção de embarcações, aeronaves, helicópteros, tanques e veículos claramente industriais/de serviço.
+- Campo `aliases` para reconhecer nomes alternativos e variações de ano.
+- Correspondência exata priorizada; correspondências parciais ambíguas deixam de selecionar arbitrariamente o primeiro resultado.
+- Fotos continuam sendo adicionadas manualmente no app. Nenhuma foto é baixada, substituída ou associada automaticamente.
+- Os veículos já salvos no navegador permanecem no IndexedDB `LeonidaGarageDB`; a atualização não apaga esse banco.
+
+## Publicação
+
+1. Faça backup/exportação dos veículos no app antes de atualizar, por segurança.
+2. No GitHub, substitua `index.html` e `sw.js`.
+3. Envie `gta6-vehicles-crossref-db-v3.json` para a raiz do repositório.
+4. Faça commit das alterações.
+5. Abra o site e atualize com `Ctrl + F5` para evitar cache antigo do PWA.
+6. Confira no rodapé/área About o total de registros carregados.
+
+## Limites da base
+
+O catálogo público do MeowDB informa 420 entradas no momento da consulta, incluindo carros, motos, barcos, aeronaves e especiais. Esta atualização filtra e enriquece os registros da base fornecida e acrescenta algumas entradas nomeadas que aparecem no catálogo, mas não afirma cobrir todas as 420 entradas nem que todas as variantes podem ser guardadas. Nomes sem contraparte real confiável ficam com `realName` vazio em vez de receber uma identificação inventada.
+
+As inspirações reais são referências comunitárias e podem ser aproximadas; não são necessariamente confirmações oficiais da Rockstar.
