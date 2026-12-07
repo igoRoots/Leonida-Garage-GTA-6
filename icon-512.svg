@@ -1,1 +1,37 @@
 
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19072b" />
+      <stop offset="50%" stop-color="#0d0d18" />
+      <stop offset="100%" stop-color="#051c2c" />
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff2a85" />
+      <stop offset="50%" stop-color="#ff7b00" />
+      <stop offset="100%" stop-color="#ffe600" />
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f0ff" />
+      <stop offset="100%" stop-color="#ff2a85" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="url(#neon)" stroke-width="10" opacity="0.75" />
+  <circle cx="256" cy="230" r="135" fill="url(#sun)" />
+  <rect x="100" y="242" width="312" height="10" fill="#120920" />
+  <rect x="100" y="268" width="312" height="13" fill="#120920" />
+  <rect x="100" y="298" width="312" height="16" fill="#120920" />
+  <path d="M88 370 Q105 265 78 180" stroke="#090910" stroke-width="14" fill="none" stroke-linecap="round" />
+  <path d="M78 180 Q35 160 18 190 M78 180 Q45 130 95 120 M78 180 Q120 140 140 180" stroke="#090910" stroke-width="12" fill="none" stroke-linecap="round" />
+  <path d="M424 370 Q407 265 434 180" stroke="#090910" stroke-width="14" fill="none" stroke-linecap="round" />
+  <path d="M434 180 Q477 160 494 190 M434 180 Q467 130 417 120 M434 180 Q392 140 372 180" stroke="#090910" stroke-width="12" fill="none" stroke-linecap="round" />
+  <path d="M68 360 L98 312 L176 266 L324 266 L396 306 L444 328 L438 368 L68 368 Z" fill="#090a12" stroke="url(#neon)" stroke-width="10" stroke-linejoin="round" />
+  <path d="M186 276 L314 276 L360 306 L150 306 Z" fill="#162138" />
+  <line x1="115" y1="382" x2="397" y2="382" stroke="#00f0ff" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+  <circle cx="148" cy="366" r="36" fill="#090910" stroke="#00f0ff" stroke-width="11" />
+  <circle cx="148" cy="366" r="14" fill="#ff2a85" />
+  <circle cx="364" cy="366" r="36" fill="#090910" stroke="#ff2a85" stroke-width="11" />
+  <circle cx="364" cy="366" r="14" fill="#00f0ff" />
+  <text x="256" y="452" font-family="Arial, sans-serif" font-weight="900" font-size="44" fill="#ffffff" text-anchor="middle" letter-spacing="6">GARAGE VI</text>
+</svg>
