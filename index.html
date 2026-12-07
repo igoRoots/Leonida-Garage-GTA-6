@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -260,17 +260,17 @@
         <!-- Car Name / Model (Scooter Bros Name) -->
         <div>
           <label for="car-name" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">CAR NAME / MODEL *</label>
-          <input type="text" id="car-name" list="gta-models-list" required placeholder="Type Scooter Bros name (e.g. Torero XO, Banshee...)"
+          <input type="text" id="car-name" list="gta-models-list" required placeholder="Type Scooter Bros name (e.g. Thrax, Emerus, Tempesta...)"
             oninput="autoMatchRealCar(this.value)"
             class="w-full bg-[#09090f] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-pink-500" />
           <datalist id="gta-models-list"></datalist>
         </div>
 
-        <!-- Real-World Equivalent (Read-Only / Auto-Resolved from Database) -->
+        <!-- Real-World Equivalent (Read-Only / Auto-Resolved from GTABase Database) -->
         <div>
           <div class="flex items-center justify-between mb-1">
             <label for="car-real-name" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider">Real-World Equivalent</label>
-            <span id="auto-match-badge" class="hidden text-[10px] font-bold text-cyan-400">Database Match</span>
+            <span id="auto-match-badge" class="hidden text-[10px] font-bold text-cyan-400">GTABase Match</span>
           </div>
           <input type="text" id="car-real-name" readonly tabindex="-1" value="Not found"
             class="w-full bg-[#06060a] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-zinc-400 cursor-not-allowed select-none focus:outline-none" />
@@ -317,6 +317,18 @@
             Save Vehicle
           </button>
         </div>
+
+        <!-- GTABase Reference Info at Bottom of Modal -->
+        <div id="gtabase-info-box" class="mt-4 pt-3.5 border-t border-white/10">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-400">GTABase Reference Data</span>
+            <span id="gtabase-price-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">—</span>
+          </div>
+
+          <div id="gtabase-content" class="bg-[#09090f] border border-white/10 rounded-2xl p-3 space-y-2.5">
+            <p class="text-xs text-zinc-500 italic">Type or select a Scooter Bros vehicle name above to view GTABase details, value, and reference art.</p>
+          </div>
+        </div>
       </form>
     </div>
   </div>
@@ -356,7 +368,7 @@
       <!-- Developer Credits -->
       <div class="pt-3 border-t border-white/10 text-center">
         <p class="text-[11px] uppercase tracking-widest text-zinc-500 font-semibold">About App</p>
-        <p class="text-xs text-zinc-300 mt-1">Leonida Garage v1.3</p>
+        <p class="text-xs text-zinc-300 mt-1">Leonida Garage v1.4</p>
         <p class="text-xs text-zinc-400 mt-0.5">Developed by <span class="font-bold text-pink-400">roots'</span></p>
       </div>
     </div>
@@ -371,233 +383,351 @@
     const DB_VERSION = 1;
     const STORE_NAME = 'vehicles';
 
-    // Comprehensive GTA 6 / Scooter Bros Vehicle Database <-> Real-World Counterparts
-    const GTA_REAL_CAR_MAP = {
-      // Super & Hypercars
-      "Pegassi Torero XO": "Lamborghini Countach LPI 800-4",
-      "Pegassi Torero": "Lamborghini Countach LP5000 QV",
-      "Pegassi Ignus": "Lamborghini Sian FKP 37",
-      "Pegassi Zentorno": "Lamborghini Sesto Elemento",
-      "Pegassi Tempesta": "Lamborghini Huracan",
-      "Pegassi Osiris": "Pagani Huayra",
-      "Pegassi Reaper": "W Motors Lykan HyperSport",
-      "Pegassi Tezeract": "Lamborghini Terzo Millennio",
-      "Pegassi Vacca": "Lamborghini Gallardo",
-      "Pegassi Infernus": "Lamborghini Murcielago",
-      "Pegassi Infernus Classic": "Lamborghini Diablo",
-      "Pegassi Monroe": "Lamborghini Miura",
-      "Pegassi Toreador": "Lamborghini Marzal",
-      "Pegassi Zorrusso": "Italdesign Zerouno",
-      "Grotti Turismo Omaggio": "Ferrari F8 Tributo",
-      "Grotti Turismo R": "Ferrari LaFerrari",
-      "Grotti Turismo Classic": "Ferrari F40",
-      "Grotti Itali GTO": "Ferrari 812 Superfast",
-      "Grotti Itali RSX": "Ferrari SF90 Stradale",
-      "Grotti Furia": "Ferrari F8 Tributo / Pininfarina Battista",
-      "Grotti Cheetah": "Ferrari Enzo / Spano GTA",
-      "Grotti Cheetah Classic": "Ferrari Testarossa",
-      "Grotti X80 Proto": "Ferrari F80 Concept",
-      "Grotti Visione": "Ferrari Xezri / McLaren P1",
-      "Grotti Carbonizzare": "Ferrari California / F12",
-      "Grotti Stinger GT": "Ferrari 250 GTO",
-      "Grotti Bestia GTS": "Ferrari GTC4Lusso",
-      "Grotti Brioso R/A": "Fiat 500 Abarth",
-      "Progen Emerus": "McLaren Senna",
-      "Progen T20": "McLaren P1",
-      "Progen Itali GTB": "McLaren 570S",
-      "Progen GP1": "McLaren F1",
-      "Progen Tyrus": "McLaren F1 GTR Longtail",
-      "Overflod Entity MT": "Koenigsegg Jesko",
-      "Overflod Entity XXR": "Koenigsegg One:1",
-      "Overflod Entity XF": "Koenigsegg CC8S / Agera",
-      "Overflod Autarch": "Scuderia Cameron Glickenhaus SCG 003",
-      "Overflod Tyrant": "Apollo Arrow",
-      "Overflod Zeno": "SSC Tuatara",
-      "Overflod Pipistrello": "Estrema Fulminea",
-      "Truffade Thrax": "Bugatti Divo",
-      "Truffade Nero": "Bugatti Chiron",
-      "Truffade Adder": "Bugatti Veyron",
-      "Truffade Z-Type": "Bugatti Type 57SC Atlantic",
-      "Dewbauchee Vagner": "Aston Martin Valkyrie",
-      "Dewbauchee Champion": "Aston Martin Victor",
-      "Dewbauchee Wagner": "Aston Martin Valkyrie",
-      "Dewbauchee Specter": "Aston Martin DB10",
-      "Dewbauchee Seven-70": "Aston Martin One-77",
-      "Dewbauchee Rapid GT": "Aston Martin V8 Vantage",
-      "Dewbauchee Massacro": "Aston Martin Vanquish",
-      "Ocelot Virtue": "Lotus Evija",
-      "Ocelot XA-21": "Jaguar C-X75",
-      "Ocelot Pariah": "Aston Martin Vanquish Zagato / Ferrari 812",
-      "Ocelot Jugular": "Jaguar XE SV Project 8",
-      "Ocelot Lynx": "Jaguar F-Type",
-      "Ocelot Locust": "Lotus 3-Eleven",
-      "Ocelot Swinger": "Jaguar XJ13",
-      "Coil Cyclone": "Rimac Concept One",
-      "Coil Cyclone II": "Rimac Nevera",
-      "Coil Raiden": "Tesla Model S",
-      "Coil Voltic": "Lotus Elise / Tesla Roadster",
-      "Pfister 811": "Porsche 918 Spyder",
-      "Pfister Comet S2": "Porsche 911 (992)",
-      "Pfister Comet S2 Cabrio": "Porsche 911 Cabriolet (992)",
-      "Pfister Comet SR": "Porsche 911 GT2 RS (991)",
-      "Pfister Comet Retro Custom": "Porsche 911 Turbo (930)",
-      "Pfister Growler": "Porsche 718 Cayman",
-      "Pfister Neon": "Porsche Taycan / Mission E",
-      "Pfister Astron": "Porsche Macan",
-      "Vapid FMJ": "Ford GT (2017)",
-      "Vapid Bullet": "Ford GT (2005)",
-      "Annis S80RR": "Nissan R90C",
-      "Annis RE-7B": "Mazda 787B / Nissan R390",
-      "Benefactor Krieger": "Mercedes-AMG ONE",
-      "Benefactor LM87": "Sauber Mercedes C9",
-
-      // Sports, JDM & Tuners
-      "Bravado Banshee": "Dodge Viper (VX)",
-      "Bravado Banshee GTS": "Dodge Viper GTS (5th Gen)",
-      "Bravado Banshee 900R": "Dodge Viper ACR",
-      "Annis Elegy RH8": "Nissan GT-R (R35)",
-      "Annis Elegy Retro Custom": "Nissan Skyline GT-R (R32/R33/R34)",
-      "Annis Euros": "Nissan 370Z (Z34)",
-      "Annis ZR350": "Mazda RX-7 (FD3S)",
-      "Annis Remus": "Nissan Silvia S13",
-      "Annis 300R": "Nissan Z (RZ34)",
-      "Dinka Jester RR": "Toyota GR Supra (A90)",
-      "Dinka Jester Classic": "Toyota Supra Mk4 (A80)",
-      "Dinka Jester": "Acura NSX (2nd Gen)",
-      "Dinka RT3000": "Honda S2000",
-      "Dinka Blista Kanjo": "Honda Civic Type R (EK9)",
-      "Dinka Kanjo SJ": "Honda Civic Coupe (EJ1)",
-      "Dinka Sugoi": "Honda Civic Type R (FK8)",
-      "Karin Sultan RS": "Subaru Impreza WRX STI / Lexus IS300",
-      "Karin Sultan Classic": "Subaru Impreza WRX (GC8)",
-      "Karin Kuruma": "Mitsubishi Lancer Evolution X",
-      "Karin Futo GTX": "Toyota Sprinter Trueno (AE86)",
-      "Karin Futo": "Toyota Corolla Levin (AE86)",
-      "Karin Calico GTF": "Toyota Celica GT-Four (ST205)",
-      "Karin Previon": "Toyota Soarer / Lexus SC300",
-      "Karin S95": "Toyota GT86 / Subaru BRZ",
-      "Maibatsu Penumbra FF": "Mitsubishi Eclipse (2nd Gen)",
-      "Maibatsu Penumbra": "Mitsubishi Eclipse (4th Gen)",
-      "Emperor Vectre": "Lexus RC F",
-      "Emperor ETR1": "Lexus LFA / RC F GT3",
-      "Obey 10F": "Audi R8 (2nd Gen)",
-      "Obey 9F": "Audi R8 (1st Gen)",
-      "Obey 8F Drafter": "Audi RS5 Coupe",
-      "Obey Omnis e-GT": "Audi e-tron GT",
-      "Obey Tailgater S": "Audi RS3 Sedan",
-      "Obey Tailgater": "Audi A6",
-      "Ubermacht Cypher": "BMW M2 (F87)",
-      "Ubermacht Niobe": "BMW i8",
-      "Ubermacht Rhinehart": "BMW M3 Touring (G81)",
-      "Ubermacht Sentinel Classic": "BMW M3 (E30)",
-      "Ubermacht Sentinel XS": "BMW M3 Coupe (E92)",
-      "Ubermacht Zion Classic": "BMW M635CSi (E24)",
-      "Ubermacht Rebla GTS": "BMW X5 (G05)",
-      "Benefactor Schlagen GT": "Mercedes-AMG GT",
-      "Benefactor Schafter V12": "Mercedes-Benz E63 AMG (W212)",
-      "Benefactor SM722": "Mercedes-Benz SLR McLaren Stirling Moss",
-      "Benefactor Feltzer": "Mercedes-Benz SL65 AMG Black Series",
-      "Benefactor Surano": "Mercedes-Benz SLS AMG Roadster",
-      "Benefactor Dubsta 6x6": "Mercedes-AMG G63 6x6",
-      "Invetero Coquette D10": "Chevrolet Corvette C8 Stingray",
-      "Invetero Coquette": "Chevrolet Corvette C7",
-      "Invetero Coquette Classic": "Chevrolet Corvette C2 Stingray",
-      "Invetero Coquette BlackFin": "Chevrolet Corvette C1",
-      "Lampadati Corsita": "Maserati MC20",
-      "Lampadati Komoda": "Alfa Romeo Giulia Quadrifoglio",
-      "Lampadati Tropos Rallye": "Lancia Stratos",
-      "Lampadati Viseris": "De Tomaso Pantera",
-      "Lampadati Felon": "Maserati Quattroporte",
-
-      // Muscle, Classics & Lowriders
-      "Bravado Buffalo STX": "Dodge Charger SRT Hellcat",
-      "Bravado Buffalo EVX": "Dodge Charger Daytona SRT",
-      "Bravado Buffalo S": "Dodge Charger SRT8",
-      "Bravado Gauntlet Hellfire": "Dodge Challenger SRT Demon",
-      "Bravado Gauntlet Classic": "Dodge Challenger (1970)",
-      "Bravado Gauntlet Interceptor": "Dodge Challenger Police",
-      "Bravado Greenwood": "Dodge Monaco (1977)",
-      "Bravado Dorado": "Dodge Durango (1st Gen)",
-      "Bravado Youga Classic": "Dodge A100 Van",
-      "Vapid Dominator GT": "Ford Mustang S650 Convertible",
-      "Vapid Dominator ASP": "Ford Mustang SVT Cobra R (2000)",
-      "Vapid Dominator GTT": "Ford Mustang Fastback (1969)",
-      "Vapid Dominator GTX": "Ford Mustang (6th Gen)",
-      "Vapid Dominator": "Ford Mustang (5th Gen)",
-      "Vapid Ellie": "Ford Mustang Shelby GT500 (1967)",
-      "Vapid Blade": "Ford Falcon (1964)",
-      "Vapid Peyote": "Ford Thunderbird (1955)",
-      "Vapid Chino": "Lincoln Continental (1964)",
-      "Vapid Clique": "Ford Coupe (1951)",
-      "Vapid Hustler": "Ford Coupe Hot Rod (1933)",
-      "Declasse Vigero ZX": "Chevrolet Camaro ZL1 (6th Gen)",
-      "Declasse Vigero": "Chevrolet Camaro (1969)",
-      "Declasse Sabre Turbo": "Oldsmobile Cutlass / Chevelle",
-      "Declasse Tulip": "Chevrolet Chevelle Malibu (1972)",
-      "Declasse Tulip M-100": "Chevrolet Malibu Coupe (1980)",
-      "Declasse Impaler LX": "Chevrolet Impala (1980)",
-      "Declasse Impaler SZ": "Chevrolet Impala SS (1996)",
-      "Declasse Impaler": "Chevrolet Impala (1967)",
-      "Declasse Vamos": "Chevrolet Nova (1970)",
-      "Declasse Tampa": "Dodge Dart / Ford Mustang",
-      "Declasse Drift Tampa": "Ford Mustang Hoonicorn",
-      "Declasse Tornado": "Chevrolet Bel Air (1957)",
-      "Declasse Voodoo": "Chevrolet Impala (1960)",
-      "Declasse Yosemite": "Chevrolet C10 Pickup",
-      "Declasse Granger 3600LX": "Chevrolet Suburban (12th Gen)",
-      "Imponte Dukes": "Dodge Charger (1969)",
-      "Imponte Beater Dukes": "Dodge Charger (1969)",
-      "Imponte Phoenix": "Pontiac Firebird Trans Am (1977)",
-      "Imponte Ruiner": "Pontiac Firebird Trans Am (3rd Gen)",
-      "Imponte Ruiner ZZ-8": "Pontiac Firebird Trans Am (4th Gen)",
-      "Imponte Nightshade": "Pontiac Firebird (1970)",
-      "Imponte Deluxo": "DeLorean DMC-12",
-      "Imponte Arbiter GT": "Pontiac GTO (1970)",
-      "Albany Buccaneer": "Buick Riviera (1965)",
-      "Albany Virgo": "Lincoln Continental Mark IV",
-      "Albany Manana": "Buick LeSabre (1965)",
-      "Albany Hermes": "Mercury Eight (1949)",
-      "Albany Roosevelt": "Cadillac Town Sedan (1928)",
-      "Albany Cavalcade XL": "Cadillac Escalade (5th Gen)",
-      "Albany Primo": "Cadillac Allante / Sedan DeVille",
-      "Albany Washington": "Lincoln Town Car",
-      "Albany V-STR": "Cadillac CTS-V",
-      "Cheval Picador": "Chevrolet El Camino (1970)",
-      "Schyster Deviant": "AMC Javelin AMX (1972)",
-      "Willard Faction": "Buick Regal GNX (1987)",
-      "Willard Eudora": "Buick Electra (1960)",
-
-      // Luxury, SUVs, Off-Road & Motorcycles
-      "Enus Jubilee": "Rolls-Royce Cullinan",
-      "Enus Deity": "Bentley Flying Spur (3rd Gen)",
-      "Enus Paragon R": "Bentley Continental GT (3rd Gen)",
-      "Enus Windsor Drop": "Rolls-Royce Dawn",
-      "Enus Super Diamond": "Rolls-Royce Phantom",
-      "Enus Stafford": "Rolls-Royce Silver Cloud",
-      "Enus Cognoscenti": "Maybach 62",
-      "Gallivanter Baller ST-D": "Range Rover (L460)",
-      "Gallivanter Baller LE": "Range Rover Sport",
-      "Pegassi Toros": "Lamborghini Urus",
-      "Vapid Caracara 4x4": "Ford F-150 Raptor",
-      "Vapid Sandking XL": "Ford F-250 Super Duty",
-      "Vapid Riata": "Ford Bronco Concept",
-      "Canis Kamacho": "Jeep Crew Chief 715",
-      "Canis Terminus": "Jeep Wrangler Rubicon (JL)",
-      "Canis Mesa": "Jeep Wrangler (JK)",
-      "Karin Everon": "Toyota Hilux Arctic Trucks",
-      "Karin Rebel": "Toyota Hilux (1980s)",
-      "Dundreary Landstalker XL": "Lincoln Navigator (4th Gen)",
-      "Maibatsu MonstroCiti": "Mitsubishi Pajero Evolution",
-      "Pegassi Bati 801": "Ducati 848 / 1199",
-      "Pegassi Oppressor": "Custom Rocket Motorcycle",
-      "Shitzu Hakuchou Drag": "Suzuki Hayabusa",
-      "Nagasaki Shinobi": "Kawasaki Ninja ZX-10R",
-      "Western Powersurge": "Harley-Davidson LiveWire",
-      "Western Reever": "Arch Method 143",
-      "Principe Deveste Eight": "Devel Sixteen",
-      "Oceanic": "Dodge Coronet (1955)",
-      "Blista Compact": "Honda CR-X"
-    };
+    // GTABase GTA 6 Vehicle Catalog (Scooter Bros / GTA 6 Name -> Real Life, Value, Class, Notes & Art)
+    const GTABASE_CATALOG = [
+      {
+        name: "Thrax",
+        make: "Truffade",
+        classType: "Super",
+        realLife: "Bugatti Divo, Italdesign Zerouno",
+        value: "$100,000",
+        notes: "High-speed hypercar in GTABase catalog (Road 824, Speed 8.7/10). Standout variants like Andrew Node's Thrax also appear in-game.",
+        accent: "#ff2a85"
+      },
+      {
+        name: "Andrew Node's Thrax",
+        make: "Truffade",
+        classType: "Super (Standout)",
+        realLife: "Bugatti Divo, Italdesign Zerouno",
+        value: "$70,000",
+        notes: "Standout custom Thrax variant with elevated top speed rating (Speed 9.2/10, Road 847).",
+        accent: "#ff2a85"
+      },
+      {
+        name: "Emerus",
+        make: "Progen",
+        classType: "Super",
+        realLife: "McLaren Senna",
+        value: "Single Player / Standout",
+        notes: "Track-focused hypercar in GTABase (Road 837, Speed 8.3/10) with multiple standout editions (Seaspray, Honeycomb, Black Widow, Royal Ruby, Purple Drank).",
+        accent: "#00f0ff"
+      },
+      {
+        name: "Seaspray Emerus",
+        make: "Progen",
+        classType: "Super (Standout)",
+        realLife: "McLaren Senna",
+        value: "$59,900",
+        notes: "Standout Seaspray edition from GTABase (Road 863, Speed 8.9/10).",
+        accent: "#00f0ff"
+      },
+      {
+        name: "Royal Ruby Emerus",
+        make: "Progen",
+        classType: "Super (Standout)",
+        realLife: "McLaren Senna",
+        value: "$29,900",
+        notes: "Standout Royal Ruby edition from GTABase (Road 852, Speed 8.6/10).",
+        accent: "#ff2a85"
+      },
+      {
+        name: "Status RSX",
+        make: "Grotti",
+        classType: "Super (Standout)",
+        realLife: "Ferrari SF90 Stradale",
+        value: "Standout",
+        notes: "Standout Grotti supercar in GTABase (Road 811, Speed 8.7/10).",
+        accent: "#ff4d4d"
+      },
+      {
+        name: "Dolce Vita RSX",
+        make: "Grotti",
+        classType: "Super (Standout)",
+        realLife: "Ferrari SF90 Stradale",
+        value: "$40,650",
+        notes: "Standout Dolce Vita RSX edition in GTABase (Road 808, Speed 8.6/10).",
+        accent: "#ff4d4d"
+      },
+      {
+        name: "Itali RSX",
+        make: "Grotti",
+        classType: "Super",
+        realLife: "Ferrari SF90 Stradale",
+        value: "Catalog",
+        notes: "Base Itali RSX supercar in GTABase (Road 762, Speed 7.5/10).",
+        accent: "#ff4d4d"
+      },
+      {
+        name: "Vitello",
+        make: "Pegassi",
+        classType: "Super",
+        realLife: "Lamborghini Aventador",
+        value: "$43,750",
+        notes: "Pegassi V12 supercar in GTABase (Road 832, Speed 8.2/10) with Dante's, Splattered and Lipgloss standout editions.",
+        accent: "#ffd700"
+      },
+      {
+        name: "Dante's Vitello",
+        make: "Pegassi",
+        classType: "Super (Standout)",
+        realLife: "Lamborghini Aventador",
+        value: "Standout",
+        notes: "Standout Dante's Vitello in GTABase (Road 873, Speed 8.6/10).",
+        accent: "#ffd700"
+      },
+      {
+        name: "Furia",
+        make: "Piccia",
+        classType: "Super",
+        realLife: "Pininfarina Battista",
+        value: "$66,250",
+        notes: "Listed under Piccia in GTABase (Road 781, Speed 7.8/10), including Dragon Gate and Big Cat standout editions.",
+        accent: "#ff2a85"
+      },
+      {
+        name: "Dragon Gate Furia",
+        make: "Piccia",
+        classType: "Super (Standout)",
+        realLife: "Pininfarina Battista",
+        value: "$34,250",
+        notes: "Standout Dragon Gate Furia in GTABase (Road 810, Speed 8.5/10).",
+        accent: "#ff2a85"
+      },
+      {
+        name: "Zorrusso",
+        make: "Granforma",
+        classType: "Super",
+        realLife: "Italdesign Zerouno",
+        value: "$87,400",
+        notes: "Listed under Granforma in GTABase (Road 749, Speed 7.5/10) alongside Tsunami Zorrusso.",
+        accent: "#00f0ff"
+      },
+      {
+        name: "Tsunami Zorrusso",
+        make: "Granforma",
+        classType: "Super (Standout)",
+        realLife: "Italdesign Zerouno",
+        value: "$87,400",
+        notes: "Standout Tsunami Zorrusso in GTABase (Road 810, Speed 8.3/10).",
+        accent: "#00f0ff"
+      },
+      {
+        name: "Infernus",
+        make: "Pegassi",
+        classType: "Super",
+        realLife: "Lamborghini Diablo, Cizeta V16T, Ferrari Testarossa",
+        value: "$34,750",
+        notes: "Classic Pegassi supercar line in GTABase (including Gold Rope Infernus).",
+        accent: "#ff8c00"
+      },
+      {
+        name: "Tempesta",
+        make: "Pegassi",
+        classType: "Super",
+        realLife: "Lamborghini Huracan / Centenario, proposed 2015 Lotus Esprit",
+        value: "$38,750",
+        notes: "Available in Single Player and standout variants (Mojito, Raul's, Valiant Police, Gold Rush).",
+        accent: "#10b981"
+      },
+      {
+        name: "Comet S2",
+        make: "Pfister",
+        classType: "Sports",
+        realLife: "Porsche 911 Turbo S Cabriolet",
+        value: "$31,250",
+        notes: "Pfister sports coupe/cabrio in GTABase (Road 780, Speed 7.7/10), with Gentrifier and Class Act variants.",
+        accent: "#00f0ff"
+      },
+      {
+        name: "Gauntlet Hellfire",
+        make: "Bravado",
+        classType: "Muscle",
+        realLife: "2018 Dodge Challenger Demon, 5th Gen Chevrolet Camaro, 6th Gen Ford Mustang",
+        value: "$28,400",
+        notes: "Bravado muscle car in GTABase (Road 705, Speed 7.8/10), including Devil's Rope and Copperheads standout editions.",
+        accent: "#f59e0b"
+      },
+      {
+        name: "Devil's Rope Gauntlet",
+        make: "Bravado",
+        classType: "Muscle (Standout)",
+        realLife: "2018 Dodge Challenger Demon, 5th Gen Chevrolet Camaro, 6th Gen Ford Mustang",
+        value: "$8,500",
+        notes: "Standout Devil's Rope Gauntlet in GTABase (Road 761, Speed 8.3/10).",
+        accent: "#f59e0b"
+      },
+      {
+        name: "Coquette",
+        make: "Invetero",
+        classType: "Sports",
+        realLife: "Chevrolet Corvette C8",
+        value: "Catalog / Standout",
+        notes: "Invetero sports car in GTABase with Vice Vinyl and Enforcer standout editions.",
+        accent: "#ff2a85"
+      },
+      {
+        name: "Cypher",
+        make: "Ubermacht",
+        classType: "Coupes",
+        realLife: "BMW M2 (F87) with BMW M6 (F13) & BMW M8 (F92) cues",
+        value: "Catalog / Standout",
+        notes: "Ubermacht coupe in GTABase with Burning, Bareback and Pop Art standout editions.",
+        accent: "#00f0ff"
+      },
+      {
+        name: "Schafter",
+        make: "Benefactor",
+        classType: "Sedans",
+        realLife: "Mercedes-Benz C Class (W205)",
+        value: "$3,650",
+        notes: "Benefactor sedan in GTABase with Lagoon and Nightlight standout variants.",
+        accent: "#a855f7"
+      },
+      {
+        name: "Jugular",
+        make: "Ocelot",
+        classType: "Sedans (Standout)",
+        realLife: "Jaguar XE SV Project 8",
+        value: "$28,550",
+        notes: "Ocelot performance sedan in GTABase (Bloodless Jugular, Road 728, Speed 7.4/10).",
+        accent: "#10b981"
+      },
+      {
+        name: "Windsor",
+        make: "Buckingham",
+        classType: "Coupes (Standout)",
+        realLife: "Rolls-Royce Ghost & Rolls-Royce Dawn",
+        value: "$9,500",
+        notes: "Luxury coupe in GTABase (Bourbon Windsor, Road 607, Speed 7.3/10).",
+        accent: "#ffd700"
+      },
+      {
+        name: "Penumbra",
+        make: "Maibatsu",
+        classType: "Coupes",
+        realLife: "Mitsubishi Eclipse",
+        value: "Catalog",
+        notes: "Maibatsu coupe in GTABase (Road 684, Speed 7.2/10).",
+        accent: "#00f0ff"
+      },
+      {
+        name: "Vigero",
+        make: "Declasse",
+        classType: "Muscle",
+        realLife: "Chevrolet Camaro Gen VI",
+        value: "Catalog / Standout",
+        notes: "Declasse muscle car in GTABase (including Twinstripe Vigero, Road 656, Speed 7.1/10).",
+        accent: "#f59e0b"
+      },
+      {
+        name: "Endurance Mamba GT",
+        make: "Declasse",
+        classType: "Sports (Standout)",
+        realLife: "Shelby Daytona Coupe",
+        value: "Ultimate Edition",
+        notes: "Standout classic sports car in GTABase (Road 723, Speed 7.8/10).",
+        accent: "#ff2a85"
+      },
+      {
+        name: "SFB 1000",
+        make: "Nagasaki",
+        classType: "Motorcycles",
+        realLife: "Suzuki GSX-R1000 (front) & Ducati Panigale V2 (rear)",
+        value: "Catalog",
+        notes: "Nagasaki sport motorcycle in GTABase (Road 796, Speed 7.1/10).",
+        accent: "#ff2a85"
+      },
+      {
+        name: "Alvino",
+        make: "Principe",
+        classType: "Motorcycles (Standout)",
+        realLife: "Ducati Panigale V2 Sport Bike",
+        value: "Catalog",
+        notes: "Principe motorcycle in GTABase (Burnished Alvino, Road 804, Speed 7.6/10).",
+        accent: "#ff4d4d"
+      },
+      {
+        name: "Lectro",
+        make: "Principe",
+        classType: "Motorcycles (Standout)",
+        realLife: "Ducati Streetfighter S, MV Agusta Brutale S",
+        value: "Catalog",
+        notes: "Principe naked/sport bike in GTABase (Emilio's Lectro, Road 774, Speed 7.4/10).",
+        accent: "#00f0ff"
+      },
+      {
+        name: "Neon",
+        make: "Pfister",
+        classType: "Sports",
+        realLife: "Porsche Taycan",
+        value: "Catalog",
+        notes: "Electric Pfister sports model listed in GTABase.",
+        accent: "#00f0ff"
+      },
+      {
+        name: "Torero XO",
+        make: "Pegassi",
+        classType: "Super",
+        realLife: "Lamborghini Countach LPI 800-4",
+        value: "Catalog",
+        notes: "Pegassi supercar counterpart in GTA 6 / GTABase.",
+        accent: "#ffd700"
+      },
+      {
+        name: "Banshee",
+        make: "Bravado",
+        classType: "Sports",
+        realLife: "Dodge Viper",
+        value: "Catalog / Standout",
+        notes: "Iconic Bravado sports model (including DriveShaft Banshee).",
+        accent: "#00f0ff"
+      },
+      {
+        name: "Elegy",
+        make: "Annis",
+        classType: "Coupes / Sports",
+        realLife: "Nissan GT-R / Skyline GT-R",
+        value: "Catalog / Standout",
+        notes: "Annis performance coupe/sports line in GTABase (including Yago's and Pixel Elegy).",
+        accent: "#00f0ff"
+      },
+      {
+        name: "Tulip M-100 '78",
+        make: "Declasse",
+        classType: "Muscle",
+        realLife: "Chevrolet Malibu / Monte Carlo (Late '70s)",
+        value: "Catalog",
+        notes: "Classic Declasse muscle car featured in GTABase GTA 6 vehicles.",
+        accent: "#f59e0b"
+      },
+      {
+        name: "Buccaneer '65",
+        make: "Albany",
+        classType: "Muscle",
+        realLife: "Buick Riviera (1965)",
+        value: "Catalog",
+        notes: "Classic '65 muscle car featured in GTABase GTA 6 vehicles.",
+        accent: "#ffd700"
+      },
+      {
+        name: "Carbonizzare",
+        make: "Grotti",
+        classType: "Sports",
+        realLife: "Aston Martin V12 Zagato / Ferrari California",
+        value: "Catalog",
+        notes: "Grotti grand tourer / sports car featured in GTABase.",
+        accent: "#ff2a85"
+      },
+      {
+        name: "Sultan",
+        make: "Emperor / Karin",
+        classType: "Sports",
+        realLife: "Lexus IS / Subaru Impreza WRX STI",
+        value: "Catalog",
+        notes: "Performance sports model featured in GTABase.",
+        accent: "#00f0ff"
+      }
+    ];
 
     let db = null;
     let carsList = [];
@@ -640,58 +770,141 @@
       return 'registered';
     }
 
-    // Smart Lookup by Scooter Bros Name (matches Full Name OR Model Name without Manufacturer)
-    function findRealCarMatch(rawInput) {
-      if (!rawInput) return '';
-      const clean = rawInput.trim().toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-      if (!clean) return '';
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
 
-      // 1. Exact full match (e.g., "Pegassi Torero XO")
-      for (const [fullGta, real] of Object.entries(GTA_REAL_CAR_MAP)) {
-        const normFull = fullGta.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-        if (normFull === clean) return real;
+    // Find matching GTABase entry using Scooter Bros / GTA 6 car name
+    function findGTABaseEntry(rawName) {
+      const clean = normalizeText(rawName);
+      if (!clean) return null;
+
+      // 1. Exact match on name
+      for (const item of GTABASE_CATALOG) {
+        if (normalizeText(item.name) === clean) return item;
       }
 
-      // 2. Exact Scooter Bros model match without brand prefix (e.g., "Torero XO", "Banshee", "Comet S2", "Gauntlet Hellfire")
-      for (const [fullGta, real] of Object.entries(GTA_REAL_CAR_MAP)) {
-        const parts = fullGta.split(' ');
-        if (parts.length > 1) {
-          const modelOnly = parts.slice(1).join(' ').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-          if (modelOnly === clean) return real;
-        }
+      // 2. Exact match on "Make + Name"
+      for (const item of GTABASE_CATALOG) {
+        if (normalizeText(`${item.make} ${item.name}`) === clean) return item;
       }
 
-      // 3. Partial / Starts-with match for inputs >= 4 chars (e.g. "Itali GTO" or "Torero XO (Custom)")
-      if (clean.length >= 4) {
-        for (const [fullGta, real] of Object.entries(GTA_REAL_CAR_MAP)) {
-          const normFull = fullGta.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-          const modelOnly = fullGta.split(' ').slice(1).join(' ').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-          if (clean.startsWith(normFull + ' ') || (modelOnly.length >= 4 && clean.startsWith(modelOnly + ' '))) {
-            return real;
+      // 3. Contains / starts-with match for inputs >= 3 chars
+      if (clean.length >= 3) {
+        for (const item of GTABASE_CATALOG) {
+          const nName = normalizeText(item.name);
+          const nFull = normalizeText(`${item.make} ${item.name}`);
+          if (nName.includes(clean) || clean.includes(nName) || nFull.includes(clean)) {
+            return item;
           }
         }
       }
 
-      return '';
+      return null;
     }
 
-    // Populate Datalist with BOTH Full Names and Scooter Bros Short Model Names
+    function findRealCarMatch(rawInput) {
+      const entry = findGTABaseEntry(rawInput);
+      return entry ? entry.realLife : '';
+    }
+
     function populateCarDatalists() {
       const gtaList = document.getElementById('gta-models-list');
-      const suggestions = new Set();
-
-      Object.keys(GTA_REAL_CAR_MAP).forEach(fullName => {
-        suggestions.add(fullName);
-        const parts = fullName.split(' ');
-        if (parts.length > 1) {
-          suggestions.add(parts.slice(1).join(' '));
-        }
-      });
-
-      gtaList.innerHTML = [...suggestions].sort().map(name => `<option value="${escapeHtml(name)}">`).join('');
+      const names = [...new Set(GTABASE_CATALOG.map(item => item.name))].sort();
+      gtaList.innerHTML = names.map(name => `<option value="${escapeHtml(name)}">`).join('');
     }
 
-    // Auto-resolve Read-Only Real-World Equivalent Field
+    function generateGTABaseArtwork(entry, fallbackName) {
+      const title = entry ? `${entry.make} ${entry.name}` : (fallbackName || 'GTABase Vehicle');
+      const subtitle = entry ? `${entry.classType} • ${entry.realLife}` : 'GTABase Catalog Reference';
+      const accent = (entry && entry.accent) || '#ff2a85';
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
+          <defs>
+            <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#140924"/>
+              <stop offset="55%" stop-color="#0d101d"/>
+              <stop offset="100%" stop-color="#061b29"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="320" fill="url(#gbg)"/>
+          <circle cx="510" cy="120" r="85" fill="${accent}" opacity="0.16"/>
+          <circle cx="140" cy="240" r="110" fill="#00f0ff" opacity="0.10"/>
+          <path d="M110 215 L155 162 L255 122 L430 122 L515 158 L565 180 L558 222 L110 222 Z" fill="#0a0c14" stroke="${accent}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M268 134 L415 134 L468 160 L225 160 Z" fill="#182236"/>
+          <circle cx="195" cy="220" r="28" fill="#09090f" stroke="#00f0ff" stroke-width="6"/>
+          <circle cx="485" cy="220" r="28" fill="#09090f" stroke="${accent}" stroke-width="6"/>
+          <rect x="28" y="24" width="130" height="26" rx="13" fill="rgba(255,255,255,0.08)"/>
+          <text x="93" y="42" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#00f0ff" text-anchor="middle">GTABASE REF</text>
+          <text x="28" y="276" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#ffffff">${escapeSvg(title.slice(0, 36))}</text>
+          <text x="28" y="299" font-family="Arial, sans-serif" font-weight="600" font-size="13" fill="#b4b4c7">${escapeSvg(subtitle.slice(0, 62))}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function escapeSvg(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderGTABaseReferencePanel(carName) {
+      const priceBadge = document.getElementById('gtabase-price-badge');
+      const contentBox = document.getElementById('gtabase-content');
+      const trimmed = String(carName || '').trim();
+
+      if (!trimmed) {
+        priceBadge.textContent = '—';
+        contentBox.innerHTML = `<p class="text-xs text-zinc-500 italic">Type or select a Scooter Bros vehicle name above to view GTABase details, value, and reference art.</p>`;
+        return;
+      }
+
+      const entry = findGTABaseEntry(trimmed);
+      const artUrl = generateGTABaseArtwork(entry, trimmed);
+
+      if (entry) {
+        priceBadge.textContent = entry.value || 'Catalog';
+        contentBox.innerHTML = `
+          <div class="rounded-xl overflow-hidden border border-white/10 bg-black aspect-[2/1]">
+            <img src="${artUrl}" alt="${escapeHtml(entry.name)}" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div>
+              <p class="text-xs font-extrabold text-white">${escapeHtml(entry.make)} ${escapeHtml(entry.name)}</p>
+              <p class="text-[11px] text-cyan-400 font-semibold">${escapeHtml(entry.realLife)}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/10 text-zinc-200">${escapeHtml(entry.classType)}</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 leading-relaxed">${escapeHtml(entry.notes)}</p>
+          <a href="https://www.gtabase.com/pt/gta-6/veiculos/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-[11px] font-bold text-pink-400 hover:text-pink-300 pt-0.5">
+            Open GTABase GTA 6 Vehicles List →
+          </a>
+        `;
+      } else {
+        priceBadge.textContent = 'Not found';
+        contentBox.innerHTML = `
+          <div class="rounded-xl overflow-hidden border border-white/10 bg-black aspect-[2/1]">
+            <img src="${artUrl}" alt="${escapeHtml(trimmed)}" class="w-full h-full object-cover opacity-80" />
+          </div>
+          <p class="text-xs font-bold text-zinc-300">Real-World Equivalent: <span class="text-zinc-500">Not found</span></p>
+          <p class="text-[11px] text-zinc-400 leading-relaxed">No direct match in the offline GTABase table for "<span class="text-white">${escapeHtml(trimmed)}</span>" yet. You can still save your vehicle with its photo, status, and notes.</p>
+          <a href="https://www.gtabase.com/pt/gta-6/veiculos/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-400 hover:text-cyan-300">
+            Check on GTABase GTA 6 Vehicles →
+          </a>
+        `;
+      }
+    }
+
     function autoMatchRealCar(carName) {
       const realField = document.getElementById('car-real-name');
       const badge = document.getElementById('auto-match-badge');
@@ -708,6 +921,8 @@
         realField.classList.add('text-zinc-400');
         badge.classList.add('hidden');
       }
+
+      renderGTABaseReferencePanel(carName);
     }
 
     // Register Service Worker & Capture Install Prompt for Android PWA
@@ -1270,3 +1485,12 @@
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+with open("index.txt", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Generated index.html and index.txt successfully")
