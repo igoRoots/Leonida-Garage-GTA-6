@@ -286,8 +286,14 @@
       "1990 Elegy",
       "Annis '90 Elegy",
       "Annis (1990) Elegy",
-      "Annis 1990 Elegy"
-    ]
+      "Annis 1990 Elegy",
+      "Elegy (1990)",
+      "Elegy 1990",
+      "Annis Elegy (1990)",
+      "Annis Elegy 1990",
+      "'90 Annis Elegy"
+    ],
+    "gtabaseUrl": "https://www.gtabase.com/gta-6/vehicles/elegy-retro-custom"
   },
   {
     "fullName": "Annis '95 Hellion",

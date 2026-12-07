@@ -661,8 +661,14 @@
       "1990 Elegy",
       "Annis '90 Elegy",
       "Annis (1990) Elegy",
-      "Annis 1990 Elegy"
-    ]
+      "Annis 1990 Elegy",
+      "Elegy (1990)",
+      "Elegy 1990",
+      "Annis Elegy (1990)",
+      "Annis Elegy 1990",
+      "'90 Annis Elegy"
+    ],
+    "gtabaseUrl": "https://www.gtabase.com/gta-6/vehicles/elegy-retro-custom"
   },
   {
     "fullName": "Annis '95 Hellion",
@@ -4376,7 +4382,7 @@
       // Keep the embedded v3 database as the safe default. Never load v2:
       // that older file contains duplicate "Sultan" aliases and causes Not found.
       try {
-        const resp = await fetch('./gta6-vehicles-crossref-db-v3.json?v=1.9', { cache: 'no-store' });
+        const resp = await fetch('./gta6-vehicles-crossref-db-v3.json?v=2.2', { cache: 'no-store' });
         if (resp.ok) {
           const jsonData = await resp.json();
           const valid = Array.isArray(jsonData) && jsonData.length > 0 &&
