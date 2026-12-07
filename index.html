@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Leonida Garage" />
   <title>Leonida Garage — GTA 6 Car Tracker</title>
   <link rel="manifest" href="./manifest.json" />
-  <link id="apple-touch-icon" rel="apple-touch-icon" href="./icon-512.svg" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <link id="favicon" rel="icon" type="image/svg+xml" href="./icon-512.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -4490,7 +4490,7 @@
 
     function setupPWA() {
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((registration) => registration.update()).catch(() => {});
       }
 
       window.addEventListener('beforeinstallprompt', (e) => {

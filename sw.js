@@ -1,11 +1,13 @@
-const CACHE_NAME = 'gta6-tracker-v5';
+const CACHE_NAME = 'gta6-tracker-v6';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './gta6-vehicles-crossref-db-v3.json',
   './manifest.json',
-  './icon-512.png'
+  './icon-192.png',
+  './icon-512.png',
+  './icon-512-maskable.png'
 ];
 
 self.addEventListener('install', (event) => {

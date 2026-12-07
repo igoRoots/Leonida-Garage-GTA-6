@@ -52,3 +52,14 @@ O nome exato `Sultan` agora aponta sem ambiguidade para `Emperor Sultan`. A refe
 - O banco local de fotos e veículos (`LeonidaGarageDB`) não foi alterado.
 
 **Arquivos desta versão:** `index.html`, `gta6-vehicles-crossref-db-v3.json`, `manifest.json`, `sw.js` e `icon-512.png`. Remova/ignore o ícone antigo `icon-512.svg`; não é mais referenciado pelo manifesto nem pelo cache.
+
+
+## Correção da instalação no Android (v2.0)
+
+- Manifesto PWA com `id` estável, `display: standalone` e `display_override`.
+- Ícones PNG separados nos tamanhos 192×192 e 512×512, além de ícone maskable dedicado para Android.
+- Ícone Apple touch atualizado para PNG.
+- Cache do service worker atualizado para `gta6-tracker-v6`, incluindo todos os ícones.
+- Registro do service worker solicita atualização para evitar manter o script antigo em cache.
+
+**Importante:** no Android, escolha `Instalar app` no menu do Chrome. `Criar atalho` / `Adicionar à tela inicial` cria apenas um atalho de site e pode abrir dentro de uma aba do Chrome; isso não pode ser convertido em janela standalone apenas por código. Após instalar, o PWA deve aparecer na lista de aplicativos do Android e abrir sem a barra/abas do Chrome.
