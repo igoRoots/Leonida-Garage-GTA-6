@@ -24,3 +24,15 @@ Não limpe os dados do site, não desinstale o app e não apague o armazenamento
 - O carregamento de veículos já cadastrados recalcula o nome real usando o banco atualizado, então o card existente deve atualizar sem apagar/recriar o veículo.
 - Adicionado link individual do GTABase para a página do Elegy '90.
 - Cache do PWA atualizado para `gta6-tracker-v8`.
+
+
+## Ajustes de status — versão 2.3
+
+- A aba **Archived** passa a se chamar **Sold**; o campo interno `archived` foi mantido para preservar compatibilidade com os veículos já salvos e com backups antigos.
+- Marcar um veículo como vendido remove seu status anterior (Registered, Insured ou Can Sell), mostra apenas a identificação Sold e mantém foto, nome e observações.
+- Restaurar um veículo vendido devolve seu status para **Registered**.
+- Stanier (1955), Elegy Venturas BLVD e Dominator Buggy ficam restritos a **Registered**: Insured e Can Sell são ocultados e também bloqueados na gravação.
+- Na inicialização, os veículos existentes desses modelos são normalizados para Registered; os vendidos ficam sem status de garagem. A migração atualiza apenas os campos de status e preserva fotos e demais dados.
+- Cache do Service Worker atualizado para `gta6-tracker-v9`.
+
+Não limpe o armazenamento do navegador nem desinstale o PWA para aplicar esta atualização.
