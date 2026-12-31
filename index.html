@@ -44,7 +44,7 @@
     .animate-fade {
       animation: fadeIn 0.2s ease-out forwards;
     }
-      [data-sold="true"] .quick-status { display: none !important; }
+      [data-sold="true"] .quick-status, [data-nonsellable="true"] .quick-status { display: none !important; }
   </style>
 </head>
 <body class="min-h-screen pb-24 select-none">
@@ -4810,6 +4810,7 @@
       empty.classList.add('hidden');
 
       grid.innerHTML = filtered.map(car => {
+        const nonSellable = isNonSellableVehicle(car.name);
         const st = car.archived ? { label: 'Sold', short: 'Sold', badge: 'bg-zinc-500/20 text-zinc-300 border-zinc-400/40', dot: 'bg-zinc-400' } : (STATUS_CONFIG[car.status] || STATUS_CONFIG.registered);
         const imgSrc = car.photo || generateCarPlaceholder(car.name);
         const resolvedReal = findRealCarMatch(car.name) || (car.realName && car.realName !== 'Not found' ? car.realName : '');
@@ -4833,7 +4834,7 @@
 
         if (gridCols === 2) {
           return `
-            <article data-sold="${!!car.archived}" class="bg-[#12121a] border border-white/10 rounded-2xl overflow-hidden shadow-lg animate-fade flex flex-col">
+            <article data-sold="${!!car.archived}" data-nonsellable="${nonSellable}" class="bg-[#12121a] border border-white/10 rounded-2xl overflow-hidden shadow-lg animate-fade flex flex-col">
               <div class="relative aspect-[16/10] bg-black cursor-pointer" onclick="openModal('${car.id}')">
                 <img src="${imgSrc}" alt="${escapeHtml(car.name)}" class="w-full h-full object-cover" loading="lazy" />
                 <button type="button" onclick="event.stopPropagation(); cycleStatus('${car.id}')"
@@ -4972,7 +4973,7 @@
       const id = document.getElementById('car-id').value || 'car-' + Date.now();
       const name = document.getElementById('car-name').value.trim();
       const matchedReal = findRealCarMatch(name);
-      const status = isNonSellableVehicle(name) ? 'registered' : normalizeStatus(document.querySelector('input[name="car-status"]:checked').value);
+      const status = existingCar?.archived ? null : (isNonSellableVehicle(name) ? 'registered' : normalizeStatus(document.querySelector('input[name="car-status"]:checked').value));
       const notes = document.getElementById('car-notes').value.trim();
 
       if (!name) return;
