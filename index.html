@@ -44,6 +44,7 @@
     .animate-fade {
       animation: fadeIn 0.2s ease-out forwards;
     }
+      [data-sold="true"] .quick-status { display: none !important; }
   </style>
 </head>
 <body class="min-h-screen pb-24 select-none">
@@ -178,7 +179,7 @@
           Can Sell (<span id="count-sell">0</span>)
         </button>
         <button onclick="setFilter('archived')" id="tab-archived" class="filter-tab px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white/5 text-zinc-300 border border-white/10">
-          Archived (<span id="count-archived">0</span>)
+          Sold (<span id="count-archived">0</span>)
         </button>
       </div>
     </div>
@@ -256,7 +257,7 @@
         <div>
           <label for="car-name" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">CAR NAME / MODEL *</label>
           <input type="text" id="car-name" list="gta-models-list" required placeholder="Full vehicle name or Scooter Bros name..."
-            oninput="autoMatchRealCar(this.value)"
+            oninput="autoMatchRealCar(this.value); updateVehicleStatusOptions(this.value)"
             class="w-full bg-[#09090f] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-pink-500" />
           <datalist id="gta-models-list"></datalist>
         </div>
@@ -272,7 +273,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">Status *</label>
-          <div class="grid grid-cols-3 gap-2">
+          <div id="vehicle-status-options" class="grid grid-cols-3 gap-2">
             <label class="cursor-pointer">
               <input type="radio" name="car-status" value="registered" class="peer hidden" checked />
               <div class="text-center py-2.5 px-2 rounded-xl border border-white/10 bg-[#09090f] text-xs font-semibold text-zinc-400 peer-checked:border-cyan-400 peer-checked:bg-cyan-500/15 peer-checked:text-cyan-300 transition">
@@ -4338,6 +4339,24 @@
       }
     };
 
+    function isNonSellableVehicle(name) {
+      const n = normalizeText(name);
+      return ['stanier 1955','stanier 55','vapid stanier 55','elegy venturas blvd','venturas blvd elegy','dominator buggy','dominator 67 buggy','dominator 1967 buggy'].some(alias => n === alias || n.includes(alias));
+    }
+
+    function updateVehicleStatusOptions(name) {
+      const locked = isNonSellableVehicle(name);
+      const wrapper = document.getElementById('vehicle-status-options');
+      if (!wrapper) return;
+      const insured = wrapper.querySelector('input[value="insured"]')?.closest('label');
+      const sell = wrapper.querySelector('input[value="sell"]')?.closest('label');
+      if (insured) insured.classList.toggle('hidden', locked);
+      if (sell) sell.classList.toggle('hidden', locked);
+      wrapper.classList.toggle('grid-cols-1', locked);
+      wrapper.classList.toggle('grid-cols-3', !locked);
+      if (locked) wrapper.querySelector('input[value="registered"]').checked = true;
+    }
+
     function normalizeStatus(rawStatus) {
       if (!rawStatus) return 'registered';
       const s = String(rawStatus).toLowerCase().trim();
@@ -4757,9 +4776,9 @@
       const query = document.getElementById('search-input').value.trim().toLowerCase();
       const grid = document.getElementById('cars-grid');
       const empty = document.getElementById('empty-state');
-      empty.querySelector('h3').textContent = currentFilter === 'archived' ? 'No archived vehicles' : 'No vehicles found';
+      empty.querySelector('h3').textContent = currentFilter === 'archived' ? 'No sold vehicles' : 'No vehicles found';
       empty.querySelector('p').textContent = currentFilter === 'archived'
-        ? 'Vehicles you archive will appear here. You can restore them at any time.'
+        ? 'Vehicles you sold will appear here. You can restore them to your garage if needed.'
         : 'Tap the + button below to add your first GTA 6 vehicle.';
 
       const filtered = carsList
@@ -4791,7 +4810,7 @@
       empty.classList.add('hidden');
 
       grid.innerHTML = filtered.map(car => {
-        const st = STATUS_CONFIG[car.status] || STATUS_CONFIG.registered;
+        const st = car.archived ? { label: 'Sold', short: 'Sold', badge: 'bg-zinc-500/20 text-zinc-300 border-zinc-400/40', dot: 'bg-zinc-400' } : (STATUS_CONFIG[car.status] || STATUS_CONFIG.registered);
         const imgSrc = car.photo || generateCarPlaceholder(car.name);
         const resolvedReal = findRealCarMatch(car.name) || (car.realName && car.realName !== 'Not found' ? car.realName : '');
         const realDisplay = resolvedReal ? escapeHtml(resolvedReal) : 'Not found';
@@ -4814,7 +4833,7 @@
 
         if (gridCols === 2) {
           return `
-            <article class="bg-[#12121a] border border-white/10 rounded-2xl overflow-hidden shadow-lg animate-fade flex flex-col">
+            <article data-sold="${!!car.archived}" class="bg-[#12121a] border border-white/10 rounded-2xl overflow-hidden shadow-lg animate-fade flex flex-col">
               <div class="relative aspect-[16/10] bg-black cursor-pointer" onclick="openModal('${car.id}')">
                 <img src="${imgSrc}" alt="${escapeHtml(car.name)}" class="w-full h-full object-cover" loading="lazy" />
                 <button type="button" onclick="event.stopPropagation(); cycleStatus('${car.id}')"
@@ -4831,7 +4850,7 @@
                     : `<p class="text-[10px] text-zinc-600 mt-0.5 italic">No notes</p>`
                   }
                 </div>
-                <div class="mt-2 pt-1.5 border-t border-white/5 flex items-center justify-between gap-1">
+                <div class="quick-status mt-2 pt-1.5 border-t border-white/5 flex items-center justify-between gap-1">
                   <button onclick="setCarStatus('${car.id}', 'registered')" class="flex-1 py-1 rounded text-[9px] font-bold transition ${car.status === 'registered' ? 'bg-cyan-500/20 text-cyan-300' : 'text-zinc-500 hover:text-zinc-300'}">Reg</button>
                   <button onclick="setCarStatus('${car.id}', 'insured')" class="flex-1 py-1 rounded text-[9px] font-bold transition ${car.status === 'insured' ? 'bg-emerald-500/20 text-emerald-300' : 'text-zinc-500 hover:text-zinc-300'}">Ins</button>
                   <button onclick="setCarStatus('${car.id}', 'sell')" class="flex-1 py-1 rounded text-[9px] font-bold transition ${car.status === 'sell' ? 'bg-amber-500/20 text-amber-300' : 'text-zinc-500 hover:text-zinc-300'}">Sell</button>
@@ -4869,7 +4888,7 @@
                 }
               </div>
 
-              <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between gap-1">
+              <div class="quick-status mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between gap-1">
                 <span class="text-[10px] text-zinc-500 uppercase font-semibold">Quick status:</span>
                 <div class="flex gap-1">
                   <button onclick="setCarStatus('${car.id}', 'registered')" class="px-2 py-0.5 rounded text-[10px] font-bold transition ${car.status === 'registered' ? 'bg-cyan-500/20 text-cyan-300' : 'text-zinc-500 hover:text-zinc-300'}">Reg.</button>
@@ -4886,13 +4905,14 @@
     async function cycleStatus(id) {
       const car = carsList.find(c => c.id === id);
       if (!car) return;
+      if (car.archived || isNonSellableVehicle(car.name)) return;
       const nextStatus = STATUS_CONFIG[car.status]?.next || 'registered';
       await setCarStatus(id, nextStatus);
     }
 
     async function setCarStatus(id, newStatus) {
       const car = carsList.find(c => c.id === id);
-      if (!car || car.status === newStatus) return;
+      if (!car || car.archived || isNonSellableVehicle(car.name)) return;
       car.status = normalizeStatus(newStatus);
       car.updatedAt = Date.now();
       await putCar(car);
@@ -4919,11 +4939,12 @@
         document.getElementById('car-notes').value = car.notes || '';
         const radio = document.querySelector(`input[name="car-status"][value="${normalizeStatus(car.status)}"]`);
         if (radio) radio.checked = true;
+        updateVehicleStatusOptions(car.name);
         currentPhotoData = car.photo || '';
         showPreview(currentPhotoData);
         deleteBtn.classList.remove('hidden');
         archiveBtn.classList.remove('hidden');
-        archiveBtn.textContent = car.archived ? 'Restore to Garage' : 'Archive';
+        archiveBtn.textContent = car.archived ? 'Restore to Garage' : 'Mark as Sold';
         archiveBtn.className = car.archived
           ? 'hidden px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition'
           : 'hidden px-4 py-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold hover:bg-amber-500/25 transition';
@@ -4932,6 +4953,7 @@
         title.textContent = 'New Vehicle';
         document.getElementById('car-id').value = '';
         autoMatchRealCar('');
+        updateVehicleStatusOptions('');
         currentPhotoData = '';
         showPreview('');
         deleteBtn.classList.add('hidden');
@@ -4950,7 +4972,7 @@
       const id = document.getElementById('car-id').value || 'car-' + Date.now();
       const name = document.getElementById('car-name').value.trim();
       const matchedReal = findRealCarMatch(name);
-      const status = normalizeStatus(document.querySelector('input[name="car-status"]:checked').value);
+      const status = isNonSellableVehicle(name) ? 'registered' : normalizeStatus(document.querySelector('input[name="car-status"]:checked').value);
       const notes = document.getElementById('car-notes').value.trim();
 
       if (!name) return;
@@ -4984,6 +5006,7 @@
       if (car.archived) {
         car.archived = false;
         car.archivedAt = null;
+        car.status = 'registered';
         car.updatedAt = Date.now();
         await putCar(car);
         carsList = await getAllCars();
@@ -4992,16 +5015,17 @@
         setFilter('all');
         showToast('Vehicle restored to garage.');
       } else {
-        if (!confirm(`Archive ${car.name}? It will be hidden from your garages but its photo and details will be kept.`)) return;
+        if (!confirm(`Mark ${car.name} as sold? It will move to Sold and its photo and details will be kept.`)) return;
         car.archived = true;
         car.archivedAt = Date.now();
+        car.status = null;
         car.updatedAt = Date.now();
         await putCar(car);
         carsList = await getAllCars();
         closeModal();
         currentFilter = 'all';
         setFilter('all');
-        showToast('Vehicle archived.');
+        showToast('Vehicle marked as sold.');
       }
     }
 
