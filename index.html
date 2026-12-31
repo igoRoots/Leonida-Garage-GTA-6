@@ -4973,12 +4973,12 @@
       const id = document.getElementById('car-id').value || 'car-' + Date.now();
       const name = document.getElementById('car-name').value.trim();
       const matchedReal = findRealCarMatch(name);
-      const status = existingCar?.archived ? null : (isNonSellableVehicle(name) ? 'registered' : normalizeStatus(document.querySelector('input[name="car-status"]:checked').value));
       const notes = document.getElementById('car-notes').value.trim();
 
       if (!name) return;
 
       const existingCar = carsList.find(car => car.id === id);
+      const status = existingCar?.archived ? null : (isNonSellableVehicle(name) ? 'registered' : normalizeStatus(document.querySelector('input[name="car-status"]:checked').value));
       const carObj = {
         id,
         archived: existingCar ? !!existingCar.archived : false,
