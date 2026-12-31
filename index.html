@@ -5110,6 +5110,23 @@
       return div.innerHTML;
     }
 
+    async function enforceVehicleStatusRules() {
+      for (const car of carsList) {
+        let changed = false;
+        if (car.archived && car.status !== null) {
+          car.status = null;
+          changed = true;
+        } else if (!car.archived && isNonSellableVehicle(car.name) && car.status !== 'registered') {
+          car.status = 'registered';
+          changed = true;
+        }
+        if (changed) {
+          car.updatedAt = Date.now();
+          await putCar(car);
+        }
+      }
+    }
+
     (async function boot() {
       await loadExternalCrossRefDB();
       populateCarDatalists();
@@ -5117,6 +5134,8 @@
       applyGarageBarState();
       updateGridButtonsUI();
       await initDB();
+      carsList = await getAllCars();
+      await enforceVehicleStatusRules();
       carsList = await getAllCars();
       renderCars();
     })();
