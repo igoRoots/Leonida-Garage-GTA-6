@@ -36,3 +36,11 @@ Não limpe os dados do site, não desinstale o app e não apague o armazenamento
 - Cache do Service Worker atualizado para `gta6-tracker-v9`.
 
 Não limpe o armazenamento do navegador nem desinstale o PWA para aplicar esta atualização.
+
+
+## Race Level por veículo
+
+- Adicionados os campos numéricos opcionais **Race Level – Normal** e **Race Level – Off-Road** no cadastro/edição de cada veículo.
+- Os valores são armazenados no próprio registro do veículo no IndexedDB, exibidos nos cards quando preenchidos e preservados ao marcar como Sold ou restaurar.
+- Registros antigos continuam válidos; os dois campos começam vazios até o usuário preenchê-los.
+- Service Worker atualizado para `gta6-tracker-v10`.
